@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "efs/chart-of-accounts/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "chartId": "main",
+  "revision": 1,
+  "periodId": "2026-12",
+  "accounts": [
+    {
+      "code": "1001",
+      "name": "库存现金",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2201",
+      "name": "应付职工薪酬-工资",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2202",
+      "name": "应付职工薪酬-社会保险费",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2203",
+      "name": "应付职工薪酬-住房公积金",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2241",
+      "name": "其他应付款-个人社保",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2242",
+      "name": "其他应付款-个人公积金",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5001",
+      "name": "生产成本",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5101",
+      "name": "制造费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5201",
+      "name": "管理费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5301",
+      "name": "销售费用",
+      "enabled": true,
+      "postable": true
+    }
+  ]
+}

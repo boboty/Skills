@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "efs/company/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "name": "虚构工资样例企业",
+  "currency": "CNY"
+}

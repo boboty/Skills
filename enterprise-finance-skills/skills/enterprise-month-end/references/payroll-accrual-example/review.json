@@ -1,0 +1,15 @@
+{
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "businessId": "6b5b85010c950bbe93653f4a8fe52d9c8c8abaa7e9d71b80120b85292a992f4b",
+  "asOf": "2026-12-31T10:00:00Z",
+  "validUntil": "2026-12-31T10:00:01Z",
+  "basisRef": {
+    "id": "basis-1",
+    "sha256": "6e8fb2f25e330553546a2e4d6e58e49cb43b5073c96c2110f7b1c0c7c42f268d"
+  },
+  "historyComplete": true,
+  "historyExecutions": [],
+  "financialStatus": "unposted",
+  "withdrawals": []
+}

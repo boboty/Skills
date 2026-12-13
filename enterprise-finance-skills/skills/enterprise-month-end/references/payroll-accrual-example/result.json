@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "efs/month-end-result/v1",
+  "details": [
+    {
+      "detailId": "payroll:gross:dept-admin:ADMIN",
+      "rawAmount": "50000.005",
+      "amount": "50000.01",
+      "roundingDelta": "0.005",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-admin:ADMIN",
+      "rawAmount": "8000.00",
+      "amount": "8000.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-admin:ADMIN",
+      "rawAmount": "4000.00",
+      "amount": "4000.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-admin:ADMIN",
+      "rawAmount": "5250.00",
+      "amount": "5250.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-admin:ADMIN",
+      "rawAmount": "4000.00",
+      "amount": "4000.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:gross:dept-prod:MANUFACTURING_OVERHEAD",
+      "rawAmount": "30000.00",
+      "amount": "30000.00",
+      "roundingDelta": "0",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-prod:MANUFACTURING_OVERHEAD",
+      "rawAmount": "4800.00",
+      "amount": "4800.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-prod:MANUFACTURING_OVERHEAD",
+      "rawAmount": "2400.00",
+      "amount": "2400.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-prod:MANUFACTURING_OVERHEAD",
+      "rawAmount": "3150.00",
+      "amount": "3150.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-prod:MANUFACTURING_OVERHEAD",
+      "rawAmount": "2400.00",
+      "amount": "2400.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:gross:dept-prod:PRODUCTION",
+      "rawAmount": "120000.00",
+      "amount": "120000.00",
+      "roundingDelta": "0",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-prod:PRODUCTION",
+      "rawAmount": "19200.00",
+      "amount": "19200.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-prod:PRODUCTION",
+      "rawAmount": "9600.00",
+      "amount": "9600.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-prod:PRODUCTION",
+      "rawAmount": "12600.00",
+      "amount": "12600.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-prod:PRODUCTION",
+      "rawAmount": "9600.00",
+      "amount": "9600.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:gross:dept-sales:SELLING",
+      "rawAmount": "20000.00",
+      "amount": "20000.00",
+      "roundingDelta": "0",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-sales:SELLING",
+      "rawAmount": "3200.00",
+      "amount": "3200.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-sales:SELLING",
+      "rawAmount": "1600.00",
+      "amount": "1600.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-sales:SELLING",
+      "rawAmount": "2100.00",
+      "amount": "2100.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-sales:SELLING",
+      "rawAmount": "1600.00",
+      "amount": "1600.00",
+      "roundingDelta": "0"
+    }
+  ],
+  "candidateVouchers": [
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-01",
+      "ledgerId": "ledger-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-fixture",
+      "sourceId": "payroll-2026-12-01",
+      "businessId": "6b5b85010c950bbe93653f4a8fe52d9c8c8abaa7e9d71b80120b85292a992f4b",
+      "executionId": "00000000-0000-4000-8000-000000000101",
+      "slot": "wages",
+      "voucherId": "00000000-0000-4000-8000-000000000101/wages",
+      "summary": "工资计提",
+      "entries": [
+        {
+          "accountCode": "5001",
+          "side": "debit",
+          "amount": "120000.00"
+        },
+        {
+          "accountCode": "5101",
+          "side": "debit",
+          "amount": "30000.00"
+        },
+        {
+          "accountCode": "5201",
+          "side": "debit",
+          "amount": "50000.01"
+        },
+        {
+          "accountCode": "5301",
+          "side": "debit",
+          "amount": "20000.00"
+        },
+        {
+          "accountCode": "2201",
+          "side": "credit",
+          "amount": "220000.01"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-01",
+      "ledgerId": "ledger-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-fixture",
+      "sourceId": "payroll-2026-12-01",
+      "businessId": "6b5b85010c950bbe93653f4a8fe52d9c8c8abaa7e9d71b80120b85292a992f4b",
+      "executionId": "00000000-0000-4000-8000-000000000101",
+      "slot": "employer",
+      "voucherId": "00000000-0000-4000-8000-000000000101/employer",
+      "summary": "单位承担社保公积金计提",
+      "entries": [
+        {
+          "accountCode": "5001",
+          "side": "debit",
+          "amount": "28800.00"
+        },
+        {
+          "accountCode": "5101",
+          "side": "debit",
+          "amount": "7200.00"
+        },
+        {
+          "accountCode": "5201",
+          "side": "debit",
+          "amount": "12000.00"
+        },
+        {
+          "accountCode": "5301",
+          "side": "debit",
+          "amount": "4800.00"
+        },
+        {
+          "accountCode": "2202",
+          "side": "credit",
+          "amount": "35200.00"
+        },
+        {
+          "accountCode": "2203",
+          "side": "credit",
+          "amount": "17600.00"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "executionRecord": {
+    "schemaVersion": "efs/execution-record/v1",
+    "executionId": "00000000-0000-4000-8000-000000000101",
+    "companyId": "demo-01",
+    "ledgerId": "ledger-001",
+    "periodId": "2026-12",
+    "module": "payroll-accrual",
+    "moduleVersion": "1.0.0",
+    "sourceSystem": "payroll-fixture",
+    "sourceId": "payroll-2026-12-01",
+    "businessId": "6b5b85010c950bbe93653f4a8fe52d9c8c8abaa7e9d71b80120b85292a992f4b",
+    "inputSha256": "51a3f0265f89eefab8a6179075ef11d816a7ac57f2a9b18f08e70a37678f83b2",
+    "outputSha256": "fee58c010e551119ccfef478ac95cf43cf581cbbdfba6d67c0d2c3b821f84c3e",
+    "startedAt": "2026-12-31T10:00:00Z",
+    "finishedAt": "2026-12-31T10:00:00Z",
+    "status": "success",
+    "decision": "new",
+    "evidence": [
+      {
+        "role": "chart",
+        "sha256": "c657481ab259b3c2bdfe2e0e3f0e6410c483af18e622f58cb5c42fa891e696b7"
+      },
+      {
+        "role": "company",
+        "sha256": "34a454b98dea01b588d1e7eb5356ac14e8eae8b2cf50f37836946f61b8097c91"
+      },
+      {
+        "role": "period",
+        "sha256": "eec0ea061ad371a5d26a829f7ecfc02e3d16eb0c0fe16409cf3cfa2945d211c8"
+      },
+      {
+        "role": "policy",
+        "sha256": "7be40de9a8de2af7dab3338991de41ded8f65a3705c08d67a80695d309115c7f"
+      },
+      {
+        "role": "review",
+        "sha256": "d7245341bd992dbc17829f7e7ff19839fd75f2e219203045249977ba0c41da6a"
+      },
+      {
+        "role": "source",
+        "sha256": "a003d2f0ad80a945dfe6f729ba6aaea518691225d5572047cf045ff2655d6f59"
+      }
+    ]
+  }
+}

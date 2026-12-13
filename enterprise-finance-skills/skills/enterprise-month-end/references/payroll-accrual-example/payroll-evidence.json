@@ -1,0 +1,15 @@
+{
+  "payroll-confirm-01": {
+    "kind": "payroll-confirmation",
+    "companyId": "demo-01",
+    "ledgerId": "ledger-001",
+    "businessId": "6b5b85010c950bbe93653f4a8fe52d9c8c8abaa7e9d71b80120b85292a992f4b",
+    "periodId": "2026-12",
+    "sourceSystem": "payroll-fixture",
+    "sourceId": "payroll-2026-12-01",
+    "sourceRevision": 1,
+    "sourceContentSha256": "1e27d66261dc6f2a58023aefb5d3d413795db46c1642e9f2770904403cb9936e",
+    "confirmedAt": "2026-12-31T09:00:00Z",
+    "confirmedBy": "虚构薪酬主管"
+  }
+}
