@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "efs/profit-close-classification/v1",
+  "classificationId": "profit-close-main-2026-12-r1",
+  "companyId": "demo-pc-01",
+  "ledgerId": "ledger-pc-001",
+  "chartId": "main",
+  "chartRevision": 1,
+  "periodId": "2026-12",
+  "profitAccountCode": "4103",
+  "accounts": [
+    {
+      "code": "1001",
+      "classification": "balanceSheet"
+    },
+    {
+      "code": "4103",
+      "classification": "balanceSheet"
+    },
+    {
+      "code": "6001",
+      "classification": "revenue",
+      "normalDirection": "credit",
+      "abnormalDirection": "mirror"
+    },
+    {
+      "code": "6051",
+      "classification": "revenue",
+      "normalDirection": "credit",
+      "abnormalDirection": "mirror"
+    },
+    {
+      "code": "6401",
+      "classification": "expense",
+      "normalDirection": "debit",
+      "abnormalDirection": "block"
+    },
+    {
+      "code": "6601",
+      "classification": "expense",
+      "normalDirection": "debit",
+      "abnormalDirection": "mirror"
+    },
+    {
+      "code": "6602",
+      "classification": "expense",
+      "normalDirection": "debit",
+      "abnormalDirection": "block"
+    }
+  ]
+}

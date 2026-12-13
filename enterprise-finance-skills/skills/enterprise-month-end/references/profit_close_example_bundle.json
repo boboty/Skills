@@ -1,0 +1,232 @@
+{
+  "binding": {
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "currency": "CNY"
+  },
+  "company": {
+    "schemaVersion": "efs/company/v1",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "name": "虚构损益结转样例企业",
+    "currency": "CNY"
+  },
+  "policy": {
+    "schemaVersion": "efs/accounting-policy/v1",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "policyId": "local",
+    "revision": 1,
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31",
+    "scale": 2,
+    "rounding": "HALF_UP"
+  },
+  "chart": {
+    "schemaVersion": "efs/chart-of-accounts/v1",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "chartId": "main",
+    "revision": 1,
+    "periodId": "2026-12",
+    "accounts": [
+      {
+        "code": "1001",
+        "name": "库存现金",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "4103",
+        "name": "本年利润",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6001",
+        "name": "主营业务收入",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6051",
+        "name": "其他业务收入",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6401",
+        "name": "主营业务成本",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6601",
+        "name": "销售费用",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6602",
+        "name": "管理费用",
+        "enabled": true,
+        "postable": true
+      }
+    ]
+  },
+  "period": {
+    "schemaVersion": "efs/accounting-period/v1",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "periodId": "2026-12",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "status": "open"
+  },
+  "source": {
+    "schemaVersion": "efs/profit-close-source/v2",
+    "materialKind": "confirmed-adjusted-trial-balance",
+    "origin": "external",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "periodId": "2026-12",
+    "sourceSystem": "profit-close",
+    "sourceId": "profit-close-2026-12",
+    "export": {
+      "sourceSystem": "demo-gl",
+      "sourceId": "trial-balance-2026-12-a",
+      "exportedAt": "2026-12-31T08:00:00Z"
+    },
+    "chartId": "main",
+    "chartRevision": 1,
+    "trialBalanceSha256": "a95d2dc45a519fa6c6a33ea3766b7e5ea3ac3257c17a750a02c1769232f86c88",
+    "confirmation": {
+      "kind": "external-confirmation",
+      "confirmed": true,
+      "external": true,
+      "confirmedAt": "2026-12-31T09:00:00Z",
+      "basisId": "pc-confirm-2026-12-a"
+    },
+    "classificationRef": {
+      "id": "profit-close-main-2026-12-r1",
+      "sha256": "adeef1d4b280cb780f3883cad74353f4af85bb04aba2488ec2e8061df422115d"
+    },
+    "balances": [
+      {
+        "accountCode": "1001",
+        "side": "debit",
+        "amount": "1000.00"
+      },
+      {
+        "accountCode": "4103",
+        "side": "credit",
+        "amount": "300.00"
+      },
+      {
+        "accountCode": "6001",
+        "side": "credit",
+        "amount": "1000.00"
+      },
+      {
+        "accountCode": "6051",
+        "side": "credit",
+        "amount": "250.00"
+      },
+      {
+        "accountCode": "6401",
+        "side": "debit",
+        "amount": "400.00"
+      },
+      {
+        "accountCode": "6601",
+        "side": "debit",
+        "amount": "100.00"
+      },
+      {
+        "accountCode": "6602",
+        "side": "debit",
+        "amount": "50.00"
+      }
+    ]
+  },
+  "classification": {
+    "schemaVersion": "efs/profit-close-classification/v1",
+    "classificationId": "profit-close-main-2026-12-r1",
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "chartId": "main",
+    "chartRevision": 1,
+    "periodId": "2026-12",
+    "profitAccountCode": "4103",
+    "accounts": [
+      {
+        "code": "1001",
+        "classification": "balanceSheet"
+      },
+      {
+        "code": "4103",
+        "classification": "balanceSheet"
+      },
+      {
+        "code": "6001",
+        "classification": "revenue",
+        "normalDirection": "credit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6051",
+        "classification": "revenue",
+        "normalDirection": "credit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6401",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "block"
+      },
+      {
+        "code": "6601",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6602",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "block"
+      }
+    ]
+  },
+  "review": {
+    "companyId": "demo-pc-01",
+    "ledgerId": "ledger-pc-001",
+    "businessId": "791a5b40dc2c9b4523189efdd03e251d219f2682b577a2bc7bc819fa301e02b0",
+    "asOf": "2026-12-31T10:00:00Z",
+    "validUntil": "2026-12-31T10:00:01Z",
+    "basisRef": {
+      "id": "pc-basis-1",
+      "sha256": "fb96f247899af3a87cf0ad7d319f61fad96ba944574d4eaf100a0f80e90fc0ca"
+    },
+    "historyComplete": true,
+    "historyExecutions": [],
+    "financialStatus": "unposted",
+    "withdrawals": []
+  },
+  "reviewEvidence": {
+    "pc-basis-1": {
+      "kind": "basis",
+      "companyId": "demo-pc-01",
+      "ledgerId": "ledger-pc-001",
+      "businessId": "791a5b40dc2c9b4523189efdd03e251d219f2682b577a2bc7bc819fa301e02b0",
+      "asOf": "2026-12-31T10:00:00Z",
+      "validUntil": "2026-12-31T10:00:01Z",
+      "historyComplete": true,
+      "historyExecutions": [],
+      "financialStatus": "unposted",
+      "inTransit": false
+    }
+  },
+  "history": []
+}
