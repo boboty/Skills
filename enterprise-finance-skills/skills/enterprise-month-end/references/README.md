@@ -1,6 +1,7 @@
-# enterprise-month-end 参考材料（EFS-02）
+# enterprise-month-end 参考材料（EFS-02～06）
 
-本目录随包安装，供执行者按需阅读。所有示例与字段均为**虚构**。
+本目录随包安装，供执行者按需阅读；五个独立模块共用这些参考材料。所有示例与
+字段均为**虚构**。
 
 ## 文件索引
 
@@ -9,6 +10,10 @@
 | `asset-ledger.md` | 版本化资产台账字段、约束与部门口径 |
 | `depreciation-policy.md` | 折旧政策（方法、起止月规则、用途→科目映射） |
 | `month-end-snapshot.md` | 跨月快照、确认文件、版本替代与并发/中断规则 |
+| `amortization/README.md` | EFS-03 摊销字段、期限规则与边界 |
+| `payroll-accrual.md` | EFS-04 工资汇总、科目映射与外部确认 |
+| `periodic_accrual.md` | EFS-05 周期费用计提与反转政策 |
+| `profit_close_classification.json` / `profit_close_example_bundle.json` | EFS-06 科目分类与虚构余额表 bundle |
 | `input-templates/` | 可直接复制的虚构输入模板 |
 | `contracts/` | 本包实际引用的 v1 契约闭包（构建时从源码复制，勿手改） |
 

@@ -214,7 +214,7 @@ python3 -I -B -S skills/enterprise-month-end/scripts/enterprise_month_end.py pub
 
 # 构建、校验与自检独立安装包（输出在 .gitignore 排除的 dist/）
 python3 -I -B -S tools/build_package.py build
-python3 -I -B -S tools/build_package.py verify --package dist/1.0.0/enterprise-month-end
+python3 -I -B -S tools/build_package.py verify --package dist/<skillVersion>/enterprise-month-end
 python3 -I -B -S tools/build_package.py selfcheck
 ```
 
@@ -237,3 +237,28 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
   `notRequired` 只用于无候选的结果。更正/替代须显式授权并声明预期当前版本与摘要，
   已入账金额变化须另附调整确认。入口/材料错误返回 `2`；业务阻断返回 `0` 但结果
   `status=blocked`，调用方必须读取 `status`/`decision`。
+
+## 13. EFS-02～06 联合安装包（仅薄接线，独立入口）
+
+本轮把已分别验收的 EFS-02/03/04/05/06 装入同一个 `enterprise-month-end/`
+本地安装包。`tools/build_package.py` 默认构建 Skill 版本 `2.0.0`，`scripts/`
+内保留五个专业入口，**不新增统一派发、统一工作流、自动过账/关账或检查**：
+
+| 模块 | 入口 | 模块版本 |
+|---|---|---|
+| `fixed-asset-depreciation` | `scripts/enterprise_month_end.py` | `1.0.0` |
+| `generic-amortization` | `scripts/amortization_cli.py` | `1.0.0` |
+| `payroll-accrual` | `scripts/payroll_accrual.py` | `1.0.0` |
+| `periodic-expense-accrual` | `scripts/periodic_accrual.py` | `1.0.0` |
+| `profit-close` | `scripts/profit_close.py` | `1.1.0` |
+
+- `manifest.json` 保留旧单模块字段（折旧）供既有消费者使用，并新增 `modules`
+  数组逐项记录五个模块的 `module`/`moduleVersion`/`entryPoint`；
+  `contractClosure` 仍为 7 份 v1 契约，`scripts/` 与 `references/` 构成闭包。
+- 包按版本目录保存：`dist/<skillVersion>/enterprise-month-end`。既有的 `1.0.0`
+  折旧包不会被不同内容覆盖且仍可单独运行；联合包使用独立版本 `2.0.0`。
+- `tests/test_joint_month_end.py`：同一虚构企业/账套/CNY/2026-12 逐模块独立
+  运行，四个专业候选逐项对账到**静态模拟外部调整表**；EFS-06 只消费**静态
+  已确认调整后余额表**，未确认调整（摘要不符或未确认）被阻断且无结转候选。
+- `tests/test_joint_package.py`：从无关 cwd 用安装包的五个入口跑同一用例，
+  校验逐模块版本、资源闭包、同版本不覆盖与旧版本保留。

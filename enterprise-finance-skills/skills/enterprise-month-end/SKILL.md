@@ -1,19 +1,36 @@
 ---
 name: enterprise-month-end
-description: 企业月末处理技能包（当前实现 EFS-02 固定资产折旧引擎）。当用户要求按单个稳定固定资产和自然月做直线法折旧的月末试算、复算、跨月承接或确认发布时调用；材料必须显式传入且为虚构数据，程序只生成候选凭证与月末快照，不记账、不关账、不申报、不联网。
+description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-04 工资计提 / EFS-05 周期费用计提 / EFS-06 损益结转，五个独立入口）。当用户要求对单个稳定对象和自然月做月末试算、复算、跨月承接或凭显式确认发布时调用；材料必须显式传入且为虚构数据，程序只生成候选凭证与月末快照，不记账、不关账、不申报、不联网、不自动结转。
 ---
 
 # 企业月末处理 Skill（enterprise-month-end）
 
-本包是 `enterprise-finance-skills` 子工程的**首个可独立安装的业务 Skill**。当前版本只
-实现 EFS-02 **固定资产折旧引擎**：按一个稳定资产、一个自然月、一套账，使用显式的
-版本化资产台账、折旧政策和经确认的前序快照，计算直线法折旧并生成候选凭证与待确认
-的月末快照。摊销、工资、费用计提、损益结转等后续阶段不在本包内。
+本包是 `enterprise-finance-skills` 子工程的**独立安装业务 Skill**，把五个已分别验收的
+专业模块装入同一个 `enterprise-month-end/` 目录，但**保持五个独立入口**：折旧、摊销、
+工资、周期费用计提与损益结转各自运行，互不自动串联；不存在统一工作流、自动过账、
+自动关账或自动检查。五个模块共享同一套 `efs_core`、月末装配/快照机制与契约闭包。
 
 所有企业、科目、金额、来源编号和期间都是**虚构样例**。程序不扫描目录、不读取真实
 账簿、不推导身份、不连接数据库或 Web、不产生任何正式记账、关账、申报或支付动作。
 
-## 能力边界
+## 模块与独立入口
+
+同一安装包内每个模块保留自己的命令入口；调用哪个模块由调用者显式选择，包本身不做
+派发、编排或跨模块结转。
+
+| 模块 | 入口（包内） | 说明 |
+|---|---|---|
+| EFS-02 固定资产折旧 | `scripts/enterprise_month_end.py` | 单资产、单月直线法折旧与跨月快照 |
+| EFS-03 通用摊销 | `scripts/amortization_cli.py` | 无形资产/长期待摊费用直线法摊销 |
+| EFS-04 工资及单位承担计提 | `scripts/payroll_accrual.py` | 外部已确认汇总行 → 候选计提 |
+| EFS-05 周期性费用计提 | `scripts/periodic_accrual.py` | 单费用事项、单月的计提 |
+| EFS-06 损益结转 | `scripts/profit_close.py` | 已确认调整后余额表 → 结转候选 |
+
+各模块只依赖公共层与共享月末机制；互相之间不导入对方的专业计算，也不自动把某个
+模块的候选结果写入另一个模块的输入或确认。EFS-06 只读取外部显式确认的调整后余额表，
+从不把自己的候选或前序结果当作正式余额。
+
+## EFS-02 折旧能力边界
 
 - ✅ 单资产、单月份、单账套、单本位币的直线法折旧；年限平均法；显式起止月规则
   （`MONTH_AFTER_IN_SERVICE` / `IN_SERVICE_MONTH`，`DISPOSAL_MONTH` /
@@ -106,13 +123,52 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py publish \
 - 同一月重算从同一确认起点重算，不在上次试算余额上累加；同指纹重跑判 `duplicate`，
   不重复生成候选；旧版本被替代后不再作为前序。
 
+## EFS-03～06 独立入口与材料
+
+以下命令同样以本包目录为基准；材料全部显式、虚构，缺政策即阻断，不猜测。
+
+```sh
+# EFS-03 通用摊销（run / verify / publish，与 EFS-02 同形参数）
+python3 -I -B -S <skill>/scripts/amortization_cli.py run \
+    --materials <dir> --store <store> --out <out> \
+    [--opening <期初快照> --opening-confirmation <期初确认>]
+
+# EFS-04 工资计提（生成或复验一个候选结果）
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <dir> --output <result.json> \
+    [--execution-id <UUID> --started-at <UTC>]
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <dir> --verify <result.json>
+
+# EFS-05 周期性费用计提（run / verify / publish）
+python3 -I -B -S <skill>/scripts/periodic_accrual.py run \
+    --materials <dir> --store <store> --out <out> \
+    [--opening <期初快照> --opening-confirmation <期初确认>]
+
+# EFS-06 损益结转（目录 / 单文件 bundle / 随包虚构样例）
+python3 -I -B -S <skill>/scripts/profit_close.py \
+    --evaluate <dir> | --bundle <bundle.json> | --example
+```
+
+各模块的字段、材料清单与边界见 `references/` 下对应说明
+（`asset-ledger.md`、`amortization/README.md`、`payroll-accrual.md`、
+`periodic_accrual.md`）以及 `references/` 中的虚构样例。
+
 ## 版本
 
-- Skill 版本：`1.0.0`
-- 模块：`fixed-asset-depreciation`，模块版本：`1.0.0`
+- Skill 版本：`2.0.0`
+- 模块与模块版本：
+  - `fixed-asset-depreciation` `1.0.0`（`scripts/enterprise_month_end.py`）
+  - `generic-amortization` `1.0.0`（`scripts/amortization_cli.py`）
+  - `payroll-accrual` `1.0.0`（`scripts/payroll_accrual.py`）
+  - `periodic-expense-accrual` `1.0.0`（`scripts/periodic_accrual.py`）
+  - `profit-close` `1.1.0`（`scripts/profit_close.py`）
 - 公共层：`efs_core` `1.0.0`
 - 契约版本：`v1`
-- 版本摘要写入包内 `manifest.json` 与 `SHA256SUMS`，可独立核对。
+- `manifest.json` 同时保留 deprecated 单模块字段（折旧）与 `modules` 数组，
+  逐项记录五模块版本与入口；`SHA256SUMS` 给出逐文件 SHA-256。
+- 旧版 `1.0.0` 折旧包保留可单独运行；本联合包使用独立版本 `2.0.0`，构建不会用
+  不同内容覆盖同版本旧包。
 
 ## 包内目录
 
@@ -121,7 +177,7 @@ enterprise-month-end/
 ├── SKILL.md                 本说明
 ├── manifest.json            版本、入口与逐文件摘要
 ├── SHA256SUMS               逐文件 SHA-256
-├── scripts/                 入口、折旧模块、月末组合与快照机制、efs_core 副本
+├── scripts/                 五个专业入口与模块、月末组合与快照机制、efs_core 副本
 └── references/              契约闭包（contracts/）与模块说明、输入模板
 ```
 
@@ -131,3 +187,5 @@ enterprise-month-end/
 - 摘要、ID 与布尔声明不能证明操作者身份或跨设备唯一；外部复核人负责确认账簿事实、
   撤回与授权的真实性。
 - 本包不包含真实企业资料；禁止向企业默认政策写入任何内容。
+- 本包不做跨模块自动结转、自动过账或自动检查；EFS-06 的余额表必须由外部显式确认，
+  未经确认的调整不得进入结转。

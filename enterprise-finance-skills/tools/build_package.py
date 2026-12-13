@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Build, verify and self-check an independent enterprise-month-end package.
 
-The build is intentionally boring and reproducible. It copies the entry point,
-the professional module, the shared month-end code and a fixed copy of
-``efs_core`` into ``scripts/``; copies the module references and the contract
-closure into ``references/``; and writes a manifest that records the skill,
-module, public-layer and contract versions plus one SHA-256 per payload file.
+The build is intentionally boring and reproducible. It copies the five
+independent professional entries, their module scripts, the shared month-end
+code and a fixed copy of ``efs_core`` into ``scripts/``; copies the module
+references and the contract closure into ``references/``; and writes a manifest
+that records the skill version, every module version, the public-layer and
+contract versions, and one SHA-256 per payload file.
+
+The package is only thin wiring: the five modules keep their own entry points
+and are invoked separately. There is no combined dispatcher and no automatic
+posting, closing or checking step.
 
 Layout under the output root (the parent directory carries the skill version)::
 
@@ -44,14 +49,27 @@ CONTRACTS_SRC = os.path.join(SUBPROJECT, "contracts", "v1")
 EXAMPLES_SRC = os.path.join(SUBPROJECT, "examples", "assets", "v1")
 
 SKILL_NAME = "enterprise-month-end"
-MODULE_NAME = "fixed-asset-depreciation"
 CONTRACT_VERSION = "v1"
 MANIFEST_VERSION = "efs/month-end-package/v1"
-DEFAULT_SKILL_VERSION = "1.0.0"
-ENTRY_RELATIVE = "scripts/enterprise_month_end.py"
+DEFAULT_SKILL_VERSION = "2.0.0"
+
+# The independent professional entries that share this installed Skill package.
+# (module import name, entry point relative to the package root)
+MODULE_ENTRIES = (
+    ("depreciation", "scripts/enterprise_month_end.py"),
+    ("amortization", "scripts/amortization_cli.py"),
+    ("payroll_engine", "scripts/payroll_accrual.py"),
+    ("periodic_accrual_engine", "scripts/periodic_accrual.py"),
+    ("profit_close", "scripts/profit_close.py"),
+)
+ENTRY_RELATIVE = MODULE_ENTRIES[0][1]
 
 ROOT_MODULES = ("month_end_assembly.py", "month_end_result.py", "month_end_snapshot.py")
-SCRIPT_MODULES = ("enterprise_month_end.py", "depreciation.py")
+# Copy every professional module script: the payload must be a closed
+# dependency set for all five entries, not just the original depreciation one.
+SCRIPT_MODULES = tuple(
+    sorted(name for name in os.listdir(SCRIPTS_SRC) if name.endswith(".py"))
+)
 PACKAGE_ROOT_FILES = ("SKILL.md",)
 
 # The contracts that this Skill actually consumes. month-end-result refers to
@@ -140,13 +158,25 @@ def _source_versions():
         if path not in sys.path:
             sys.path.insert(0, path)
     try:
-        import efs_core  # noqa: F401
-        import depreciation  # noqa: F401
+        import efs_core
+
+        modules = []
+        for module_name, entry in MODULE_ENTRIES:
+            module = __import__(module_name)
+            modules.append(
+                {
+                    "module": module.MODULE,
+                    "moduleVersion": module.MODULE_VERSION,
+                    "entryPoint": entry,
+                }
+            )
     finally:
         sys.path[:] = saved
     return {
         "efsCoreVersion": efs_core.__version__,
-        "moduleVersion": depreciation.MODULE_VERSION,
+        "module": modules[0]["module"],
+        "moduleVersion": modules[0]["moduleVersion"],
+        "modules": modules,
     }
 
 
@@ -181,12 +211,15 @@ def _manifest_payload(package_dir, versions, skill_version):
         "schemaVersion": MANIFEST_VERSION,
         "skill": SKILL_NAME,
         "skillVersion": skill_version,
-        "module": MODULE_NAME,
+        # Legacy single-module fields kept for the original EFS-02 consumer.
+        "module": versions["module"],
         "moduleVersion": versions["moduleVersion"],
+        "entryPoint": ENTRY_RELATIVE,
+        # Every independent professional entry carried by this package.
+        "modules": versions["modules"],
         "efsCoreVersion": versions["efsCoreVersion"],
         "contractVersion": CONTRACT_VERSION,
         "python": ">=3.9",
-        "entryPoint": ENTRY_RELATIVE,
         "contractClosure": sorted(closure),
         "commands": ["run", "verify", "publish"],
         "files": files,
@@ -238,24 +271,25 @@ def _stage(staging_dir, skill_version, versions):
     return package_dir, manifest
 
 
-def _smoke_entry(package_dir):
-    entry = os.path.join(package_dir, ENTRY_RELATIVE)
+def _smoke_entries(package_dir):
     environment = dict(os.environ)
     environment.pop("PYTHONPATH", None)
     environment.pop("PYTHONHOME", None)
-    result = subprocess.run(
-        [sys.executable, "-I", "-B", "-S", entry, "--help"],
-        cwd=package_dir,
-        env=environment,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-    if result.returncode != 0:
-        raise BuildError(
-            "packaged entry did not start: rc=%d stderr=%s"
-            % (result.returncode, result.stderr.strip())
+    for _module_name, entry_relative in MODULE_ENTRIES:
+        entry = os.path.join(package_dir, entry_relative)
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-S", entry, "--help"],
+            cwd=package_dir,
+            env=environment,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
         )
+        if result.returncode != 0:
+            raise BuildError(
+                "packaged entry %s did not start: rc=%d stderr=%s"
+                % (entry_relative, result.returncode, result.stderr.strip())
+            )
 
 
 def build(output_root, version=DEFAULT_SKILL_VERSION):
@@ -277,7 +311,7 @@ def build(output_root, version=DEFAULT_SKILL_VERSION):
         shutil.rmtree(staging)
     try:
         staged_package, manifest = _stage(staging, version, versions)
-        _smoke_entry(staged_package)
+        _smoke_entries(staged_package)
         if os.path.isdir(final_package):
             existing = _load_json(os.path.join(final_package, "manifest.json"))
             expected = {
@@ -287,6 +321,7 @@ def build(output_root, version=DEFAULT_SKILL_VERSION):
                     "skillVersion",
                     "module",
                     "moduleVersion",
+                    "modules",
                     "efsCoreVersion",
                     "contractVersion",
                     "entryPoint",
@@ -356,6 +391,25 @@ def verify_package(package_dir):
             problems.append("listed file is absent: %s" % relative)
     for relative in sorted(actual - expected):
         problems.append("unexpected file: %s" % relative)
+    modules = manifest.get("modules")
+    if modules is not None:
+        if not isinstance(modules, list) or not modules:
+            problems.append("manifest modules must be a non-empty array")
+        else:
+            for index, spec in enumerate(modules):
+                if not isinstance(spec, dict):
+                    problems.append("manifest modules[%d] is not an object" % index)
+                    continue
+                for field in ("module", "moduleVersion", "entryPoint"):
+                    if not spec.get(field):
+                        problems.append(
+                            "manifest modules[%d] is missing %s" % (index, field)
+                        )
+                relative = spec.get("entryPoint")
+                if relative and relative not in expected:
+                    problems.append(
+                        "module entry point is not a manifest file: %s" % relative
+                    )
     sums_path = os.path.join(package_dir, "SHA256SUMS")
     if not os.path.isfile(sums_path):
         problems.append("SHA256SUMS is missing")
@@ -495,9 +549,10 @@ def main(argv=None):
                 % (status, package, manifest["skillVersion"])
             )
             print(
-                "skill=%s module=%s/%s efs_core=%s contracts=%s files=%d"
+                "skill=%s modules=%d legacy=%s/%s efs_core=%s contracts=%s files=%d"
                 % (
                     manifest["skill"],
+                    len(manifest.get("modules") or []),
                     manifest["module"],
                     manifest["moduleVersion"],
                     manifest["efsCoreVersion"],
