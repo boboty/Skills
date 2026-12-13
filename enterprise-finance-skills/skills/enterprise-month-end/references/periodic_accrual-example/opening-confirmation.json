@@ -1,0 +1,1 @@
+{"companyId":"demo-acme","confirmedAt":"2025-12-31T23:59:59Z","contentSha256":"1db17c364d35e862c9c4864eef96b5c8e91ae0f62f688658f38db17f906266fe","currency":"CNY","id":"opening-2026-02","kind":"opening-baseline","ledgerId":"ledger-001","module":"periodic-expense-accrual","objectId":"expense-item-001","periodId":"2026-02","schemaVersion":"efs/snapshot-confirmation/v1"}

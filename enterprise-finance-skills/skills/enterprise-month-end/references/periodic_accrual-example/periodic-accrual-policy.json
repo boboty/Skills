@@ -1,0 +1,1 @@
+{"companyId":"demo-acme","currency":"CNY","ledgerId":"ledger-001","module":"periodic-expense-accrual","policyId":"periodic-explicit","revision":1,"schemaVersion":"efs/periodic-accrual-policy/v1","supportedFrequencies":["MONTHLY","QUARTERLY","SEMIANNUAL","ANNUAL"],"supportedNatures":["ACCRUAL"],"supportedReversalPolicies":["NONE","MANUAL_ONLY"]}

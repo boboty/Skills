@@ -1,0 +1,9 @@
+status=success
+decision=new
+businessId=c158f477b6deefdd680a01016dcb9104474242c0ef3245beaf105cf65b884d7f
+executionId=33333333-3333-4333-a333-333333333333
+candidates=1
+snapshotDraft=yes
+accrualStatus=accrued
+occurrencesDone=3
+cumulativeAccrued=3600.00
