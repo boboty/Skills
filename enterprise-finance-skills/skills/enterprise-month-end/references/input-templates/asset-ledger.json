@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "efs/asset-ledger/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "module": "fixed-asset-depreciation",
+  "assetId": "asset-001",
+  "revision": 1,
+  "assetName": "虚构数控机床",
+  "usage": "production",
+  "depreciationPolicyId": "straight-line-explicit",
+  "depreciationPolicyRevision": 1,
+  "originalCost": "120000.00",
+  "residualValue": "6000.00",
+  "usefulLifeMonths": 60,
+  "inServiceDate": "2026-01-15"
+}

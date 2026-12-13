@@ -184,3 +184,56 @@ sourceSystem, sourceId])`；`voucherId = executionId + "/" + slot`；
 - 契约版本：`v1`（`schemaVersion` 固定字符串，读取端不认识即拒绝，无隐式升级）。
 - 公共层版本：`1.0.0`（`efs_core.__version__`）。
 - 样例计算实现版本：`moduleVersion` 为 `1.0.0`，仅用于虚构校验样例。
+
+## 12. EFS-02 固定资产折旧（首个可独立安装包）
+
+第 1–11 节描述已验收的 EFS-01 公共基线与样例，保持原样；本节只记录 EFS-02
+新增的能力。EFS-02 不修改 `docs/`、`contracts/v1/` 或 `efs_core/`。
+
+- **专业模块**：`skills/enterprise-month-end/scripts/depreciation.py` 实现单资产、
+  单自然月、年限平均法的折旧计算、起止月规则、尾期补齐、提足停止、处置与期中接入。
+- **共享机制**：`month_end_snapshot.py`（版本化快照、前序摘要链、显式确认、原子发布、
+  并发锁与版本替代）、`month_end_assembly.py`（材料加载与组合）、
+  `month_end_result.py` 新增可选计算钩子。EFS-01 不传钩子时行为不变。
+- **Skill 包**：`skills/enterprise-month-end/` 含 `SKILL.md`、入口
+  `scripts/enterprise_month_end.py` 与 `references/` 模块说明、输入模板。
+- **命令**（均在子工程根执行；材料全部为虚构）：
+
+```sh
+# 运行、复算与凭显式确认发布
+python3 -I -B -S skills/enterprise-month-end/scripts/enterprise_month_end.py run \
+    --materials <材料目录> --store <受控状态目录> --out <输出目录> \
+    [--opening <期初快照> --opening-confirmation <期初确认>]
+python3 -I -B -S skills/enterprise-month-end/scripts/enterprise_month_end.py verify \
+    --materials <材料目录> --store <受控状态目录>
+python3 -I -B -S skills/enterprise-month-end/scripts/enterprise_month_end.py publish \
+    --materials <材料目录> --store <受控状态目录> --confirmation <期末确认> \
+    [--confirmation-evidence <外部过账/调整证据>] [--result <待发布结果>] \
+    [--correction-authorization <更正授权> \
+     --correct-current-version <预期版本> --correct-current-sha256 <预期摘要>]
+
+# 构建、校验与自检独立安装包（输出在 .gitignore 排除的 dist/）
+python3 -I -B -S tools/build_package.py build
+python3 -I -B -S tools/build_package.py verify --package dist/1.0.0/enterprise-month-end
+python3 -I -B -S tools/build_package.py selfcheck
+```
+
+- **打包**：`tools/build_package.py` 把入口、`efs_core` 副本、模块与共享代码复制进
+  `scripts/`，把契约闭包与模块说明复制进 `references/`，并生成含 Skill／模块／公共层／
+  契约版本与逐文件 SHA-256 的 `manifest.json` 和 `SHA256SUMS`。包按版本目录保存，
+  同名同版本幂等，不允许覆盖不同内容的旧包，旧包可独立运行。
+- **测试**：`tests/test_asset_computation.py`、`test_asset_cross_month.py`、
+  `test_asset_confirmation.py`、`test_asset_published.py`、`test_asset_package.py`。
+  完整测试仍为：
+
+```sh
+python3 -I -B -S -m unittest discover -s tests -t . -v
+```
+
+- **样例**：`examples/assets/v1/` 为虚构折旧材料与期初快照存储；`verify` 只读，
+  `run` 只写 `--out`，`publish` 只写受控 `--store`。成功只表示材料内部一致，
+  不等于业务状态已确认或已记账。
+- **确认与退出码**：`posted` 确认必须携带完整正式过账投影并逐项匹配原候选；
+  `notRequired` 只用于无候选的结果。更正/替代须显式授权并声明预期当前版本与摘要，
+  已入账金额变化须另附调整确认。入口/材料错误返回 `2`；业务阻断返回 `0` 但结果
+  `status=blocked`，调用方必须读取 `status`/`decision`。

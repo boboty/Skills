@@ -429,6 +429,31 @@ class MonthEndResult:
         }
 
 
+@dataclass(frozen=True)
+class ComputeContext:
+    """Inputs handed to an optional professional compute hook.
+
+    The hook is an extension point for a module such as depreciation. It
+    receives only already-validated contexts and must return
+    ``(details, candidates, issues, status)``. It is never called for the
+    ``duplicate``/``conflict``/``rejected`` decisions, mirroring how those
+    decisions produce no new candidates.
+    """
+
+    binding: object
+    company: object
+    policy: object
+    chart: object
+    period: object
+    source: object
+    review: object
+    module: str
+    module_version: str
+    business_id: str
+    execution_id: str
+    voucher_date: str
+
+
 def _valid_pointer(text):
     if text == "":
         return True
@@ -723,6 +748,41 @@ def validate_result_against_context(
 
 
 @dataclass(frozen=True)
+class ModuleSource:
+    """An opaque, module-owned source projection kept by a history item.
+
+    EFS-02 and later modules project their professional input into their own
+    versioned source document (for example ``efs/asset-source/v1``). The common
+    layer cannot depend on that schema, so history keeps the raw mapping and
+    only validates the identity fields needed to bind the record. Evidence is
+    still recomputed from exactly this mapping, so a supplied history entry
+    whose source differs from the recorded one still fails the digest check.
+    """
+
+    raw: dict
+    company_id: str
+    ledger_id: str
+    period_id: str
+    source_system: str
+    source_id: str
+
+    def to_dict(self):
+        return self.raw
+
+
+def _parse_module_source(obj, path):
+    require_object(obj, path)
+    return ModuleSource(
+        raw=obj,
+        company_id=ids.require_id(obj.get("companyId"), path + "/companyId"),
+        ledger_id=ids.require_id(obj.get("ledgerId"), path + "/ledgerId"),
+        period_id=ids.require_id(obj.get("periodId"), path + "/periodId"),
+        source_system=ids.require_id(obj.get("sourceSystem"), path + "/sourceSystem"),
+        source_id=ids.require_id(obj.get("sourceId"), path + "/sourceId"),
+    )
+
+
+@dataclass(frozen=True)
 class HistoryItem:
     raw: dict
     result: MonthEndResult
@@ -773,8 +833,15 @@ def parse_history(obj, path="/history"):
             "review": parse_review(
                 materials_raw["review"], item_path + "/materials/review"
             ),
-            "source": SourceDocument.from_mapping(
-                materials_raw["source"], item_path + "/materials/source"
+            "source": (
+                _parse_module_source(
+                    materials_raw["source"], item_path + "/materials/source"
+                )
+                if isinstance(materials_raw["source"], dict)
+                and "schemaVersion" in materials_raw["source"]
+                else SourceDocument.from_mapping(
+                    materials_raw["source"], item_path + "/materials/source"
+                )
             ),
             "reviewEvidence": parse_review_evidence(
                 materials_raw["reviewEvidence"], item_path + "/materials/reviewEvidence"
@@ -1263,6 +1330,51 @@ def _candidate_projection(candidates):
     return totals
 
 
+def parse_posting_projection(obj, path="/posting"):
+    """Validate an EFS-01 formal posting projection and return it unchanged."""
+    _parse_posting(obj, path)
+    return obj
+
+
+def posting_totals(obj, path="/posting"):
+    """Return ``(slot, accountCode, side) -> Decimal`` for a projection."""
+    _parse_posting(obj, path)
+    return _sum_projection(obj["entries"], path)
+
+
+def check_posting_projection(result, obj, currency, as_of=None, path="/posting"):
+    """Check a posted projection against the immutable original result.
+
+    Reuses the EFS-01 rules: identity, execution, period, currency, the
+    ``postedAt`` window and exact per-``(slot, accountCode, side)`` totals.
+    """
+    _parse_posting(obj, path)
+    record = result.execution_record
+    if obj["companyId"] != record.company_id or obj["ledgerId"] != record.ledger_id:
+        fail(E.E_POSTING_MISMATCH, path, "posting belongs to another company or ledger")
+    if obj["businessId"] != record.business_id:
+        fail(E.E_POSTING_MISMATCH, path + "/businessId", "posting belongs to another business")
+    if obj["executionId"] != record.execution_id:
+        fail(E.E_POSTING_MISMATCH, path + "/executionId", "posting references another execution")
+    if obj["periodId"] != record.period_id:
+        fail(E.E_POSTING_MISMATCH, path + "/periodId", "posting period differs")
+    if obj["currency"] != currency:
+        fail(E.E_POSTING_MISMATCH, path + "/currency", "posting currency differs")
+    if as_of is not None:
+        posted_at = _parse_ts(obj["postedAt"])
+        if posted_at < _parse_ts(record.finished_at):
+            fail(E.E_EVIDENCE_EXPIRED, path + "/postedAt", "postedAt precedes the execution end")
+        if posted_at > _parse_ts(as_of):
+            fail(E.E_EVIDENCE_EXPIRED, path + "/postedAt", "postedAt is after asOf")
+    if _sum_projection(obj["entries"], path) != _candidate_projection(result.candidate_vouchers):
+        fail(
+            E.E_POSTING_MISMATCH,
+            path + "/entries",
+            "posting projection does not match the original candidates",
+        )
+    return obj
+
+
 def _analyze(
     binding,
     company,
@@ -1640,12 +1752,17 @@ def evaluate(
     voucher_date=None,
     opening=None,
     previous_material=None,
+    compute=None,
 ):
     """Evaluate one explicit attempt and return a complete MonthEndResult.
 
     Entry failures (binding/context/required material/raw parsing) raise
     EfsError. Once identity and evidence can be established, an inconsistent
     history or business validation failure is reported as a ``blocked`` result.
+
+    ``compute`` is an optional professional hook (see :class:`ComputeContext`).
+    When it is omitted the EFS-01 fictional single-amount computation runs, so
+    existing callers and fixtures keep their exact behaviour.
     """
     require_uuid4(execution_id, "/executionId")
     ids.parse_timestamp(started_at, "/startedAt")
@@ -1767,6 +1884,81 @@ def evaluate(
             (),
             (),
             issues,
+        )
+
+    if compute is not None:
+        context = ComputeContext(
+            binding=binding,
+            company=company,
+            policy=policy,
+            chart=chart,
+            period=period,
+            source=source,
+            review=review,
+            module=module,
+            module_version=module_version,
+            business_id=business,
+            execution_id=execution_id,
+            voucher_date=voucher_date,
+        )
+        try:
+            if period.status != "open":
+                fail(
+                    E.E_PERIOD_CLOSED,
+                    "/period/status",
+                    "the accounting period is closed",
+                )
+            details_out, candidates_out, issues_out, status_out = compute(context)
+        except EfsError as error:
+            status_out = "blocked"
+            details_out = ()
+            candidates_out = ()
+            issues_out = (
+                Issue(error.code, "blocking", _issue_path(error.path), error.message),
+            )
+        else:
+            details_out = tuple(details_out)
+            candidates_out = tuple(candidates_out)
+            issues_out = tuple(issues_out)
+            try:
+                if status_out != _expected_status(issues_out):
+                    fail(
+                        E.E_STATUS_INCONSISTENT,
+                        "/monthEndResult/issues",
+                        "computed status does not match issue severities",
+                    )
+                if status_out == "blocked" and candidates_out:
+                    fail(
+                        E.E_STATUS_INCONSISTENT,
+                        "/monthEndResult/candidateVouchers",
+                        "a blocked result must not carry candidates",
+                    )
+            except EfsError as error:
+                status_out = "blocked"
+                details_out = ()
+                candidates_out = ()
+                issues_out = (
+                    Issue(error.code, "blocking", _issue_path(error.path), error.message),
+                )
+        return _build_result(
+            binding,
+            company,
+            policy,
+            chart,
+            period,
+            source,
+            review,
+            evidence,
+            module,
+            module_version,
+            execution_id,
+            started_at,
+            plan.decision,
+            plan.previous,
+            status_out,
+            details_out,
+            candidates_out,
+            issues_out,
         )
 
     # new or replace: run the fixed fictional computation, not a business policy.

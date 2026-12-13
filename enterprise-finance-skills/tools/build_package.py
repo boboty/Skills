@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""Build, verify and self-check an independent enterprise-month-end package.
+
+The build is intentionally boring and reproducible. It copies the entry point,
+the professional module, the shared month-end code and a fixed copy of
+``efs_core`` into ``scripts/``; copies the module references and the contract
+closure into ``references/``; and writes a manifest that records the skill,
+module, public-layer and contract versions plus one SHA-256 per payload file.
+
+Layout under the output root (the parent directory carries the skill version)::
+
+    <output>/<skillVersion>/enterprise-month-end/
+        SKILL.md
+        manifest.json
+        SHA256SUMS
+        scripts/        entry, depreciation, assembly, result, snapshot, efs_core/
+        references/     contracts/ + module docs + input templates
+
+A build never overwrites an existing package: an identical package is reported
+as unchanged, a different one is a hard error so older packages keep working.
+
+Commands::
+
+    python3 tools/build_package.py build     [--output DIR] [--version V]
+    python3 tools/build_package.py verify    --package DIR
+    python3 tools/build_package.py selfcheck [--output DIR] [--version V]
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SUBPROJECT = os.path.dirname(HERE)
+SKILL_DIR = os.path.join(SUBPROJECT, "skills", "enterprise-month-end")
+SCRIPTS_SRC = os.path.join(SKILL_DIR, "scripts")
+REFERENCES_SRC = os.path.join(SKILL_DIR, "references")
+CONTRACTS_SRC = os.path.join(SUBPROJECT, "contracts", "v1")
+EXAMPLES_SRC = os.path.join(SUBPROJECT, "examples", "assets", "v1")
+
+SKILL_NAME = "enterprise-month-end"
+MODULE_NAME = "fixed-asset-depreciation"
+CONTRACT_VERSION = "v1"
+MANIFEST_VERSION = "efs/month-end-package/v1"
+DEFAULT_SKILL_VERSION = "1.0.0"
+ENTRY_RELATIVE = "scripts/enterprise_month_end.py"
+
+ROOT_MODULES = ("month_end_assembly.py", "month_end_result.py", "month_end_snapshot.py")
+SCRIPT_MODULES = ("enterprise_month_end.py", "depreciation.py")
+PACKAGE_ROOT_FILES = ("SKILL.md",)
+
+# The contracts that this Skill actually consumes. month-end-result refers to
+# voucher and execution-record; the rest are self-contained. The closure is
+# resolved from the JSON itself rather than assumed.
+CONTRACT_ROOTS = (
+    "company.schema.json",
+    "accounting-policy.schema.json",
+    "chart-of-accounts.schema.json",
+    "accounting-period.schema.json",
+    "voucher.schema.json",
+    "execution-record.schema.json",
+    "month-end-result.schema.json",
+)
+
+IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
+
+
+class BuildError(Exception):
+    pass
+
+
+def _sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(path):
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
+def _write_bytes(path, data):
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "wb") as handle:
+        handle.write(data)
+
+
+def _detect_mode(path):
+    return "100755" if os.stat(path).st_mode & 0o100 else "100644"
+
+
+def _load_json(path):
+    with open(path, "rb") as handle:
+        return json.loads(handle.read().decode("utf-8"))
+
+
+def _external_refs(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == "$ref" and isinstance(item, str) and not item.startswith("#"):
+                yield item.split("#", 1)[0]
+            else:
+                for ref in _external_refs(item):
+                    yield ref
+    elif isinstance(value, list):
+        for item in value:
+            for ref in _external_refs(item):
+                yield ref
+
+
+def contract_closure():
+    """Return ``{name: bytes}`` for the local contract closure."""
+    pending = list(CONTRACT_ROOTS)
+    seen = {}
+    while pending:
+        name = pending.pop()
+        if name in seen:
+            continue
+        path = os.path.join(CONTRACTS_SRC, name)
+        if not os.path.isfile(path):
+            raise BuildError("contract is missing: %s" % name)
+        with open(path, "rb") as handle:
+            payload = handle.read()
+        seen[name] = payload
+        for ref in _external_refs(_load_json(path)):
+            if ref not in seen:
+                pending.append(ref)
+    return seen
+
+
+def _source_versions():
+    saved = list(sys.path)
+    for path in reversed((SCRIPTS_SRC, SUBPROJECT)):
+        if path not in sys.path:
+            sys.path.insert(0, path)
+    try:
+        import efs_core  # noqa: F401
+        import depreciation  # noqa: F401
+    finally:
+        sys.path[:] = saved
+    return {
+        "efsCoreVersion": efs_core.__version__,
+        "moduleVersion": depreciation.MODULE_VERSION,
+    }
+
+
+def _iter_files(root):
+    for directory, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(
+            name for name in dirnames if name not in ("__pycache__",)
+        )
+        for name in sorted(filenames):
+            if name == ".DS_Store" or name.endswith(".pyc"):
+                continue
+            yield os.path.join(directory, name)
+
+
+def _manifest_payload(package_dir, versions, skill_version):
+    files = []
+    for path in _iter_files(package_dir):
+        relative = os.path.relpath(path, package_dir).replace(os.sep, "/")
+        if relative in ("manifest.json", "SHA256SUMS"):
+            continue
+        files.append(
+            {
+                "path": relative,
+                "sha256": _sha256_file(path),
+                "size": os.path.getsize(path),
+                "mode": _detect_mode(path),
+            }
+        )
+    files.sort(key=lambda item: item["path"])
+    closure = contract_closure()
+    return {
+        "schemaVersion": MANIFEST_VERSION,
+        "skill": SKILL_NAME,
+        "skillVersion": skill_version,
+        "module": MODULE_NAME,
+        "moduleVersion": versions["moduleVersion"],
+        "efsCoreVersion": versions["efsCoreVersion"],
+        "contractVersion": CONTRACT_VERSION,
+        "python": ">=3.9",
+        "entryPoint": ENTRY_RELATIVE,
+        "contractClosure": sorted(closure),
+        "commands": ["run", "verify", "publish"],
+        "files": files,
+    }
+
+
+def _sums_text(manifest, package_dir):
+    digests = {item["path"]: item["sha256"] for item in manifest["files"]}
+    digests["manifest.json"] = _sha256_file(os.path.join(package_dir, "manifest.json"))
+    return "".join("%s  %s\n" % (digests[path], path) for path in sorted(digests))
+
+
+def _stage(staging_dir, skill_version, versions):
+    package_dir = os.path.join(staging_dir, SKILL_NAME)
+    os.makedirs(package_dir)
+    for name in PACKAGE_ROOT_FILES:
+        shutil.copy2(os.path.join(SKILL_DIR, name), os.path.join(package_dir, name))
+    scripts = os.path.join(package_dir, "scripts")
+    os.makedirs(scripts)
+    for name in ROOT_MODULES:
+        shutil.copy2(
+            os.path.join(SUBPROJECT, name), os.path.join(scripts, name)
+        )
+    for name in SCRIPT_MODULES:
+        shutil.copy2(os.path.join(SCRIPTS_SRC, name), os.path.join(scripts, name))
+    shutil.copytree(
+        os.path.join(SUBPROJECT, "efs_core"),
+        os.path.join(scripts, "efs_core"),
+        ignore=IGNORE,
+    )
+    references = os.path.join(package_dir, "references")
+    shutil.copytree(REFERENCES_SRC, references, ignore=IGNORE)
+    contracts = os.path.join(references, "contracts")
+    os.makedirs(contracts)
+    for name, payload in sorted(contract_closure().items()):
+        _write_bytes(os.path.join(contracts, name), payload)
+    manifest = _manifest_payload(package_dir, versions, skill_version)
+    manifest_path = os.path.join(package_dir, "manifest.json")
+    _write_bytes(
+        manifest_path,
+        (
+            json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+        ).encode("utf-8"),
+    )
+    _write_bytes(
+        os.path.join(package_dir, "SHA256SUMS"),
+        _sums_text(manifest, package_dir).encode("utf-8"),
+    )
+    return package_dir, manifest
+
+
+def _smoke_entry(package_dir):
+    entry = os.path.join(package_dir, ENTRY_RELATIVE)
+    environment = dict(os.environ)
+    environment.pop("PYTHONPATH", None)
+    environment.pop("PYTHONHOME", None)
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-S", entry, "--help"],
+        cwd=package_dir,
+        env=environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise BuildError(
+            "packaged entry did not start: rc=%d stderr=%s"
+            % (result.returncode, result.stderr.strip())
+        )
+
+
+def build(output_root, version=DEFAULT_SKILL_VERSION):
+    """Build one versioned package and return ``(status, package_dir, manifest)``."""
+    output_root = os.path.abspath(output_root)
+    os.makedirs(output_root, exist_ok=True)
+    final_parent = os.path.join(output_root, version)
+    final_package = os.path.join(final_parent, SKILL_NAME)
+    versions = _source_versions()
+    if os.path.isdir(final_package):
+        problems = verify_package(final_package)
+        if problems:
+            raise BuildError(
+                "an existing package at %s is different or broken; it is kept "
+                "unchanged: %s" % (final_package, "; ".join(problems[:3]))
+            )
+    staging = os.path.join(output_root, ".staging-%d" % os.getpid())
+    if os.path.exists(staging):
+        shutil.rmtree(staging)
+    try:
+        staged_package, manifest = _stage(staging, version, versions)
+        _smoke_entry(staged_package)
+        if os.path.isdir(final_package):
+            existing = _load_json(os.path.join(final_package, "manifest.json"))
+            expected = {
+                key: manifest[key]
+                for key in (
+                    "skill",
+                    "skillVersion",
+                    "module",
+                    "moduleVersion",
+                    "efsCoreVersion",
+                    "contractVersion",
+                    "entryPoint",
+                    "contractClosure",
+                    "files",
+                )
+            }
+            actual = {key: existing.get(key) for key in expected}
+            if actual != expected:
+                raise BuildError(
+                    "the existing package at %s differs from the current source; "
+                    "remove it or build another version" % final_package
+                )
+            return "unchanged", final_package, existing
+        if os.path.exists(final_parent):
+            raise BuildError("the version directory already exists: %s" % final_parent)
+        os.replace(staging, final_parent)
+    finally:
+        if os.path.exists(staging):
+            shutil.rmtree(staging, ignore_errors=True)
+    return "built", final_package, manifest
+
+
+def verify_package(package_dir):
+    """Return a list of problems; an empty list means the package is intact."""
+    problems = []
+    package_dir = os.path.abspath(package_dir)
+    manifest_path = os.path.join(package_dir, "manifest.json")
+    if not os.path.isfile(manifest_path):
+        return ["manifest.json is missing"]
+    try:
+        manifest = _load_json(manifest_path)
+    except (OSError, ValueError) as error:
+        return ["manifest.json is unreadable: %s" % error]
+    if manifest.get("schemaVersion") != MANIFEST_VERSION:
+        problems.append("unexpected manifest schemaVersion")
+    for field in (
+        "skill",
+        "skillVersion",
+        "module",
+        "moduleVersion",
+        "efsCoreVersion",
+        "contractVersion",
+    ):
+        if not manifest.get(field):
+            problems.append("manifest is missing %s" % field)
+    expected = set()
+    for item in manifest.get("files", []):
+        relative = item.get("path")
+        expected.add(relative)
+        path = os.path.join(package_dir, relative)
+        if not os.path.isfile(path):
+            problems.append("missing file: %s" % relative)
+            continue
+        if _sha256_file(path) != item.get("sha256"):
+            problems.append("digest mismatch: %s" % relative)
+        if os.path.getsize(path) != item.get("size"):
+            problems.append("size mismatch: %s" % relative)
+    actual = set()
+    for path in _iter_files(package_dir):
+        relative = os.path.relpath(path, package_dir).replace(os.sep, "/")
+        if relative in ("manifest.json", "SHA256SUMS"):
+            continue
+        actual.add(relative)
+    for relative in sorted(expected - actual):
+        if relative not in ("manifest.json", "SHA256SUMS"):
+            problems.append("listed file is absent: %s" % relative)
+    for relative in sorted(actual - expected):
+        problems.append("unexpected file: %s" % relative)
+    sums_path = os.path.join(package_dir, "SHA256SUMS")
+    if not os.path.isfile(sums_path):
+        problems.append("SHA256SUMS is missing")
+    else:
+        with open(sums_path, "r", encoding="utf-8") as handle:
+            listed = {}
+            for line in handle:
+                line = line.rstrip("\n")
+                if not line:
+                    continue
+                digest, _, name = line.partition("  ")
+                listed[name] = digest
+        for item in manifest.get("files", []):
+            relative = item.get("path")
+            if listed.get(relative) != item.get("sha256"):
+                problems.append("SHA256SUMS mismatch: %s" % relative)
+    contracts = os.path.join(package_dir, "references", "contracts")
+    closure = manifest.get("contractClosure") or []
+    available = set(os.listdir(contracts)) if os.path.isdir(contracts) else set()
+    for name in closure:
+        if name not in available:
+            problems.append("contract closure entry is missing: %s" % name)
+    for name in sorted(available):
+        if not name.endswith(".schema.json"):
+            continue
+        for ref in _external_refs(_load_json(os.path.join(contracts, name))):
+            if ref not in available:
+                problems.append("%s references a missing contract %s" % (name, ref))
+    entry = os.path.join(package_dir, ENTRY_RELATIVE)
+    if not os.path.isfile(entry):
+        problems.append("entry point is missing")
+    return problems
+
+
+def _run_entry(entry, arguments, cwd):
+    environment = dict(os.environ)
+    environment.pop("PYTHONPATH", None)
+    environment.pop("PYTHONHOME", None)
+    return subprocess.run(
+        [sys.executable, "-I", "-B", "-S", entry] + list(arguments),
+        cwd=cwd,
+        env=environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+
+
+def selfcheck(output_root, version=DEFAULT_SKILL_VERSION):
+    """Build, then run the installed package on fictional material copies."""
+    status, package_dir, _manifest = build(output_root, version)
+    problems = verify_package(package_dir)
+    if problems:
+        raise BuildError("package verify failed: %s" % "; ".join(problems))
+    entry = os.path.join(package_dir, ENTRY_RELATIVE)
+    temporary = tempfile.mkdtemp(prefix="efs02-selfcheck-")
+    report = {"status": status, "package": package_dir, "checks": []}
+    try:
+        materials = os.path.join(temporary, "materials")
+        shutil.copytree(EXAMPLES_SRC, materials, ignore=IGNORE)
+        unrelated = os.path.join(temporary, "unrelated")
+        os.makedirs(unrelated)
+        store = os.path.join(materials, "snapshot-store")
+
+        verify = _run_entry(
+            entry, ["verify", "--materials", materials, "--store", store], unrelated
+        )
+        report["checks"].append(
+            {
+                "name": "verify-fictional-example",
+                "returncode": verify.returncode,
+                "stdout": verify.stdout.strip(),
+                "stderr": verify.stderr.strip(),
+            }
+        )
+        if verify.returncode != 0 or "EFS-02 verify: OK" not in verify.stdout:
+            raise BuildError("installed verify failed: %s" % verify.stderr.strip())
+
+        fresh_store = os.path.join(temporary, "fresh-store")
+        out = os.path.join(temporary, "out")
+        run = _run_entry(
+            entry,
+            [
+                "run",
+                "--materials",
+                materials,
+                "--store",
+                fresh_store,
+                "--opening",
+                os.path.join(materials, "opening-snapshot.json"),
+                "--opening-confirmation",
+                os.path.join(materials, "opening-confirmation.json"),
+                "--out",
+                out,
+                "--execution-id",
+                "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+                "--started-at",
+                "2026-12-31T10:00:00Z",
+            ],
+            unrelated,
+        )
+        report["checks"].append(
+            {
+                "name": "run-fresh-store",
+                "returncode": run.returncode,
+                "stdout": run.stdout.strip(),
+                "stderr": run.stderr.strip(),
+            }
+        )
+        if run.returncode != 0:
+            raise BuildError("installed run failed: %s" % run.stderr.strip())
+        for name in ("month-end-result.json", "execution-record.json", "summary.txt"):
+            if not os.path.isfile(os.path.join(out, name)):
+                raise BuildError("installed run did not write %s" % name)
+    finally:
+        shutil.rmtree(temporary, ignore_errors=True)
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build or verify the enterprise-month-end package.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    build_parser = sub.add_parser("build")
+    build_parser.add_argument("--output", default=os.path.join(SUBPROJECT, "dist"))
+    build_parser.add_argument("--version", default=DEFAULT_SKILL_VERSION)
+    verify_parser = sub.add_parser("verify")
+    verify_parser.add_argument("--package", required=True)
+    check_parser = sub.add_parser("selfcheck")
+    check_parser.add_argument("--output", default=os.path.join(SUBPROJECT, "dist"))
+    check_parser.add_argument("--version", default=DEFAULT_SKILL_VERSION)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "build":
+            status, package, manifest = build(args.output, args.version)
+            print(
+                "package %s: %s (%s)"
+                % (status, package, manifest["skillVersion"])
+            )
+            print(
+                "skill=%s module=%s/%s efs_core=%s contracts=%s files=%d"
+                % (
+                    manifest["skill"],
+                    manifest["module"],
+                    manifest["moduleVersion"],
+                    manifest["efsCoreVersion"],
+                    manifest["contractVersion"],
+                    len(manifest["files"]),
+                )
+            )
+            return 0
+        if args.command == "verify":
+            problems = verify_package(args.package)
+            if problems:
+                for problem in problems:
+                    print("PACKAGE_PROBLEM: %s" % problem)
+                return 1
+            print("package verify: OK")
+            return 0
+        report = selfcheck(args.output, args.version)
+        for check in report["checks"]:
+            print(
+                "selfcheck %s: rc=%d %s"
+                % (check["name"], check["returncode"], check["stdout"])
+            )
+        print("selfcheck: OK (%s)" % report["package"])
+        return 0
+    except BuildError as error:
+        print("BUILD_FAILED: %s" % error, file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
