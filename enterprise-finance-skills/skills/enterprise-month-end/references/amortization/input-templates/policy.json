@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "efs/amortization-policy/v1",
+  "companyId": "demo-03",
+  "ledgerId": "ledger-003",
+  "currency": "CNY",
+  "module": "generic-amortization",
+  "policyId": "straight-line-explicit",
+  "revision": 1,
+  "amortizationMethod": "STRAIGHT_LINE",
+  "startRule": "MONTH_AFTER_IN_SERVICE",
+  "endRule": "MATURITY_MONTH",
+  "usageAccounts": [
+    {
+      "usage": "operations",
+      "expenseAccountCode": "6601",
+      "accumulatedAmortizationCode": "1702"
+    }
+  ]
+}

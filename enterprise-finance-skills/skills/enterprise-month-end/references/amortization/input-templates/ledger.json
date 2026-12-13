@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "efs/amortization-ledger/v1",
+  "companyId": "demo-03",
+  "ledgerId": "ledger-003",
+  "currency": "CNY",
+  "module": "generic-amortization",
+  "objectId": "intangible-001",
+  "revision": 1,
+  "objectName": "虚构软件著作权",
+  "category": "INTANGIBLE_ASSET",
+  "usage": "operations",
+  "amortizationPolicyId": "straight-line-explicit",
+  "amortizationPolicyRevision": 1,
+  "originalAmount": "36000.00",
+  "residualValue": "0.00",
+  "termMonths": 36,
+  "inServiceDate": "2026-01-15"
+}
