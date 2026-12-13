@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.efs.local/v1/company.schema.json",
+  "title": "EFS Company v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "companyId", "ledgerId", "name", "currency"],
+  "properties": {
+    "schemaVersion": {"const": "efs/company/v1"},
+    "companyId": {"$ref": "#/$defs/id"},
+    "ledgerId": {"$ref": "#/$defs/id"},
+    "name": {"type": "string", "pattern": "\\S"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"}
+  }
+}

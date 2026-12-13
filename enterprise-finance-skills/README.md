@@ -1,0 +1,186 @@
+# enterprise-finance-skills — EFS-01 公共数据契约与工程基线
+
+本目录是 Skills 仓库中的企业财务技能体系子工程。当前处于 **EFS-01：公共数据
+契约与工程基线**，交付公共数据契约、严格运行时、月末组合结果离线校验器与测试。
+它不是已发布的业务 Skill，不提供可触发的记账、关账或申报入口。
+
+冻结架构基线 v1.1 的四份文档保存在 `docs/`，本实现不改动其中任何一份。
+EFS-02 至 EFS-10、企业税务（enterprise-tax）与库存台账均不在本轮范围内。
+
+## 1. 范围与边界
+
+- 单次执行只处理一个企业、一套账、一种本位币、一个自然月和一个可独立重算的
+  业务单元。调用者显式传入全部材料，程序不扫描目录、不记住上次选择、不从路径
+  或显示名推导身份。
+- 只读本地 UTF-8 JSON 虚构样例；不连接数据库、Web、MCP、外部财务系统或税票
+  接口，不读取真实企业资料，不提供真实记账、报税、开票、自动关账或支付能力。
+- 月末复核的历史、撤回、替代、正式过账投影与财务状态全部由调用者显式提供。
+  程序只校验这些材料的内部一致性；散列、ID 和布尔声明都不能证明操作者身份、
+  实际过账或全局唯一性。
+- 公共层（`efs_core/`）不依赖任何业务 Skill，也不引入通用规则引擎、统一任务
+  调度框架、事件总线或公共服务平台。专业计算、尾差归属和调整业务留给后续模块。
+
+## 2. 目录
+
+```text
+enterprise-finance-skills/
+├── README.md
+├── .gitignore
+├── docs/                       冻结的 EFS-01 架构 v1.1 文档（不修改）
+├── contracts/v1/               七份 JSON Schema（Draft 2020-12）
+├── examples/v1/                七份正例 + 绑定、来源、复核、复核依据、历史
+├── efs_core/                   严格 JSON、上下文、金额、标识、候选与执行记录
+├── month_end_result.py         月末组合结果离线校验入口
+├── tests/                      标准库 unittest 测试
+├── schema_tests/               独立 Schema 验证与模型一致性测试
+└── requirements-dev.txt        仅 Schema 开发测试使用的固定开发依赖
+```
+
+## 3. 运行环境
+
+- 实测：CPython **3.9.6**（macOS arm64），下文三条命令全部通过。
+- 最低支持：Python **3.9**（使用标准库 `dataclasses`、`zoneinfo` 之外的能力均
+  为 3.9 可用特性；不依赖第三方运行时）。
+- 运行时只使用标准库。系统时间、路径、区域设置和用户站点包均不参与身份推导。
+
+## 4. 命令
+
+以下命令均在子工程根目录执行。
+
+```sh
+# 1. 运行时完整测试（标准库；隔离模式，不加载用户站点包）
+python3 -I -B -S -m unittest discover -s tests -t . -v
+
+# 2. 校验一个显式虚构材料目录（只读，不写入）
+python3 -I -B -S month_end_result.py --verify examples/v1
+
+# 3. Schema 开发测试（需要先安装第 5 节的开发依赖）
+python3 -I -B -m unittest discover -s schema_tests -t . -v
+```
+
+第二条命令从脚本自身位置加载随附 `efs_core/`，因此可以把
+`efs_core/`、`month_end_result.py` 和 `examples/v1/` 复制到任意目录，并从无关
+工作目录用绝对路径运行；它只读取该目录中约定的文件，不写入安装目录。
+
+成功时输出简短验证结果并返回 `0`；失败时返回非零，输出稳定错误码与字段路径，
+不回显被拒绝的输入值。验证成功只表示材料内部一致，**不表示业务状态已确认**，
+也不表示已经记账。
+失败时另在标准输出标注 `decision=rejected`，表示记录中的判定不被本验证接受；
+这不是一次新的月末执行结果。
+
+## 5. 离线开发依赖
+
+仅 `schema_tests/` 需要第三方 Schema 引擎；运行包与第一条命令不需要。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-index --find-links <离线轮子目录> \
+    -r requirements-dev.txt
+.venv/bin/python -I -B -m unittest discover -s schema_tests -t . -v
+```
+
+`requirements-dev.txt` 固定了 `jsonschema`、`referencing`、`rpds-py`、`attrs`、
+`jsonschema-specifications` 与 `typing_extensions` 的实测版本。缺失依赖时
+`schema_tests/` 会明确导入失败，不允许以“跳过验证器”代替验证。
+
+## 6. 契约与样例
+
+`contracts/v1/` 与 `examples/v1/` 一一对应：
+
+| 对象 | Schema | 正例 |
+|---|---|---|
+| Company | `company.schema.json` | `company.json` |
+| AccountingPolicy | `accounting-policy.schema.json` | `accounting-policy.json` |
+| ChartOfAccounts | `chart-of-accounts.schema.json` | `chart-of-accounts.json` |
+| AccountingPeriod | `accounting-period.schema.json` | `accounting-period.json` |
+| Voucher | `voucher.schema.json` | `voucher.json` |
+| ExecutionRecord | `execution-record.schema.json` | `execution-record.json` |
+| MonthEndResult | `month-end-result.schema.json` | `month-end-result.json` |
+
+同一目录另含 `workspace-binding.json`、`source.json`、`review.json`、
+`review-evidence.json` 与 `history.json`。来源、复核与历史是月末侧输入，不新增
+公共 Schema，由 `month_end_result.py` 严格校验。
+
+规范 JSON 与摘要：`json.dumps(sort_keys=True, ensure_ascii=False,
+separators=(',', ':'), allow_nan=False)` 的 UTF-8 字节（无末尾换行）取 SHA-256。
+`businessId = H(["efs-key-v1", companyId, ledgerId, periodId, module,
+sourceSystem, sourceId])`；`voucherId = executionId + "/" + slot`；
+`inputSha256` 覆盖除 `company`、`review` 外的全部证据；`outputSha256` 覆盖
+`[details, candidateVouchers, issues]`，不含执行记录自身。
+
+三层校验职责必须分开：
+
+1. **原始 JSON 加载器**：UTF-8、语法、重复键、非有限数、非整数数值字面量
+   （`2.0`、`2e0`）。这些在解析为普通对象之前完成。
+2. **JSON Schema**：仅校验已解析实例的单件结构、类型、常量、枚举与字符串格式。
+   它无法恢复原始词法，也不承担跨对象语义。
+3. **Python 运行时**：真实日历、键唯一与数组排序、有效期、精度、借贷平衡、
+   跨对象引用、摘要、历史链与状态。不得用 Schema 单独证明这些。
+
+## 7. 金额、舍入与尾差
+
+- 金额只从十进制字符串构造 `Decimal`；不存在经 `float` 的金额路径，也不使用
+  进程默认精度做关键运算。超出支持范围（文本长度或有效位数上限）时明确报
+  能力限制，不静默丢位。
+- 词法严格：非负金额 `^(0|[1-9][0-9]*)(\.[0-9]+)?$`；拒绝指数、千分位、空格、
+  加号、前导零、负零与非有限值。最终金额小数位严格等于政策 `scale`。
+- `scale`、`rounding` 来自政策；首版支持 `HALF_UP` 与 `HALF_EVEN`，分别显式
+  映射到 `Decimal` 同名模式。其他精度不被改写为两位。
+- `roundingDelta = amount − rawAmount`，保留精确差值，零为 `"0"`。合计差额只
+  报告，不默认塞给末行，也不生成补平科目；缺少外部归属规则时阻断。
+- 借贷平衡要求精确相等，不设容差；量化为零的明细可保留，但不得生成零额分录。
+
+## 8. 月末判定边界（EFS-01 只校验，不记账）
+
+`review`、`review-evidence`（依据引用表）与 `history` 显式传入。程序检查：
+工作区绑定、业务身份、证据角色与摘要、依据有效期、历史链、当前版本、撤回、
+替代授权、正式过账投影净额与财务状态。
+
+判定顺序要点：入口身份与必需证据无法建立时在生成记录前拒绝；已可建立记录但
+历史缺件、依据坏损或自相矛盾时输出 `rejected` / `blocked`。有效判定包括
+`new`、`duplicate`、`conflict`、`replace` 与 `rejected`；只有 `new` / `replace`
+且执行成功或警告的记录成为版本节点。`duplicate` 不产生新明细或候选；警告的
+重复只保留一条指向 `/executionRecord/previousExecutionId` 的复核警告。
+`blocked` 必须没有候选凭证。`conflict` 与 `rejected` 不生成候选，也不得全额重发。
+
+`financialStatus` 独立于执行状态：`unknown` 一律拒绝；`unposted` 要求
+`inTransit: false`；`posted` 必须提供正式过账投影并与原候选按
+`(slot, accountCode, side)` 精确加总一致；`notRequired` 必须有非空理由且不能
+沿用已有候选的版本判重。
+
+历史中的成功替代节点必须保留其自身的撤回与替代授权依据。程序按该节点原始的
+复核材料逐项核验旧执行、撤回时点、授权时点、替代的新输入指纹与引用，不使用
+当前复核的证据补全历史，也不以当前资料复算历史财务事实。
+
+**明确不实现**：正式记账、过账、差额计算与调整凭证、反结账、跨月快照与结转、
+持久化状态机、锁服务、审批或账簿查询。差额复核只按契约规定处理边界，书面推演
+由后续模块或人工完成。样例中的 `fixture-check-01` 只模拟外部核查，不是真实证据。
+
+## 9. 数据隔离与脱敏
+
+- 企业映射、路径和显示名不充当身份；`(companyId, ledgerId, currency)` 由外部
+  工作区显式提供并逐项核对。账套错配、缺绑定和跨企业材料在入口或证据层拒绝。
+- 迁移路径或更名沿用原绑定与历史；空目录不能绕过防重。程序不根据目录是否为空
+  推断“首次处理”。
+- 错误码与字段路径是稳定接口；错误文本不回显原始值。测试只使用临时目录与虚构
+  样例，样例中不含真实企业、账号、税号或个人信息。
+- 所有上下文对象不可变；只读核验不会修改传入的历史、复核或结果材料。
+
+## 10. 测试组织与已知限制
+
+- `tests/`：标准库 `unittest`，覆盖原始 JSON、金额与舍入、日历与账套隔离、
+  凭证平衡与往返、标识稳定性、历史/撤回/替代/过账判定、结果状态、离线复制运行。
+- `schema_tests/`：用开发依赖验证七份 Schema 自身与七份正例，验证本地引用闭包，
+  并用同一批反例对照“Schema 拒绝”与“运行模型拒绝”。
+- Schema 不可能检查的项由运行时承担：科目排序与编码唯一、借贷平衡、政策 scale、
+  跨对象账套/期间/币种、原始键重复与数值词法。相关测试明确记录这一分工。
+- EFS-01 不验证跨月快照内容、相邻关系、并发或版本回滚；这些从 EFS-02 起另行
+  验收。也不存在“已发布 Skill 包”的入口、资源闭包或升级回滚验证。
+- `month_end_result.py --verify` 的结论只覆盖材料一致性；它不改变期间状态、不
+  生成执行记录、不输出候选凭证，也不确认财务处理状态。
+
+## 11. 版本
+
+- 契约版本：`v1`（`schemaVersion` 固定字符串，读取端不认识即拒绝，无隐式升级）。
+- 公共层版本：`1.0.0`（`efs_core.__version__`）。
+- 样例计算实现版本：`moduleVersion` 为 `1.0.0`，仅用于虚构校验样例。

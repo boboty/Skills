@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.efs.local/v1/month-end-result.schema.json",
+  "title": "EFS MonthEndResult v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "details",
+    "candidateVouchers",
+    "issues",
+    "executionRecord"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "efs/month-end-result/v1"},
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["detailId", "rawAmount", "amount", "roundingDelta"],
+        "properties": {
+          "detailId": {"type": "string", "pattern": "\\S"},
+          "rawAmount": {"$ref": "#/$defs/amount"},
+          "amount": {"$ref": "#/$defs/amount"},
+          "roundingDelta": {"$ref": "#/$defs/delta"},
+          "slot": {"$ref": "#/$defs/id"}
+        }
+      }
+    },
+    "candidateVouchers": {
+      "type": "array",
+      "items": {"$ref": "voucher.schema.json"}
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "severity", "path", "message"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$"},
+          "severity": {"enum": ["warning", "blocking"]},
+          "path": {
+            "type": "string",
+            "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+          },
+          "message": {"type": "string", "pattern": "\\S"},
+          "detailId": {"type": "string", "pattern": "\\S"}
+        }
+      }
+    },
+    "executionRecord": {"$ref": "execution-record.schema.json"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "executionRecord": {
+            "properties": {"status": {"const": "blocked"}},
+            "required": ["status"]
+          }
+        },
+        "required": ["executionRecord"]
+      },
+      "then": {
+        "properties": {"candidateVouchers": {"maxItems": 0}}
+      }
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "amount": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
+    "delta": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$|^-0\\.[0-9]*[1-9][0-9]*$|^-[1-9][0-9]*(\\.[0-9]+)?$"
+    }
+  }
+}

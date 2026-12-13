@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.efs.local/v1/execution-record.schema.json",
+  "title": "EFS ExecutionRecord v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "executionId",
+    "companyId",
+    "ledgerId",
+    "periodId",
+    "module",
+    "moduleVersion",
+    "sourceSystem",
+    "sourceId",
+    "businessId",
+    "inputSha256",
+    "outputSha256",
+    "startedAt",
+    "finishedAt",
+    "status",
+    "decision",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "efs/execution-record/v1"},
+    "executionId": {"$ref": "#/$defs/uuid4"},
+    "companyId": {"$ref": "#/$defs/id"},
+    "ledgerId": {"$ref": "#/$defs/id"},
+    "periodId": {"$ref": "#/$defs/period"},
+    "module": {"$ref": "#/$defs/id"},
+    "moduleVersion": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$"
+    },
+    "sourceSystem": {"$ref": "#/$defs/id"},
+    "sourceId": {"$ref": "#/$defs/id"},
+    "businessId": {"$ref": "#/$defs/hash"},
+    "inputSha256": {"$ref": "#/$defs/hash"},
+    "outputSha256": {"$ref": "#/$defs/hash"},
+    "startedAt": {"$ref": "#/$defs/timestamp"},
+    "finishedAt": {"$ref": "#/$defs/timestamp"},
+    "status": {"enum": ["success", "warning", "blocked"]},
+    "decision": {"enum": ["new", "duplicate", "conflict", "replace", "rejected"]},
+    "previousExecutionId": {"$ref": "#/$defs/uuid4"},
+    "evidence": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "sha256"],
+        "properties": {
+          "role": {
+            "enum": [
+              "chart",
+              "company",
+              "opening",
+              "period",
+              "policy",
+              "previous",
+              "review",
+              "source"
+            ]
+          },
+          "sha256": {"$ref": "#/$defs/hash"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {"enum": ["duplicate", "conflict", "replace"]}
+        },
+        "required": ["decision"]
+      },
+      "then": {"required": ["previousExecutionId"]}
+    },
+    {
+      "if": {
+        "properties": {"decision": {"enum": ["new", "rejected"]}},
+        "required": ["decision"]
+      },
+      "then": {"not": {"required": ["previousExecutionId"]}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "period": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Python bytecode and test caches (the runtime is run with -B in acceptance).
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Local build and coverage products.
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local development environments; the offline verifier environment is created
+# outside this repository.
+.venv/
+venv/
+
+# macOS metadata.
+.DS_Store
+
+# Never place real enterprise data, work directories or private evidence here.
+private/
+workspaces/
+*.private.json

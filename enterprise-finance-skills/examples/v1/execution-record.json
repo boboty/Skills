@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "efs/execution-record/v1",
+  "executionId": "00000000-0000-4000-8000-000000000001",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "periodId": "2026-12",
+  "module": "fixture",
+  "moduleVersion": "1.0.0",
+  "sourceSystem": "fixture",
+  "sourceId": "batch-01",
+  "businessId": "9580e30ca40dc2dc817bd8247889ffc8c723acebe008b5158afea980c739f2bb",
+  "inputSha256": "4861baa44ea93f1f165d6b8cd5958f3b360986f79caef03a2716059409a85054",
+  "outputSha256": "fa817ab5264c384628d4088913b45408bb66e7487a0846825634ef805791713e",
+  "startedAt": "2026-12-31T10:00:00Z",
+  "finishedAt": "2026-12-31T10:00:01Z",
+  "status": "success",
+  "decision": "new",
+  "evidence": [
+    {"role": "chart", "sha256": "21f5cef7eaf39b153f70787422eabb926ea6571e7116bb41a9a96d50c626c03d"},
+    {"role": "company", "sha256": "ac1b2843fe11ee77bd024a7b1aaead550659dbf8ff5fe3497e8637d9bb08235e"},
+    {"role": "period", "sha256": "eec0ea061ad371a5d26a829f7ecfc02e3d16eb0c0fe16409cf3cfa2945d211c8"},
+    {"role": "policy", "sha256": "7be40de9a8de2af7dab3338991de41ded8f65a3705c08d67a80695d309115c7f"},
+    {"role": "review", "sha256": "d0768919ff576a77ff2675b809a55111bb34acee0edde28fd3bcad4690846eda"},
+    {"role": "source", "sha256": "0b26e450156c58fcd80b3b04ffed1cfd90b71a4083aef2a9adf84ff5fd931521"}
+  ]
+}

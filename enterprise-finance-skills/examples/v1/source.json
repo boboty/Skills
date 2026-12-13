@@ -1,0 +1,10 @@
+{
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "periodId": "2026-12",
+  "sourceSystem": "fixture",
+  "sourceId": "batch-01",
+  "amount": "10.005",
+  "debitCode": "001",
+  "creditCode": "002"
+}

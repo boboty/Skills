@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.efs.local/v1/voucher.schema.json",
+  "title": "EFS Voucher v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "companyId",
+    "ledgerId",
+    "periodId",
+    "date",
+    "currency",
+    "module",
+    "sourceSystem",
+    "sourceId",
+    "businessId",
+    "executionId",
+    "slot",
+    "voucherId",
+    "summary",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "efs/voucher/v1"},
+    "status": {"const": "candidate"},
+    "companyId": {"$ref": "#/$defs/id"},
+    "ledgerId": {"$ref": "#/$defs/id"},
+    "periodId": {"$ref": "#/$defs/period"},
+    "date": {"$ref": "#/$defs/date"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "module": {"$ref": "#/$defs/id"},
+    "sourceSystem": {"$ref": "#/$defs/id"},
+    "sourceId": {"$ref": "#/$defs/id"},
+    "businessId": {"$ref": "#/$defs/hash"},
+    "executionId": {"$ref": "#/$defs/uuid4"},
+    "slot": {"$ref": "#/$defs/id"},
+    "voucherId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/[A-Za-z0-9._-]{1,128}$"
+    },
+    "summary": {"type": "string", "pattern": "\\S"},
+    "entries": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accountCode", "side", "amount"],
+        "properties": {
+          "accountCode": {"$ref": "#/$defs/id"},
+          "side": {"enum": ["debit", "credit"]},
+          "amount": {"$ref": "#/$defs/amount"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$"},
+    "period": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "uuid4": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "amount": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"}
+  }
+}
