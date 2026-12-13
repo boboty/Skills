@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "efs/depreciation-policy/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "module": "fixed-asset-depreciation",
+  "policyId": "straight-line-explicit",
+  "revision": 1,
+  "depreciationMethod": "STRAIGHT_LINE",
+  "startRule": "MONTH_AFTER_IN_SERVICE",
+  "endRule": "DISPOSAL_MONTH",
+  "usageAccounts": [
+    {
+      "usage": "production",
+      "expenseAccountCode": "5101",
+      "accumulatedDepreciationCode": "1602"
+    }
+  ]
+}
