@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "efs/periodic-accrual-basis/v1",
+  "companyId": "demo-acme",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "periodId": "2026-01",
+  "policy": {"scale": 2, "rounding": "HALF_UP"},
+  "accounts": [
+    {"code": "6602", "name": "虚构管理费用"},
+    {"code": "2241", "name": "虚构其他应付款"}
+  ],
+  "items": [
+    {
+      "itemId": "rent-001",
+      "itemName": "办公租金",
+      "expenseScope": "虚构办公场地月度租金",
+      "nature": "ACCRUAL",
+      "startPeriod": "2026-01",
+      "endPeriod": "2026-12",
+      "frequency": "MONTHLY",
+      "amountPerOccurrence": "1200.00",
+      "expenseAccountCode": "6602",
+      "accrualAccountCode": "2241",
+      "reversalPolicy": "NONE"
+    },
+    {
+      "itemId": "ins-001",
+      "itemName": "季度保险费",
+      "expenseScope": "虚构季度保险费",
+      "nature": "ACCRUAL",
+      "startPeriod": "2026-01",
+      "endPeriod": "2026-12",
+      "frequency": "QUARTERLY",
+      "amountPerOccurrence": "900.00",
+      "expenseAccountCode": "6602",
+      "accrualAccountCode": "2241",
+      "reversalPolicy": "MANUAL_ONLY"
+    }
+  ]
+}

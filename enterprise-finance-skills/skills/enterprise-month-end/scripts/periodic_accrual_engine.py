@@ -378,52 +378,71 @@ class PeriodicOutcome:
     professional: dict
 
 
-def occurrence_periods(item):
-    """Return every scheduled occurrence period between start and end inclusive."""
-    interval = FREQUENCY_MONTHS[item.frequency]
-    start_index = snap.month_index(item.start_period)
-    end_index = snap.month_index(item.end_period)
+def schedule_periods(start_period, end_period, frequency):
+    """Return every scheduled occurrence period between start and end inclusive.
+
+    This is the single schedule generator shared by the snapshot path and the
+    batch entry; neither path is allowed to invent a different cadence.
+    """
+    interval = FREQUENCY_MONTHS[frequency]
+    start_index = snap.month_index(start_period)
+    end_index = snap.month_index(end_period)
     return [
         snap.period_from_index(index)
         for index in range(start_index, end_index + 1, interval)
     ]
 
 
-def _index_of(item, period_id):
-    return snap.month_index(period_id)
-
-
-def status_for(item, period_id):
+def schedule_status(start_period, end_period, frequency, period_id):
     """Return the schedule status of one month without inventing a month."""
-    index = _index_of(item, period_id)
-    start = _index_of(item, item.start_period)
-    end = _index_of(item, item.end_period)
+    index = snap.month_index(period_id)
+    start = snap.month_index(start_period)
+    end = snap.month_index(end_period)
     if index < start:
         return STATUS_NOT_STARTED
     if index > end:
         return STATUS_EXPIRED
-    interval = FREQUENCY_MONTHS[item.frequency]
+    interval = FREQUENCY_MONTHS[frequency]
     if (index - start) % interval == 0:
         return STATUS_ACCRUED
     return STATUS_NOT_SCHEDULED
 
 
-def occurrences_through(item, period_id):
+def schedule_occurrences_through(start_period, end_period, frequency, period_id):
     """Number of scheduled occurrences in ``[startPeriod, period_id]``.
 
     This is the authoritative continuity counter: at period ``P`` a confirmed
     snapshot must record exactly this many completed occurrences (or one fewer
     before the current accrual is added).
     """
-    index = _index_of(item, period_id)
-    start = _index_of(item, item.start_period)
-    end = _index_of(item, item.end_period)
+    index = snap.month_index(period_id)
+    start = snap.month_index(start_period)
+    end = snap.month_index(end_period)
     if index < start:
         return 0
     if index > end:
-        return len(occurrence_periods(item))
-    interval = FREQUENCY_MONTHS[item.frequency]
+        return len(schedule_periods(start_period, end_period, frequency))
+    interval = FREQUENCY_MONTHS[frequency]
     return (index - start) // interval + 1
+
+
+def occurrence_periods(item):
+    """Return every scheduled occurrence period of one item."""
+    return schedule_periods(item.start_period, item.end_period, item.frequency)
+
+
+def status_for(item, period_id):
+    """Return the schedule status of one month for one item."""
+    return schedule_status(
+        item.start_period, item.end_period, item.frequency, period_id
+    )
+
+
+def occurrences_through(item, period_id):
+    """Number of scheduled occurrences of one item through ``period_id``."""
+    return schedule_occurrences_through(
+        item.start_period, item.end_period, item.frequency, period_id
+    )
 
 
 def _check_identity(item, policy, company, chart, period):

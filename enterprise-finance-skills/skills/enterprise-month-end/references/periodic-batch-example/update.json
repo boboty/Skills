@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "efs/periodic-accrual-basis/v1",
+  "companyId": "demo-acme",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "periodId": "2026-03",
+  "effectivePeriod": "2026-04",
+  "items": [
+    {
+      "itemId": "rent-001",
+      "amountPerOccurrence": "1500.00"
+    }
+  ]
+}

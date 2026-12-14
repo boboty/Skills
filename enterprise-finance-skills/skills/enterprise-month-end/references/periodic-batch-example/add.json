@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "efs/periodic-accrual-basis/v1",
+  "companyId": "demo-acme",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "periodId": "2026-11",
+  "effectivePeriod": "2026-12",
+  "items": [
+    {
+      "itemId": "pkg-001",
+      "itemName": "包装费",
+      "expenseScope": "虚构年度包装费",
+      "nature": "ACCRUAL",
+      "startPeriod": "2026-12",
+      "endPeriod": "2027-06",
+      "frequency": "MONTHLY",
+      "amountPerOccurrence": "300.00",
+      "expenseAccountCode": "6602",
+      "accrualAccountCode": "2241"
+    }
+  ]
+}

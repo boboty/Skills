@@ -56,3 +56,10 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py publish \
 
 `verify` 成功只说明材料内部一致、可由同一材料复算，不表示已记账或已关账；
 候选凭证的 `status` 恒为 `candidate`。
+
+## 批量样例（EFS-07）
+
+普通月度批量计提（多事项、一次调用、跨会话续算、建议凭证）请使用
+`periodic_accrual.py basis` / `accrue`，字段与命令见
+`../batch-periodic-accrual.md`，可运行样例见 `../periodic-batch-example/`。
+本目录的单事项 `run / verify / publish` 仅作为底层兼容能力保留。

@@ -5,6 +5,11 @@
 （`month_end_assembly`）与快照机制（`month_end_snapshot`），不导入折旧、摊销、
 工资或损益结转的专业计算。所有样例均为虚构。
 
+> **普通月度批量计提请改用 `batch-periodic-accrual.md`**：`periodic_accrual.py basis`
+> 与 `periodic_accrual.py accrue` 支持一份批量 JSON、一次调用输出多事项明细、汇总与
+> 建议凭证，并把账套依据保存为跨会话可续算的 `basis.json`。本文件描述的
+> `run / verify / publish` 是单事项、快照治理路径，仅作为底层兼容能力保留。
+
 ## 1. 边界
 
 - 只计算 `ACCRUAL`（计提）。`PAYMENT`（付款）与 `AMORTIZATION`（摊销）是不同
@@ -161,9 +166,43 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py publish \
 | `EFS_PERIODIC_SCHEDULE_MISMATCH` | 完成次数不连续 |
 | `EFS_PERIODIC_STATE_INVALID` | 身份、币种、模块或科目快照错配 |
 
-## 8. 已知限制
+## 8. 批量入口（EFS-07，普通月度计提的主路径）
 
-- 不支持事项条款在跨月间变更后的自动承接；变更前序内容即阻断，需另行评估。
+`periodic_accrual.py` 在保留 `run / verify / publish` 的同时新增两个子命令；它们
+复用本文件的调度、量化与状态口径（`periodic_accrual_engine` 暴露的纯计算），但不再
+要求期初快照、复核材料或历史执行：
+
+```sh
+# 首次：保存依据 + 计算当月多事项 + 输出建议凭证（1 次调用）
+python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
+    --period 2026-01 --input batch.json --save-basis \
+    --state <state_root> --out <out_dir>
+
+# 次月：只给期间与状态根，不重传清单
+python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
+    --period 2026-02 --state <state_root> --out <out_dir>
+
+# 新增 / 变更事项
+python3 -I -B -S <skill>/scripts/periodic_accrual.py basis \
+    --action add|update --state <state_root> --input delta.json
+```
+
+- 状态根必须在安装目录之外；按 `companyId/ledgerId` 隔离，使用
+  `periodic-expense-accrual/basis.json` 与 `runs/<periodId>.json`。
+- 金额/条款变更必须带明确 `effectivePeriod`；生效前历史不变，累计按各期有效版本复算。
+- `itemName` 也随 `effectivePeriod` 版本化：改名不改写生效前历史。`occurrencesDone`
+  是截至目标期间实际发生的计提次数（跨版本正向推算），`remainingOccurrences` 为当前
+  生效版本的未来计划次数；`lastOccurrencePeriod` 是实际已发生的最后一期，
+  `nextOccurrencePeriod` 是当前版本的下一期。
+- 输出为 `periodic-batch-result.json`、`summary.md`、`details.csv`，科目齐全且无阻断时
+  另出 `voucher.json`（`candidate`、未入账、借贷平衡）。
+- 字段、批量 JSON 示例、首次/续算/新增/变更/到期命令、输出字段、边界与宿主自检清单
+  见 `batch-periodic-accrual.md`；虚构样例见 `periodic-batch-example/`。
+
+## 9. 已知限制
+
+- 单事项快照路径（`run/verify/publish`）不支持事项条款在跨月间变更后的自动承接；
+  批量路径通过版本化 `effectivePeriod` 承接，见 `batch-periodic-accrual.md`。
 - 不支持自动反转、红字、辅助核算维度或负金额；发现即阻断。
 - 不实现正式记账、关账、审批、差额调整或跨设备唯一性；这些由外部确认流程负责。
 - 本地快照只保证文件层面的原子与单发布者，摘要不能证明操作者身份或账簿事实。

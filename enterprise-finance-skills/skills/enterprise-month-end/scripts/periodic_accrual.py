@@ -17,6 +17,13 @@ Materials (fictional only)::
 
 Commands::
 
+    periodic_accrual.py basis   --action init|add|update|show --state DIR \
+        [--input F] [--company ID --ledger ID] [--out DIR]
+    periodic_accrual.py accrue  --period YYYY-MM --out DIR \
+        [--state DIR] [--company ID --ledger ID] [--input F] [--save-basis]
+
+The legacy single-item commands are kept unchanged for existing records::
+
     periodic_accrual.py run     --materials DIR --store DIR \
         [--opening F --opening-confirmation F] --out DIR
     periodic_accrual.py verify  --materials DIR --store DIR
@@ -51,6 +58,7 @@ import month_end_assembly as assembly  # noqa: E402
 import month_end_result as mer  # noqa: E402
 import month_end_snapshot as snap  # noqa: E402
 import periodic_accrual_engine as engine  # noqa: E402
+import periodic_batch as batch  # noqa: E402
 
 from efs_core import errors as E  # noqa: E402
 from efs_core.canonical import canonical_bytes  # noqa: E402
@@ -358,7 +366,10 @@ def _shell_publish(args):
 def _parser():
     parser = argparse.ArgumentParser(
         prog="periodic_accrual.py",
-        description="Run, verify or publish one fictional periodic expense accrual month.",
+        description=(
+            "Remember an account set and compute a batch periodic accrual month, or "
+            "run/verify/publish one single-item periodic accrual month."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("run", "verify", "publish"):
@@ -384,6 +395,37 @@ def _parser():
                 "--result",
                 help="result file to publish (default: materials/month-end-result.json)",
             )
+    basis = sub.add_parser(
+        "basis", help="remember or change an account set periodic accrual basis"
+    )
+    basis.add_argument(
+        "--action",
+        required=True,
+        choices=("init", "add", "update", "show"),
+        help="init the account set, add items, update items, or show the basis",
+    )
+    basis.add_argument("--state", required=True, help="explicit business memory root")
+    basis.add_argument("--input", help="batch basis or delta JSON document")
+    basis.add_argument("--company", help="company ID (optional with --input)")
+    basis.add_argument("--ledger", help="ledger ID (optional with --input)")
+    basis.add_argument("--out", help="optional output directory")
+    accrue = sub.add_parser(
+        "accrue",
+        help="compute one month for a whole account set and build a candidate voucher",
+    )
+    accrue.add_argument(
+        "--period", required=True, help="target accounting period YYYY-MM"
+    )
+    accrue.add_argument("--out", required=True, help="output directory")
+    accrue.add_argument("--state", help="saved business memory root")
+    accrue.add_argument("--company", help="company ID")
+    accrue.add_argument("--ledger", help="ledger ID")
+    accrue.add_argument("--input", help="one-off batch JSON document")
+    accrue.add_argument(
+        "--save-basis",
+        action="store_true",
+        help="remember the --input basis for later months",
+    )
     return parser
 
 
@@ -394,7 +436,11 @@ def main(argv=None):
             return _shell_run(args)
         if args.command == "verify":
             return _shell_verify(args)
-        return _shell_publish(args)
+        if args.command == "publish":
+            return _shell_publish(args)
+        if args.command == "basis":
+            return batch.run_basis(args)
+        return batch.run_accrue(args)
     except EfsError as error:
         sys.stderr.write(
             "EFS_PERIODIC_FAILED code=%s path=%s message=%s\n"
