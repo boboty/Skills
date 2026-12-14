@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "efs/profit-close-batch/v1",
+  "companyId": "demo-pc-01",
+  "ledgerId": "ledger-pc-001",
+  "currency": "CNY",
+  "periodId": "2026-12",
+  "policy": {
+    "scale": 2,
+    "rounding": "HALF_UP"
+  },
+  "profitAccountCode": "4103",
+  "accounts": [
+    {"code": "1001", "name": "库存现金", "category": "balanceSheet"},
+    {"code": "4103", "name": "本年利润", "category": "balanceSheet"},
+    {"code": "6001", "name": "主营业务收入", "category": "revenue", "abnormalDirection": "mirror"},
+    {"code": "6051", "name": "其他业务收入", "category": "revenue", "abnormalDirection": "mirror"},
+    {"code": "6401", "name": "主营业务成本", "category": "expense", "abnormalDirection": "block"},
+    {"code": "6601", "name": "销售费用", "category": "expense", "abnormalDirection": "mirror"},
+    {"code": "6602", "name": "管理费用", "category": "expense", "abnormalDirection": "block"}
+  ],
+  "balances": [
+    {"accountCode": "1001", "side": "debit", "amount": "1000.00"},
+    {"accountCode": "4103", "side": "credit", "amount": "300.00"},
+    {"accountCode": "6001", "side": "credit", "amount": "1000.00"},
+    {"accountCode": "6051", "side": "credit", "amount": "250.00"},
+    {"accountCode": "6401", "side": "debit", "amount": "400.00"},
+    {"accountCode": "6601", "side": "debit", "amount": "100.00"},
+    {"accountCode": "6602", "side": "debit", "amount": "50.00"}
+  ]
+}
