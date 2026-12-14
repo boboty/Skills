@@ -241,12 +241,13 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
 ## 13. EFS-02～06 联合安装包（仅薄接线，独立入口）
 
 本轮把已分别验收的 EFS-02/03/04/05/06 装入同一个 `enterprise-month-end/`
-本地安装包。`tools/build_package.py` 默认构建 Skill 版本 `2.1.0`，`scripts/`
+本地安装包。`2.1.0` 为已发布基线；第一批整改源码线由 `tools/build_package.py`
+默认构建 Skill 版本 `2.2.0-rc1`（正式 `2.1.0` 包保持发布不变），`scripts/`
 内保留五个专业入口，**不新增统一派发、统一工作流、自动过账/关账或检查**：
 
 | 模块 | 入口 | 模块版本 |
 |---|---|---|
-| `fixed-asset-depreciation` | `scripts/enterprise_month_end.py` | `1.0.0` |
+| `fixed-asset-depreciation` | `scripts/enterprise_month_end.py` | `1.0.0`（`2.1.0` 基线；含批量模块时为 `1.1.0`，见第 14 节） |
 | `generic-amortization` | `scripts/amortization_cli.py` | `1.0.0` |
 | `payroll-accrual` | `scripts/payroll_accrual.py` | `1.0.0` |
 | `periodic-expense-accrual` | `scripts/periodic_accrual.py` | `1.0.0` |
@@ -256,8 +257,8 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
   数组逐项记录五个模块的 `module`/`moduleVersion`/`entryPoint`；
   `contractClosure` 仍为 7 份 v1 契约，`scripts/` 与 `references/` 构成闭包。
 - 包按版本目录保存：`dist/<skillVersion>/enterprise-month-end`。既有的 `1.0.0`
-  折旧包不会被不同内容覆盖且仍可单独运行；联合包使用独立版本 `2.1.0`（已发布的
-  `2.0.0` 制品不重打，变更详见 `CHANGELOG.md`）。
+  折旧包不会被不同内容覆盖且仍可单独运行；已发布的联合包为独立版本 `2.1.0`
+  （`2.0.0` 制品不重打，变更详见 `CHANGELOG.md`），第一批整改源码线见第 14 节。
 - `references/delivery/`（EFS-A03）为随包发布的**只读**结果交付/展示参考：标准输出、
   七态、模板、转换/核对/回归工具与适配边界；不改五个入口、`efs_core` 或公共契约。
 - `tests/test_joint_month_end.py`：同一虚构企业/账套/CNY/2026-12 逐模块独立
@@ -265,3 +266,56 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
   已确认调整后余额表**，未确认调整（摘要不符或未确认）被阻断且无结转候选。
 - `tests/test_joint_package.py`：从无关 cwd 用安装包的五个入口跑同一用例，
   校验逐模块版本、资源闭包、同版本不覆盖与旧版本保留。
+
+## 14. 第一批整改（T3）：真实业务交付、宿主主路径与开发测试包
+
+第 1–13 节保持不变；本节记录 T3 对交付物、宿主文档与构建方式的变化。
+
+- **凭证摘要清理**：`depreciation.py`、`amortization.py`、`periodic_accrual_engine.py`、
+  `profit_close.py` 的 4 处凭证摘要去掉开发期“虚构”前缀，改为专业中文业务语言
+  （如 `固定资产折旧计提 <资产编号>`）。受 `outputSha256` 影响的固定样例
+  （`examples/assets/v1/`、`references/*example*/`、`references/delivery/sample/`）已用
+  真实入口重跑刷新；样例企业名与脱敏数据保留，未进入任何真实资料。
+- **宿主主路径**：固定资产默认工作流改为 `basis`（首次导入 / 新增 / 变更账套记忆）+
+  `depreciate`（按月批量折旧、汇总与建议凭证）。宿主按原始工作簿提取**一份**批量
+  JSON、**一次**调用即可完成；不读源码、不手算内部字段/哈希、不伪造治理材料。
+  批量输入契约：`schemaVersion=efs/asset-basis/v1`，必填 `periodId`；宿主字段为
+  `monthsDepreciated` + `monthsBasis`/`monthsPeriod`（`baselineMonthsDepreciated`
+  仅为 `basis.json` 持久字段），`residualRate` 为百分数（5% 写 `5`）。字段、七项业务
+  口径与原表“已计提期限”换算见
+  `skills/enterprise-month-end/references/batch-basis-and-depreciation.md`；旧的
+  单资产 `run / verify / publish` 下沉为底层兼容说明（签名与退出码不变）。
+- **真实资料边界**：授权环境内可处理真实企业资料；真实资料**禁止进入 Git、公开包与
+  公共夹具**，本仓库仍只含虚构样例。所有输出为未入账建议凭证（`status="candidate"`），
+  正式过账由外部财务系统完成。
+- **轻量业务记忆**：账套记忆是**独立持久状态**
+  （`<state>/<companyId>/<ledgerId>/fixed-asset-depreciation/basis.json` 与
+  `runs/<periodId>.json`），安装包升级时保留；计算始终从已确认基线正向推算，重算同月
+  幂等、**绝不重复累加**，`runs/` 绝不作为下月累加底数；每项资产标注
+  `openingBasis=book_confirmed|projected`，导入新的外部账面累计即更新基线。
+- **版本**：目标测试包为 `2.2.0-rc1`（`build`/`selfcheck` 的默认版本；也可显式
+  `--version`）；`efs_core`
+  保持 `1.0.0`、契约 `v1` 冻结。`fixed-asset-depreciation` 在存在批量模块
+  `scripts/depreciation_batch.py` 时按它暴露的 `MODULE_VERSION`（`1.1.0`）打包；不含该
+  模块的源码分支保持 `1.0.0`，旧回放与旧样例继续有效。
+- **开发测试包**：`tools/build_package.py` 新增 `--dev` 选项，输出去向隔离的开发目录
+  （默认 `build/dev/`，已被 `.gitignore` 排除），支持同版本安全覆写重建；正式
+  `dist/<version>/` 的不可变规则不变，开发构建拒绝写入正式 `dist/` 根。源码目录
+  `skills/enterprise-month-end/` 与独立安装包自包含目录是两个概念，装入宿主时使用
+  安装包而非源码树。
+
+```sh
+# 开发测试包（可重复运行；与正式 dist 隔离）
+python3 -I -B -S tools/build_package.py build --dev
+python3 -I -B -S tools/build_package.py selfcheck --dev
+
+# 目标测试包构建与校验（不覆盖 dist/2.1.0）
+python3 -I -B -S tools/build_package.py build --version 2.2.0-rc1
+python3 -I -B -S tools/build_package.py verify \
+    --package dist/2.2.0-rc1/enterprise-month-end
+```
+
+- **自验口径**：全量运行时测试、离线 Schema 测试、`references/delivery/tools/` 的
+  `delivery_convert.py` / `delivery_check.py` / `delivery_regression.py` 与
+  `build_package.py selfcheck` 均应通过。已发布的 `dist/2.1.0/enterprise-month-end`
+  保持原样，不重打、不覆盖。

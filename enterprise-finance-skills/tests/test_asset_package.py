@@ -61,11 +61,22 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(status, "built")
         self.assertEqual(manifest["skill"], "enterprise-month-end")
         self.assertEqual(manifest["skillVersion"], "1.0.0")
-        self.assertEqual(manifest["moduleVersion"], "1.0.0")
+        # Legacy single-module fields mirror the fixed-asset entry; the version
+        # is whatever the source actually exposes (1.0.0 without the batch
+        # module, backward-compatible 1.1.0 once it is present).
+        self.assertEqual(manifest["moduleVersion"], BP._source_versions()["moduleVersion"])
+        self.assertEqual(manifest["moduleVersion"], manifest["modules"][0]["moduleVersion"])
+        if BP._batch_module() is None:
+            self.assertEqual(manifest["moduleVersion"], "1.0.0")
         self.assertEqual(manifest["efsCoreVersion"], "1.0.0")
         self.assertEqual(manifest["contractVersion"], "v1")
         self.assertEqual(manifest["entryPoint"], ENTRY.replace(os.sep, "/"))
         self.assertEqual(len(manifest["contractClosure"]), 7)
+        # The manifest lists exactly the commands the source exposes; without
+        # the batch entry that is the legacy run/verify/publish set.
+        self.assertEqual(manifest["commands"], BP._commands())
+        if BP._batch_module() is None:
+            self.assertEqual(manifest["commands"], ["run", "verify", "publish"])
         paths = {item["path"] for item in manifest["files"]}
         for expected in (
             "SKILL.md",
@@ -172,6 +183,63 @@ class PackageTest(unittest.TestCase):
             BP.build(self.root, "1.0.0")
         # The old package is left in place, not replaced.
         self.assertTrue(os.path.isdir(package))
+
+    def test_development_build_rebuilds_the_same_isolated_version(self):
+        dev_root = os.path.join(self.root, "dev")
+        status, package, manifest = BP.build(dev_root, "1.0.0", dev=True)
+        self.assertEqual(status, "built")
+        self.assertEqual(manifest["skillVersion"], "1.0.0")
+        self.assertTrue(package.startswith(os.path.abspath(dev_root) + os.sep))
+        self.assertEqual(BP.verify_package(package), [])
+
+        # Running the same development build again replaces it safely.
+        status, again, _manifest = BP.build(dev_root, "1.0.0", dev=True)
+        self.assertEqual(status, "rebuilt")
+        self.assertEqual(again, package)
+        self.assertEqual(BP.verify_package(package), [])
+
+        # A tampered development package is rebuilt back to the source bytes.
+        with open(os.path.join(package, "scripts", "depreciation.py"), "ab") as handle:
+            handle.write(b"\n# tampered\n")
+        self.assertNotEqual(BP.verify_package(package), [])
+        status, _package, _manifest = BP.build(dev_root, "1.0.0", dev=True)
+        self.assertEqual(status, "rebuilt")
+        self.assertEqual(BP.verify_package(package), [])
+
+        # Another development version coexists with the first one.
+        status, other, _manifest = BP.build(dev_root, "1.0.1", dev=True)
+        self.assertEqual(status, "built")
+        self.assertTrue(os.path.isdir(package))
+        self.assertEqual(BP.verify_package(other), [])
+
+    def test_development_build_refuses_the_formal_dist_root(self):
+        with self.assertRaises(BP.BuildError):
+            BP.build(os.path.join(A.ROOT, "dist"), "1.0.0", dev=True)
+        self.assertFalse(
+            os.path.isdir(os.path.join(A.ROOT, "dist", "1.0.0"))
+        )
+
+    def test_batch_module_version_is_used_when_the_file_is_present(self):
+        # This source tree has no batch module yet; the manifest therefore keeps
+        # the legacy fixed-asset version and command list.
+        if BP._batch_module() is None:
+            self.assertEqual(BP._commands(), ["run", "verify", "publish"])
+            self.assertEqual(BP._source_versions()["moduleVersion"], "1.0.0")
+
+        class FakeBatch(object):
+            MODULE_VERSION = "1.1.0"
+
+        original = BP._batch_module
+        BP._batch_module = lambda: FakeBatch
+        try:
+            versions = BP._source_versions()
+            commands = BP._commands()
+        finally:
+            BP._batch_module = original
+        self.assertEqual(versions["moduleVersion"], "1.1.0")
+        self.assertEqual(
+            commands, ["run", "verify", "publish", "basis", "depreciate"]
+        )
 
 
 if __name__ == "__main__":

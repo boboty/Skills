@@ -1059,7 +1059,7 @@ def _compute_close(
             business,
             execution_id,
             balance.account_code,
-            "虚构损益结转 " + balance.account_code,
+            "损益结转 " + balance.account_code,
             entries,
         )
         validate_voucher_against_context(

@@ -802,7 +802,7 @@ def validate_result(
         business,
         execution_id,
         outcome.slot,
-        "虚构通用摊销计提 " + ledger.object_id,
+        "通用摊销计提 " + ledger.object_id,
         entries,
     )
     validate_voucher_against_context(

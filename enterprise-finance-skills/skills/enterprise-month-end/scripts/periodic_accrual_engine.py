@@ -868,7 +868,7 @@ def validate_result(
         business,
         execution_id,
         outcome.slot,
-        "虚构周期性费用计提 " + item.item_id,
+        "周期性费用计提 " + item.item_id,
         entries,
     )
     validate_voucher_against_context(

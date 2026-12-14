@@ -21,7 +21,6 @@ sys.path.insert(0, os.path.join(support.ROOT, "tools"))
 import build_package as BP  # noqa: E402
 
 EXPECTED_MODULES = {
-    ("fixed-asset-depreciation", "1.0.0", "scripts/enterprise_month_end.py"),
     ("generic-amortization", "1.0.0", "scripts/amortization_cli.py"),
     ("payroll-accrual", "1.0.0", "scripts/payroll_accrual.py"),
     ("periodic-expense-accrual", "1.0.0", "scripts/periodic_accrual.py"),
@@ -66,14 +65,31 @@ class JointPackageTest(unittest.TestCase):
         self.assertEqual(manifest["skillVersion"], "2.0.0")
         # Legacy EFS-02 fields stay present for the original consumer.
         self.assertEqual(manifest["module"], "fixed-asset-depreciation")
-        self.assertEqual(manifest["moduleVersion"], "1.0.0")
+        self.assertEqual(
+            manifest["moduleVersion"], BP._source_versions()["moduleVersion"]
+        )
+        if BP._batch_module() is None:
+            self.assertEqual(manifest["moduleVersion"], "1.0.0")
         self.assertEqual(manifest["entryPoint"], "scripts/enterprise_month_end.py")
         actual = {
             (item["module"], item["moduleVersion"], item["entryPoint"])
             for item in manifest["modules"]
         }
-        self.assertEqual(actual, EXPECTED_MODULES)
+        # The fixed-asset module version comes from the actual source (1.0.0
+        # without the batch module, 1.1.0 once it is present); the other four
+        # modules are pinned.
+        expected = set(EXPECTED_MODULES)
+        expected.add(
+            (
+                "fixed-asset-depreciation",
+                BP._source_versions()["moduleVersion"],
+                "scripts/enterprise_month_end.py",
+            )
+        )
+        self.assertEqual(actual, expected)
         self.assertEqual(len(manifest["contractClosure"]), 7)
+        # Only the commands this source tree actually exposes are advertised.
+        self.assertEqual(manifest["commands"], BP._commands())
         self.assertEqual(BP.verify_package(package), [])
 
     def test_installed_package_runs_all_five_modules(self):

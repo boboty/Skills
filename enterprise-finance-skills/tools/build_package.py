@@ -27,8 +27,14 @@ as unchanged, a different one is a hard error so older packages keep working.
 Commands::
 
     python3 tools/build_package.py build     [--output DIR] [--version V]
+    python3 tools/build_package.py build     --dev [--output DIR] [--version V]
     python3 tools/build_package.py verify    --package DIR
-    python3 tools/build_package.py selfcheck [--output DIR] [--version V]
+    python3 tools/build_package.py selfcheck [--output DIR] [--version V] [--dev]
+
+``--dev`` builds a lightweight development package into an isolated directory
+(default ``build/dev``) and may safely rebuild the same version in place.  The
+formal ``dist/<version>/`` output keeps the immutable-package rule: an existing
+different package is never overwritten.
 """
 
 import argparse
@@ -51,7 +57,17 @@ EXAMPLES_SRC = os.path.join(SUBPROJECT, "examples", "assets", "v1")
 SKILL_NAME = "enterprise-month-end"
 CONTRACT_VERSION = "v1"
 MANIFEST_VERSION = "efs/month-end-package/v1"
-DEFAULT_SKILL_VERSION = "2.1.0"
+DEFAULT_SKILL_VERSION = "2.2.0-rc1"
+# Formal immutable package root; a development build must never land here.
+FORMAL_OUTPUT_ROOT = os.path.join(SUBPROJECT, "dist")
+# Isolated development/test package root (git-ignored via ``build/``).
+DEV_OUTPUT_ROOT = os.path.join(SUBPROJECT, "build", "dev")
+
+# T2 introduces the lightweight batch entry.  When that file is actually
+# present, the installed fixed-asset module reports the version it exposes
+# (backward-compatible 1.1.0); a source tree without it keeps the legacy version
+# so old replay fixtures and packages stay valid.
+BATCH_MODULE = "depreciation_batch"
 
 # The independent professional entries that share this installed Skill package.
 # (module import name, entry point relative to the package root)
@@ -170,6 +186,9 @@ def _source_versions():
                     "entryPoint": entry,
                 }
             )
+        batch = _batch_module()
+        if batch is not None:
+            modules[0]["moduleVersion"] = batch.MODULE_VERSION
     finally:
         sys.path[:] = saved
     return {
@@ -178,6 +197,28 @@ def _source_versions():
         "moduleVersion": modules[0]["moduleVersion"],
         "modules": modules,
     }
+
+
+def _batch_module():
+    """Return the installed batch module, or ``None`` when it is absent."""
+    if not os.path.isfile(os.path.join(SCRIPTS_SRC, BATCH_MODULE + ".py")):
+        return None
+    saved = list(sys.path)
+    for path in reversed((SCRIPTS_SRC, SUBPROJECT)):
+        if path not in sys.path:
+            sys.path.insert(0, path)
+    try:
+        return __import__(BATCH_MODULE)
+    finally:
+        sys.path[:] = saved
+
+
+def _commands():
+    """List the entry commands the package actually exposes."""
+    commands = ["run", "verify", "publish"]
+    if _batch_module() is not None:
+        commands.extend(["basis", "depreciate"])
+    return commands
 
 
 def _iter_files(root):
@@ -221,7 +262,7 @@ def _manifest_payload(package_dir, versions, skill_version):
         "contractVersion": CONTRACT_VERSION,
         "python": ">=3.9",
         "contractClosure": sorted(closure),
-        "commands": ["run", "verify", "publish"],
+        "commands": _commands(),
         "files": files,
     }
 
@@ -292,14 +333,19 @@ def _smoke_entries(package_dir):
             )
 
 
-def build(output_root, version=DEFAULT_SKILL_VERSION):
+def build(output_root, version=DEFAULT_SKILL_VERSION, dev=False):
     """Build one versioned package and return ``(status, package_dir, manifest)``."""
     output_root = os.path.abspath(output_root)
+    if dev and output_root == os.path.abspath(FORMAL_OUTPUT_ROOT):
+        raise BuildError(
+            "a development build must not write the formal dist root; "
+            "choose another --output directory"
+        )
     os.makedirs(output_root, exist_ok=True)
     final_parent = os.path.join(output_root, version)
     final_package = os.path.join(final_parent, SKILL_NAME)
     versions = _source_versions()
-    if os.path.isdir(final_package):
+    if os.path.isdir(final_package) and not dev:
         problems = verify_package(final_package)
         if problems:
             raise BuildError(
@@ -312,6 +358,21 @@ def build(output_root, version=DEFAULT_SKILL_VERSION):
     try:
         staged_package, manifest = _stage(staging, version, versions)
         _smoke_entries(staged_package)
+        if dev:
+            # Development builds rebuild the same isolated version in place:
+            # stage fully, swap atomically, then drop the previous copy.
+            if os.path.exists(final_parent):
+                backup = final_parent + ".old-%d" % os.getpid()
+                if os.path.exists(backup):
+                    shutil.rmtree(backup)
+                os.replace(final_parent, backup)
+                try:
+                    os.replace(staging, final_parent)
+                except OSError:
+                    os.replace(backup, final_parent)
+                    raise
+                shutil.rmtree(backup, ignore_errors=True)
+                return "rebuilt", final_package, manifest
         if os.path.isdir(final_package):
             existing = _load_json(os.path.join(final_package, "manifest.json"))
             expected = {
@@ -458,9 +519,9 @@ def _run_entry(entry, arguments, cwd):
     )
 
 
-def selfcheck(output_root, version=DEFAULT_SKILL_VERSION):
+def selfcheck(output_root, version=DEFAULT_SKILL_VERSION, dev=False):
     """Build, then run the installed package on fictional material copies."""
-    status, package_dir, _manifest = build(output_root, version)
+    status, package_dir, _manifest = build(output_root, version, dev=dev)
     problems = verify_package(package_dir)
     if problems:
         raise BuildError("package verify failed: %s" % "; ".join(problems))
@@ -533,17 +594,32 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Build or verify the enterprise-month-end package.")
     sub = parser.add_subparsers(dest="command", required=True)
     build_parser = sub.add_parser("build")
-    build_parser.add_argument("--output", default=os.path.join(SUBPROJECT, "dist"))
+    build_parser.add_argument("--output", default=None)
     build_parser.add_argument("--version", default=DEFAULT_SKILL_VERSION)
+    build_parser.add_argument(
+        "--dev",
+        action="store_true",
+        help="build into the isolated development root and allow safe rebuilds",
+    )
     verify_parser = sub.add_parser("verify")
     verify_parser.add_argument("--package", required=True)
     check_parser = sub.add_parser("selfcheck")
-    check_parser.add_argument("--output", default=os.path.join(SUBPROJECT, "dist"))
+    check_parser.add_argument("--output", default=None)
     check_parser.add_argument("--version", default=DEFAULT_SKILL_VERSION)
+    check_parser.add_argument(
+        "--dev",
+        action="store_true",
+        help="build/self-check the isolated development package",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
-            status, package, manifest = build(args.output, args.version)
+            output_root = args.output or (
+                DEV_OUTPUT_ROOT if args.dev else FORMAL_OUTPUT_ROOT
+            )
+            status, package, manifest = build(
+                output_root, args.version, dev=args.dev
+            )
             print(
                 "package %s: %s (%s)"
                 % (status, package, manifest["skillVersion"])
@@ -569,7 +645,10 @@ def main(argv=None):
                 return 1
             print("package verify: OK")
             return 0
-        report = selfcheck(args.output, args.version)
+        output_root = args.output or (
+            DEV_OUTPUT_ROOT if args.dev else FORMAL_OUTPUT_ROOT
+        )
+        report = selfcheck(output_root, args.version, dev=args.dev)
         for check in report["checks"]:
             print(
                 "selfcheck %s: rc=%d %s"

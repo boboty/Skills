@@ -4,8 +4,8 @@
       "path": "raw/depreciation/month-end-result.json",
       "role": "result",
       "runId": "depreciation-2026-12",
-      "sha256": "9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01",
-      "size": 2201
+      "sha256": "615da7870188ff8b4ee66b9fac319657df216a9b6aada5644e72b53cedcfc5c2",
+      "size": 2195
     },
     {
       "path": "raw/depreciation/depreciation-result.json",
@@ -18,15 +18,15 @@
       "path": "raw/depreciation/execution-record.json",
       "role": "executionRecord",
       "runId": "depreciation-2026-12",
-      "sha256": "6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97",
+      "sha256": "22b012f939c03ac0a9da2b517c7c36fc3800cfd1867f7ac2edb802655928805f",
       "size": 1316
     },
     {
       "path": "raw/depreciation/voucher.json",
       "role": "voucher",
       "runId": "depreciation-2026-12",
-      "sha256": "085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8",
-      "size": 674
+      "sha256": "bcd77fa4f7073670aefb4defdfbc08fb4295e6e8a18ee6e4b681a2e0b34bbde5",
+      "size": 668
     },
     {
       "path": "raw/depreciation/snapshot-draft.json",
@@ -46,8 +46,8 @@
       "path": "raw/amortization/month-end-result.json",
       "role": "result",
       "runId": "amortization-2026-12",
-      "sha256": "6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33",
-      "size": 2222
+      "sha256": "f88b1cb01e7fe04de71a6aaf0238acf2007bae41114ce4ddc55e05aaa782452b",
+      "size": 2216
     },
     {
       "path": "raw/amortization/amortization-result.json",
@@ -60,15 +60,15 @@
       "path": "raw/amortization/execution-record.json",
       "role": "executionRecord",
       "runId": "amortization-2026-12",
-      "sha256": "2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c",
+      "sha256": "1c5157a2108fc32b0bcc8e33eff66317fee37fcc1fd7b05ee6483eb8df4eda70",
       "size": 1324
     },
     {
       "path": "raw/amortization/voucher.json",
       "role": "voucher",
       "runId": "amortization-2026-12",
-      "sha256": "65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d",
-      "size": 685
+      "sha256": "bfc4c7f5ca6d8b706714e957a37b79980b0dda009aa769ba3a1868bb8c9532f3",
+      "size": 679
     },
     {
       "path": "raw/amortization/snapshot-draft.json",
@@ -95,8 +95,8 @@
       "path": "raw/periodic/month-end-result.json",
       "role": "result",
       "runId": "periodic-2026-12",
-      "sha256": "5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046",
-      "size": 2216
+      "sha256": "faafe4d3cda2d525027421b7ac27796ce0d198bda19641d98c616099d1787e48",
+      "size": 2210
     },
     {
       "path": "raw/periodic/periodic-accrual-result.json",
@@ -109,15 +109,15 @@
       "path": "raw/periodic/execution-record.json",
       "role": "executionRecord",
       "runId": "periodic-2026-12",
-      "sha256": "4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac",
+      "sha256": "581ec46468bd45ca217fdb6c5bca129a65e72f81a3a704335d1ee38950910d1a",
       "size": 1332
     },
     {
       "path": "raw/periodic/voucher.json",
       "role": "voucher",
       "runId": "periodic-2026-12",
-      "sha256": "9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f",
-      "size": 680
+      "sha256": "805cdd42c3bc670895ca2bc79571b4436f23031c1b5c2e1f8f5b6d8cd4529fad",
+      "size": 674
     },
     {
       "path": "raw/periodic/snapshot-draft.json",
@@ -137,8 +137,8 @@
       "path": "raw/profit_close/happy-run-2026-12.json",
       "role": "payload",
       "runId": "profit-close-2026-12",
-      "sha256": "3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e",
-      "size": 8735
+      "sha256": "81f579ed9a0b598fc30aa4243145e4d8ea3b001587f1b208ab4c906074354c01",
+      "size": 8711
     },
     {
       "path": "raw/profit_close/blocked-unconfirmed-adjustment.json",
