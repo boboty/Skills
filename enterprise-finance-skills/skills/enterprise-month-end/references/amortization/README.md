@@ -3,6 +3,32 @@
 本目录是 `enterprise-month-end` 包内 **EFS-03 通用摊销引擎** 的专属参考资料。
 所有企业、科目、金额和来源均为**虚构**，仅用于说明字段与边界。
 
+## 批量摊销主路径（推荐，先读这里）
+
+普通月度批量摊销请使用**批量入口**，只读
+[`../batch-amortization.md`](../batch-amortization.md) 即可完成首次导入、次月续算、
+新增/变更与建议凭证；不需要 `review.json` / `history.json` / 确认书等治理材料，
+也不要求宿主读源码或手算内部标识/摘要。
+
+```sh
+# 首次导入：一次调用完成 记住依据 + 计算当月 + 建议凭证
+python3 -I -B -S <skill>/scripts/amortization_cli.py amortize \
+    --period 2026-11 --input batch.json --save-basis --state <state_root> --out <out_dir>
+
+# 次月续算：同一 state/company/ledger，不重传清单
+python3 -I -B -S <skill>/scripts/amortization_cli.py amortize \
+    --period 2026-12 --state <state_root> --company <id> --ledger <id> --out <out_dir>
+
+# 已存账套的新增/变更
+python3 -I -B -S <skill>/scripts/amortization_cli.py basis \
+    --action add|update|show --state <state_root> [--input delta.json] \
+    [--company <id> --ledger <id>]
+```
+
+下文 `run / verify / publish` 是**旧单对象入口**（材料目录 + 快照存储 + 审计治理材料），
+仍保留且行为不变，但**不是普通批量摊销的默认路径**。批量入口与它共用同一套直线法
+计算核（`amortization.straight_line_month` / `amortization.monthly_amount`）。
+
 ## 能力与边界
 
 - ✅ 单对象、单自然月、单账套、单本位币的直线法摊销。

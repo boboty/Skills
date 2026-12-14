@@ -8,6 +8,8 @@ does not import the fixed-asset depreciation module.
 
 Commands (fictional materials only)::
 
+    amortization_cli.py amortize --period YYYY-MM --out DIR [--state DIR --company ID --ledger ID] [--input F] [--save-basis]
+    amortization_cli.py basis    --action init|add|update|show --state DIR [--input F] [--company ID --ledger ID] [--out DIR]
     amortization_cli.py run     --materials DIR --store DIR [--opening F --opening-confirmation F] --out DIR
     amortization_cli.py verify  --materials DIR --store DIR
     amortization_cli.py publish --materials DIR --store DIR --confirmation F
@@ -38,6 +40,7 @@ def _bootstrap():
 _ROOT = _bootstrap()
 
 import amortization  # noqa: E402
+import amortization_batch  # noqa: E402
 import month_end_assembly as assembly  # noqa: E402
 import month_end_result as mer  # noqa: E402
 import month_end_snapshot as snap  # noqa: E402
@@ -366,12 +369,42 @@ def _parser():
                 "--correct-current-sha256",
                 help="expected current version snapshot digest of the month to correct",
             )
+    basis = sub.add_parser(
+        "basis", help="remember, add, update or show the account-set amortization basis"
+    )
+    basis.add_argument(
+        "--action", required=True, choices=amortization_batch.ACTIONS,
+        help="init | add | update | show",
+    )
+    basis.add_argument("--state", required=True, help="explicit business memory root")
+    basis.add_argument("--input", help="explicit batch basis or delta JSON file")
+    basis.add_argument("--company", help="company id (required for show)")
+    basis.add_argument("--ledger", help="ledger id (required for show)")
+    basis.add_argument("--out", help="optional output directory")
+    amortize = sub.add_parser(
+        "amortize", help="compute one period of batch amortization and a candidate voucher"
+    )
+    amortize.add_argument("--period", required=True, help="target period YYYY-MM")
+    amortize.add_argument("--out", required=True, help="output directory")
+    amortize.add_argument("--state", help="explicit business memory root")
+    amortize.add_argument("--company", help="company id")
+    amortize.add_argument("--ledger", help="ledger id")
+    amortize.add_argument("--input", help="first-import batch JSON file")
+    amortize.add_argument(
+        "--save-basis",
+        action="store_true",
+        help="remember the --input basis for this company and ledger",
+    )
     return parser
 
 
 def main(argv=None):
     args = _parser().parse_args(argv)
     try:
+        if args.command == "basis":
+            return amortization_batch.run_basis(args)
+        if args.command == "amortize":
+            return amortization_batch.run_amortize(args)
         if args.command == "run":
             return _shell_run(args)
         if args.command == "verify":

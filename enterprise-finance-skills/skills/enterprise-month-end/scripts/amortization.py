@@ -81,8 +81,60 @@ def _multiply(value, count):
         return value * decimal.Decimal(count)
 
 
+def _add(left, right):
+    """Exact addition with a precision derived from the operands.
+
+    The process-wide Decimal context defaults to 28 significant digits, which is
+    smaller than the amount strings the public layer accepts. Every amount
+    operation here therefore derives its own precision so a legal large or
+    high-scale amount never rounds silently.
+    """
+    precision = max(len(left.as_tuple().digits), len(right.as_tuple().digits)) + 8
+    context = decimal.Context(prec=max(precision, 32), rounding=decimal.ROUND_HALF_UP)
+    with decimal.localcontext(context):
+        return left + right
+
+
+def _subtract(left, right):
+    precision = max(len(left.as_tuple().digits), len(right.as_tuple().digits)) + 8
+    context = decimal.Context(prec=max(precision, 32), rounding=decimal.ROUND_HALF_UP)
+    with decimal.localcontext(context):
+        return left - right
+
+
 def _plain(value):
     return format(value, "f")
+
+
+def monthly_amount(base, term_months, scale, rounding):
+    """Scheduled straight-line monthly amount for one amortizable base."""
+    return quantize_amount(_divide(base, term_months), scale, rounding)
+
+
+def straight_line_month(
+    base, term_months, months_done, opening_cumulative, scale, rounding
+):
+    """Pure straight-line arithmetic for the month being computed.
+
+    ``months_done`` is the number of months already amortized before this month
+    and ``opening_cumulative`` the carried cumulative amount at that point. The
+    final month takes ``base - opening_cumulative`` so the cumulative exactly
+    equals the amortizable base; every other month takes the quantized monthly
+    amount. ``raw_text`` is the exact unrounded amount, ``tail_text`` the final
+    month's top-up above the scheduled monthly amount.
+
+    This is the single straight-line rule shared by the monthly snapshot path
+    (``compute_amortization``) and the batch path (``amortization_batch``); the
+    callers keep their own business validations.
+    """
+    monthly = monthly_amount(base, term_months, scale, rounding)
+    is_final = months_done + 1 == term_months
+    if is_final:
+        amount = _subtract(base, opening_cumulative)
+        return monthly, amount, _plain(amount), _plain(_subtract(amount, monthly)), True
+    exact = _divide(base, term_months)
+    amount = quantize_amount(exact, scale, rounding)
+    return monthly, amount, _plain(exact), "0", False
 
 
 def _month_of(value):
@@ -500,16 +552,9 @@ def compute_amortization(company, accounting_policy, chart, period, ledger, poli
             professional=professional,
         )
     m = expected_done + 1
-    is_final = m == months
-    if is_final:
-        amount = base - prior_cumulative
-        raw_text = _plain(amount)
-        tail = _plain(amount - monthly)
-    else:
-        exact = _divide(base, months)
-        amount = quantize_amount(exact, scale, accounting_policy.rounding)
-        raw_text = _plain(exact)
-        tail = "0"
+    monthly, amount, raw_text, tail, is_final = straight_line_month(
+        base, months, expected_done, prior_cumulative, scale, accounting_policy.rounding
+    )
     if amount < 0:
         fail(
             E_AMORT_STATE_INVALID,
@@ -522,7 +567,7 @@ def compute_amortization(company, accounting_policy, chart, period, ledger, poli
             "/amortizationLedger/termMonths",
             "the periodic amount quantizes to zero and cannot be represented",
         )
-    cumulative = prior_cumulative + amount
+    cumulative = _add(prior_cumulative, amount)
     if cumulative > base:
         fail(E_AMORT_TERM_INVALID, "/amortizationLedger", "the computed cumulative exceeds the amortizable amount")
     if not is_final and cumulative == base:
