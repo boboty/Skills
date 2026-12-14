@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "efs/month-end-result/v1",
+  "details": [
+    {
+      "detailId": "payroll:gross:dept-prod:PRODUCTION",
+      "rawAmount": "120000.00",
+      "amount": "120000.00",
+      "roundingDelta": "0",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-prod:PRODUCTION",
+      "rawAmount": "19200.00",
+      "amount": "19200.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-prod:PRODUCTION",
+      "rawAmount": "9600.00",
+      "amount": "9600.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-prod:PRODUCTION",
+      "rawAmount": "12600.00",
+      "amount": "12600.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-prod:PRODUCTION",
+      "rawAmount": "9600.00",
+      "amount": "9600.00",
+      "roundingDelta": "0"
+    }
+  ],
+  "candidateVouchers": [
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-joint-01",
+      "ledgerId": "ledger-joint-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-fixture",
+      "sourceId": "payroll-joint-2026-12-01",
+      "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+      "executionId": "00000000-0000-4000-8000-000000000203",
+      "slot": "wages",
+      "voucherId": "00000000-0000-4000-8000-000000000203/wages",
+      "summary": "工资计提",
+      "entries": [
+        {
+          "accountCode": "5101",
+          "side": "debit",
+          "amount": "120000.00"
+        },
+        {
+          "accountCode": "2201",
+          "side": "credit",
+          "amount": "120000.00"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-joint-01",
+      "ledgerId": "ledger-joint-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-fixture",
+      "sourceId": "payroll-joint-2026-12-01",
+      "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+      "executionId": "00000000-0000-4000-8000-000000000203",
+      "slot": "employer",
+      "voucherId": "00000000-0000-4000-8000-000000000203/employer",
+      "summary": "单位承担社保公积金计提",
+      "entries": [
+        {
+          "accountCode": "5101",
+          "side": "debit",
+          "amount": "28800.00"
+        },
+        {
+          "accountCode": "2202",
+          "side": "credit",
+          "amount": "19200.00"
+        },
+        {
+          "accountCode": "2203",
+          "side": "credit",
+          "amount": "9600.00"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "executionRecord": {
+    "schemaVersion": "efs/execution-record/v1",
+    "executionId": "00000000-0000-4000-8000-000000000203",
+    "companyId": "demo-joint-01",
+    "ledgerId": "ledger-joint-001",
+    "periodId": "2026-12",
+    "module": "payroll-accrual",
+    "moduleVersion": "1.0.0",
+    "sourceSystem": "payroll-fixture",
+    "sourceId": "payroll-joint-2026-12-01",
+    "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+    "inputSha256": "c45c6459fa2dac926e7dcb1fb50852129716f4b685acc3f43c7339ea160c5d46",
+    "outputSha256": "56797e45c4a664842f4f55ea5a7a810113a94c09d2a47cf51a7ed0d2a178a7dd",
+    "startedAt": "2026-12-31T10:00:00Z",
+    "finishedAt": "2026-12-31T10:00:00Z",
+    "status": "success",
+    "decision": "new",
+    "evidence": [
+      {
+        "role": "chart",
+        "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+      },
+      {
+        "role": "company",
+        "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+      },
+      {
+        "role": "period",
+        "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+      },
+      {
+        "role": "policy",
+        "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+      },
+      {
+        "role": "review",
+        "sha256": "7e5130e97eb8b648d503d31cc5bac29af5a9a7e559246b8f8d6423d843c1ced5"
+      },
+      {
+        "role": "source",
+        "sha256": "792115bfa22f46cc550bd06806b643c9d776271305204cf24e7e2f1563272cd5"
+      }
+    ]
+  }
+}

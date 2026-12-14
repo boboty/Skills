@@ -1,0 +1,280 @@
+{
+  "monthEndResult": {
+    "schemaVersion": "efs/month-end-result/v1",
+    "details": [
+      {
+        "detailId": "d-5101",
+        "rawAmount": "150700.00",
+        "amount": "150700.00",
+        "roundingDelta": "0",
+        "slot": "5101"
+      },
+      {
+        "detailId": "d-6001",
+        "rawAmount": "500000.00",
+        "amount": "500000.00",
+        "roundingDelta": "0",
+        "slot": "6001"
+      },
+      {
+        "detailId": "d-6401",
+        "rawAmount": "300000.00",
+        "amount": "300000.00",
+        "roundingDelta": "0",
+        "slot": "6401"
+      },
+      {
+        "detailId": "d-6602",
+        "rawAmount": "2200.00",
+        "amount": "2200.00",
+        "roundingDelta": "0",
+        "slot": "6602"
+      }
+    ],
+    "candidateVouchers": [
+      {
+        "schemaVersion": "efs/voucher/v1",
+        "status": "candidate",
+        "companyId": "demo-joint-01",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12",
+        "date": "2026-12-31",
+        "currency": "CNY",
+        "module": "profit-close",
+        "sourceSystem": "profit-close",
+        "sourceId": "profit-close-2026-12",
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "executionId": "00000000-0000-4000-8000-000000000205",
+        "slot": "5101",
+        "voucherId": "00000000-0000-4000-8000-000000000205/5101",
+        "summary": "虚构损益结转 5101",
+        "entries": [
+          {
+            "accountCode": "5101",
+            "side": "credit",
+            "amount": "150700.00"
+          },
+          {
+            "accountCode": "4103",
+            "side": "debit",
+            "amount": "150700.00"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "efs/voucher/v1",
+        "status": "candidate",
+        "companyId": "demo-joint-01",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12",
+        "date": "2026-12-31",
+        "currency": "CNY",
+        "module": "profit-close",
+        "sourceSystem": "profit-close",
+        "sourceId": "profit-close-2026-12",
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "executionId": "00000000-0000-4000-8000-000000000205",
+        "slot": "6001",
+        "voucherId": "00000000-0000-4000-8000-000000000205/6001",
+        "summary": "虚构损益结转 6001",
+        "entries": [
+          {
+            "accountCode": "6001",
+            "side": "debit",
+            "amount": "500000.00"
+          },
+          {
+            "accountCode": "4103",
+            "side": "credit",
+            "amount": "500000.00"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "efs/voucher/v1",
+        "status": "candidate",
+        "companyId": "demo-joint-01",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12",
+        "date": "2026-12-31",
+        "currency": "CNY",
+        "module": "profit-close",
+        "sourceSystem": "profit-close",
+        "sourceId": "profit-close-2026-12",
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "executionId": "00000000-0000-4000-8000-000000000205",
+        "slot": "6401",
+        "voucherId": "00000000-0000-4000-8000-000000000205/6401",
+        "summary": "虚构损益结转 6401",
+        "entries": [
+          {
+            "accountCode": "6401",
+            "side": "credit",
+            "amount": "300000.00"
+          },
+          {
+            "accountCode": "4103",
+            "side": "debit",
+            "amount": "300000.00"
+          }
+        ]
+      },
+      {
+        "schemaVersion": "efs/voucher/v1",
+        "status": "candidate",
+        "companyId": "demo-joint-01",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12",
+        "date": "2026-12-31",
+        "currency": "CNY",
+        "module": "profit-close",
+        "sourceSystem": "profit-close",
+        "sourceId": "profit-close-2026-12",
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "executionId": "00000000-0000-4000-8000-000000000205",
+        "slot": "6602",
+        "voucherId": "00000000-0000-4000-8000-000000000205/6602",
+        "summary": "虚构损益结转 6602",
+        "entries": [
+          {
+            "accountCode": "6602",
+            "side": "credit",
+            "amount": "2200.00"
+          },
+          {
+            "accountCode": "4103",
+            "side": "debit",
+            "amount": "2200.00"
+          }
+        ]
+      }
+    ],
+    "issues": [],
+    "executionRecord": {
+      "schemaVersion": "efs/execution-record/v1",
+      "executionId": "00000000-0000-4000-8000-000000000205",
+      "companyId": "demo-joint-01",
+      "ledgerId": "ledger-joint-001",
+      "periodId": "2026-12",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "sourceSystem": "profit-close",
+      "sourceId": "profit-close-2026-12",
+      "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+      "inputSha256": "d540787c691a3b95fe61fb4c80e16582b32db190b892b0aefa89584cb77e1a64",
+      "outputSha256": "941391f3edeaff183882b822998090c3da9e9a3b002183f62da51ac28e2d8e3b",
+      "startedAt": "2026-12-31T10:00:00Z",
+      "finishedAt": "2026-12-31T10:00:00Z",
+      "status": "success",
+      "decision": "new",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "04bab606c6790738c670d22c38d9f5b719756cace5624c5e3b2357be1d829f9b"
+        }
+      ]
+    }
+  },
+  "balanceVerification": {
+    "schemaVersion": "efs/profit-close-verification/v2",
+    "module": "profit-close",
+    "moduleVersion": "1.1.0",
+    "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+    "source": {
+      "sourceSystem": "profit-close",
+      "sourceId": "profit-close-2026-12",
+      "trialBalanceSha256": "28f2f55ebd1ec57e77bbd1991dfb459f588ade60765feb3f334a18df71a5b19e"
+    },
+    "chart": {
+      "chartId": "main",
+      "revision": 1,
+      "periodId": "2026-12"
+    },
+    "currency": "CNY",
+    "scale": 2,
+    "profitAccountCode": "4103",
+    "totalDebit": "952900.00",
+    "totalCredit": "952900.00",
+    "balanced": true,
+    "trialBalanceDebit": "652900.00",
+    "trialBalanceCredit": "652900.00",
+    "trialBalanceBalanced": true,
+    "profitDebit": "452900.00",
+    "profitCredit": "500000.00",
+    "profitNetChange": "47100.00",
+    "lines": [
+      {
+        "accountCode": "5101",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "balanceSide": "debit",
+        "balanceAmount": "150700.00",
+        "abnormal": false,
+        "closingEntrySide": "credit",
+        "profitEntrySide": "debit",
+        "closingAmount": "150700.00",
+        "resultingBalance": "0.00",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "accountCode": "6001",
+        "classification": "revenue",
+        "normalDirection": "credit",
+        "balanceSide": "credit",
+        "balanceAmount": "500000.00",
+        "abnormal": false,
+        "closingEntrySide": "debit",
+        "profitEntrySide": "credit",
+        "closingAmount": "500000.00",
+        "resultingBalance": "0.00",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "accountCode": "6401",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "balanceSide": "debit",
+        "balanceAmount": "300000.00",
+        "abnormal": false,
+        "closingEntrySide": "credit",
+        "profitEntrySide": "debit",
+        "closingAmount": "300000.00",
+        "resultingBalance": "0.00",
+        "abnormalDirection": "block"
+      },
+      {
+        "accountCode": "6602",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "balanceSide": "debit",
+        "balanceAmount": "2200.00",
+        "abnormal": false,
+        "closingEntrySide": "credit",
+        "profitEntrySide": "debit",
+        "closingAmount": "2200.00",
+        "resultingBalance": "0.00",
+        "abnormalDirection": "block"
+      }
+    ]
+  }
+}

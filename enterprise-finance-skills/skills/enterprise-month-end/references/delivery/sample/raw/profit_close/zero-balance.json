@@ -1,0 +1,81 @@
+{
+  "monthEndResult": {
+    "schemaVersion": "efs/month-end-result/v1",
+    "details": [],
+    "candidateVouchers": [],
+    "issues": [],
+    "executionRecord": {
+      "schemaVersion": "efs/execution-record/v1",
+      "executionId": "00000000-0000-4000-8000-000000000208",
+      "companyId": "demo-joint-01",
+      "ledgerId": "ledger-joint-001",
+      "periodId": "2026-12",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "sourceSystem": "profit-close",
+      "sourceId": "profit-close-2026-12",
+      "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+      "inputSha256": "3b5463add119dca6992e9a2ac25048c07f321a6b3654950c69ff780d54dea421",
+      "outputSha256": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2",
+      "startedAt": "2026-12-31T10:00:00Z",
+      "finishedAt": "2026-12-31T10:00:00Z",
+      "status": "success",
+      "decision": "new",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "f07ea30a734b6859a1734521aa0b8c91e40fcda879e97e340113cafdeea0779f"
+        }
+      ]
+    }
+  },
+  "balanceVerification": {
+    "schemaVersion": "efs/profit-close-verification/v2",
+    "module": "profit-close",
+    "moduleVersion": "1.1.0",
+    "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+    "source": {
+      "sourceSystem": "profit-close",
+      "sourceId": "profit-close-2026-12",
+      "trialBalanceSha256": "d241f59f1dcab9433be68ff89f6e6cd83e6996c54f6020fb697807c4ce3eea63"
+    },
+    "chart": {
+      "chartId": "main",
+      "revision": 1,
+      "periodId": "2026-12"
+    },
+    "currency": "CNY",
+    "scale": 2,
+    "profitAccountCode": "4103",
+    "totalDebit": "0.00",
+    "totalCredit": "0.00",
+    "balanced": true,
+    "trialBalanceDebit": "0.00",
+    "trialBalanceCredit": "0.00",
+    "trialBalanceBalanced": true,
+    "profitDebit": "0.00",
+    "profitCredit": "0.00",
+    "profitNetChange": "0.00",
+    "lines": []
+  }
+}

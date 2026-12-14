@@ -1,0 +1,59 @@
+{
+  "monthEndResult": {
+    "schemaVersion": "efs/month-end-result/v1",
+    "details": [],
+    "candidateVouchers": [],
+    "issues": [
+      {
+        "code": "PROFIT_CLOSE_TRIAL_BALANCE_DIGEST",
+        "severity": "blocking",
+        "path": "/source/trialBalanceSha256",
+        "message": "the trial balance digest does not match the supplied balances"
+      }
+    ],
+    "executionRecord": {
+      "schemaVersion": "efs/execution-record/v1",
+      "executionId": "00000000-0000-4000-8000-000000000206",
+      "companyId": "demo-joint-01",
+      "ledgerId": "ledger-joint-001",
+      "periodId": "2026-12",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "sourceSystem": "profit-close",
+      "sourceId": "profit-close-2026-12",
+      "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+      "inputSha256": "657804290eb224d0223fa90bdbc0940f33f5c631429e079dcf64e6a6632ad70b",
+      "outputSha256": "f9b60c7a714fc3ce88137c47f9895dc5c65e112a6ce8e0ee6a181782787bda55",
+      "startedAt": "2026-12-31T10:00:00Z",
+      "finishedAt": "2026-12-31T10:00:00Z",
+      "status": "blocked",
+      "decision": "new",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "f28cdcbf1c30ebda0c5a8c144491193aa50dea674d12a59376d63c0a642720e5"
+        }
+      ]
+    }
+  }
+}

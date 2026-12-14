@@ -1,0 +1,3320 @@
+{
+  "checks": [
+    {
+      "detail": "unexpected pack schemaVersion",
+      "id": "pack:schema",
+      "status": "pass"
+    },
+    {
+      "detail": "pack tool claims recomputation / posting / import",
+      "id": "pack:tool-display-only",
+      "status": "pass"
+    },
+    {
+      "detail": "pack must declare offline posting prohibited and host-organized",
+      "id": "pack:posting-policy",
+      "status": "pass"
+    },
+    {
+      "detail": "a local confirmation must be review material only, never applied",
+      "id": "pack:review-materials",
+      "status": "pass"
+    },
+    {
+      "detail": "the delivery pack must not carry an authority field",
+      "id": "pack:no-authority-field",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag candidateIsNotFormalVoucher is not true",
+      "id": "pack:boundary:candidateIsNotFormalVoucher",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag projectedBalanceIsNotFact is not true",
+      "id": "pack:boundary:projectedBalanceIsNotFact",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag automaticPostingProhibited is not true",
+      "id": "pack:boundary:automaticPostingProhibited",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag hostOrganizedPosting is not true",
+      "id": "pack:boundary:hostOrganizedPosting",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag noFormalImport is not true",
+      "id": "pack:boundary:noFormalImport",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag noJournalizing is not true",
+      "id": "pack:boundary:noJournalizing",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag noApproval is not true",
+      "id": "pack:boundary:noApproval",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag noClose is not true",
+      "id": "pack:boundary:noClose",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag noRecalculation is not true",
+      "id": "pack:boundary:noRecalculation",
+      "status": "pass"
+    },
+    {
+      "detail": "boundary flag unknownTargetFieldsBlockImport is not true",
+      "id": "pack:boundary:unknownTargetFieldsBlockImport",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from manifest",
+      "id": "pack:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack run ids differ from manifest",
+      "id": "pack:runs",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:depreciation-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:depreciation-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:depreciation-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/month-end-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/depreciation-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/execution-record.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/voucher.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/snapshot-draft.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:depreciation-2026-12:raw-digest:raw/depreciation/summary.txt",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:depreciation-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:depreciation-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:depreciation-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:depreciation-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone execution-record.json differs from the embedded record",
+      "id": "run:depreciation-2026-12:artifact:execution-record",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone voucher.json differs from the candidate voucher",
+      "id": "run:depreciation-2026-12:artifact:voucher",
+      "status": "pass"
+    },
+    {
+      "detail": "summary.txt common fields differ from the result",
+      "id": "run:depreciation-2026-12:artifact:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "snapshot-draft.json differs from the execution identity",
+      "id": "run:depreciation-2026-12:artifact:snapshot",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:depreciation-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:depreciation-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:depreciation-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:depreciation-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional evidence carries another identity",
+      "id": "run:depreciation-2026-12:identity:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:depreciation-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:depreciation-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:depreciation-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:depreciation-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:depreciation-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:depreciation-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:depreciation-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:depreciation-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:depreciation-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:depreciation-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:opening",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:depreciation-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000201/dep-production' != '00000000-0000-4000-8000-000000000201/dep-production'",
+      "id": "run:depreciation-2026-12:voucher-id:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:depreciation-2026-12:voucher-status:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:depreciation-2026-12:voucher-nonempty:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:depreciation-2026-12:entry-side:00000000-0000-4000-8000-000000000201/dep-production/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1900.00' does not carry policy scale 2",
+      "id": "run:depreciation-2026-12:entry-scale:00000000-0000-4000-8000-000000000201/dep-production/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is not in the chart",
+      "id": "run:depreciation-2026-12:entry-account:00000000-0000-4000-8000-000000000201/dep-production/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is disabled or not postable",
+      "id": "run:depreciation-2026-12:entry-postable:00000000-0000-4000-8000-000000000201/dep-production/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:depreciation-2026-12:entry-positive:00000000-0000-4000-8000-000000000201/dep-production/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:depreciation-2026-12:entry-side:00000000-0000-4000-8000-000000000201/dep-production/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1900.00' does not carry policy scale 2",
+      "id": "run:depreciation-2026-12:entry-scale:00000000-0000-4000-8000-000000000201/dep-production/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '1602' is not in the chart",
+      "id": "run:depreciation-2026-12:entry-account:00000000-0000-4000-8000-000000000201/dep-production/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '1602' is disabled or not postable",
+      "id": "run:depreciation-2026-12:entry-postable:00000000-0000-4000-8000-000000000201/dep-production/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:depreciation-2026-12:entry-positive:00000000-0000-4000-8000-000000000201/dep-production/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 1900.00 != credit 1900.00",
+      "id": "run:depreciation-2026-12:voucher-balanced:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:depreciation-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:depreciation-2026-12:detail-delta-format:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:depreciation-2026-12:detail-scale:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 1900.00 - raw 1900.00",
+      "id": "run:depreciation-2026-12:detail-delta-value:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot 'dep-production'",
+      "id": "run:depreciation-2026-12:detail-slot:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 1900.00 != slot debit 1900.00",
+      "id": "run:depreciation-2026-12:detail-slot-total:dep-production",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:depreciation-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:depreciation-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:depreciation-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:depreciation-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:amortization-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:amortization-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:amortization-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/month-end-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/amortization-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/execution-record.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/voucher.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/snapshot-draft.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:amortization-2026-12:raw-digest:raw/amortization/summary.txt",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:amortization-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:amortization-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:amortization-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:amortization-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone execution-record.json differs from the embedded record",
+      "id": "run:amortization-2026-12:artifact:execution-record",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone voucher.json differs from the candidate voucher",
+      "id": "run:amortization-2026-12:artifact:voucher",
+      "status": "pass"
+    },
+    {
+      "detail": "summary.txt common fields differ from the result",
+      "id": "run:amortization-2026-12:artifact:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "snapshot-draft.json differs from the execution identity",
+      "id": "run:amortization-2026-12:artifact:snapshot",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:amortization-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:amortization-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:amortization-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:amortization-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional evidence carries another identity",
+      "id": "run:amortization-2026-12:identity:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:amortization-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:amortization-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:amortization-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:amortization-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:amortization-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:amortization-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:amortization-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:amortization-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:amortization-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:amortization-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:opening",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:amortization-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000202/amort-operations' != '00000000-0000-4000-8000-000000000202/amort-operations'",
+      "id": "run:amortization-2026-12:voucher-id:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:amortization-2026-12:voucher-status:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:amortization-2026-12:voucher-nonempty:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:amortization-2026-12:entry-side:00000000-0000-4000-8000-000000000202/amort-operations/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1000.00' does not carry policy scale 2",
+      "id": "run:amortization-2026-12:entry-scale:00000000-0000-4000-8000-000000000202/amort-operations/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is not in the chart",
+      "id": "run:amortization-2026-12:entry-account:00000000-0000-4000-8000-000000000202/amort-operations/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is disabled or not postable",
+      "id": "run:amortization-2026-12:entry-postable:00000000-0000-4000-8000-000000000202/amort-operations/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:amortization-2026-12:entry-positive:00000000-0000-4000-8000-000000000202/amort-operations/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:amortization-2026-12:entry-side:00000000-0000-4000-8000-000000000202/amort-operations/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1000.00' does not carry policy scale 2",
+      "id": "run:amortization-2026-12:entry-scale:00000000-0000-4000-8000-000000000202/amort-operations/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '1702' is not in the chart",
+      "id": "run:amortization-2026-12:entry-account:00000000-0000-4000-8000-000000000202/amort-operations/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '1702' is disabled or not postable",
+      "id": "run:amortization-2026-12:entry-postable:00000000-0000-4000-8000-000000000202/amort-operations/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:amortization-2026-12:entry-positive:00000000-0000-4000-8000-000000000202/amort-operations/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 1000.00 != credit 1000.00",
+      "id": "run:amortization-2026-12:voucher-balanced:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:amortization-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:amortization-2026-12:detail-delta-format:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:amortization-2026-12:detail-scale:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 1000.00 - raw 1000.00",
+      "id": "run:amortization-2026-12:detail-delta-value:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot 'amort-operations'",
+      "id": "run:amortization-2026-12:detail-slot:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 1000.00 != slot debit 1000.00",
+      "id": "run:amortization-2026-12:detail-slot-total:amort-operations",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:amortization-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:amortization-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:amortization-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:amortization-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:payroll-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:payroll-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:payroll-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:payroll-2026-12:raw-digest:raw/payroll/result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:payroll-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:payroll-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:payroll-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:payroll-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:payroll-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:payroll-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:payroll-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:payroll-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:payroll-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:payroll-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:payroll-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:payroll-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:payroll-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:payroll-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:payroll-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:payroll-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:payroll-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:payroll-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000203/wages' != '00000000-0000-4000-8000-000000000203/wages'",
+      "id": "run:payroll-2026-12:voucher-id:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:payroll-2026-12:voucher-status:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:payroll-2026-12:voucher-nonempty:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/wages/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '120000.00' does not carry policy scale 2",
+      "id": "run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/wages/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is not in the chart",
+      "id": "run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/wages/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is disabled or not postable",
+      "id": "run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/wages/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/wages/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/wages/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '120000.00' does not carry policy scale 2",
+      "id": "run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/wages/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2201' is not in the chart",
+      "id": "run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/wages/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2201' is disabled or not postable",
+      "id": "run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/wages/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/wages/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 120000.00 != credit 120000.00",
+      "id": "run:payroll-2026-12:voucher-balanced:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000203/employer' != '00000000-0000-4000-8000-000000000203/employer'",
+      "id": "run:payroll-2026-12:voucher-id:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:payroll-2026-12:voucher-status:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:payroll-2026-12:voucher-nonempty:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '28800.00' does not carry policy scale 2",
+      "id": "run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is not in the chart",
+      "id": "run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is disabled or not postable",
+      "id": "run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '19200.00' does not carry policy scale 2",
+      "id": "run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2202' is not in the chart",
+      "id": "run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2202' is disabled or not postable",
+      "id": "run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/2",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '9600.00' does not carry policy scale 2",
+      "id": "run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/2",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2203' is not in the chart",
+      "id": "run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/2",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2203' is disabled or not postable",
+      "id": "run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/2",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/2",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 28800.00 != credit 28800.00",
+      "id": "run:payroll-2026-12:voucher-balanced:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:payroll-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:payroll-2026-12:detail-delta-format:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-2026-12:detail-scale:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 120000.00 - raw 120000.00",
+      "id": "run:payroll-2026-12:detail-delta-value:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:payroll-2026-12:detail-delta-format:payroll:employer-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-2026-12:detail-scale:payroll:employer-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 19200.00 - raw 19200.00",
+      "id": "run:payroll-2026-12:detail-delta-value:payroll:employer-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:payroll-2026-12:detail-delta-format:payroll:employer-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-2026-12:detail-scale:payroll:employer-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 9600.00 - raw 9600.00",
+      "id": "run:payroll-2026-12:detail-delta-value:payroll:employer-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:payroll-2026-12:detail-delta-format:payroll:personal-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-2026-12:detail-scale:payroll:personal-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 12600.00 - raw 12600.00",
+      "id": "run:payroll-2026-12:detail-delta-value:payroll:personal-si:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:payroll-2026-12:detail-delta-format:payroll:personal-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-2026-12:detail-scale:payroll:personal-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 9600.00 - raw 9600.00",
+      "id": "run:payroll-2026-12:detail-delta-value:payroll:personal-hf:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot 'wages'",
+      "id": "run:payroll-2026-12:detail-slot:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 120000.00 != slot debit 120000.00",
+      "id": "run:payroll-2026-12:detail-slot-total:wages",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot 'employer'",
+      "id": "run:payroll-2026-12:detail-slot:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 28800.00 != slot debit 28800.00",
+      "id": "run:payroll-2026-12:detail-slot-total:employer",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:payroll-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:payroll-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:payroll-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:payroll-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:periodic-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:periodic-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:periodic-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/month-end-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/periodic-accrual-result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/execution-record.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/voucher.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/snapshot-draft.json",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:periodic-2026-12:raw-digest:raw/periodic/summary.txt",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:periodic-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:periodic-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:periodic-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:periodic-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone execution-record.json differs from the embedded record",
+      "id": "run:periodic-2026-12:artifact:execution-record",
+      "status": "pass"
+    },
+    {
+      "detail": "standalone voucher.json differs from the candidate voucher",
+      "id": "run:periodic-2026-12:artifact:voucher",
+      "status": "pass"
+    },
+    {
+      "detail": "summary.txt common fields differ from the result",
+      "id": "run:periodic-2026-12:artifact:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "summary.txt module fields differ from the professional result",
+      "id": "run:periodic-2026-12:artifact:summary-module",
+      "status": "pass"
+    },
+    {
+      "detail": "snapshot-draft.json differs from the execution identity",
+      "id": "run:periodic-2026-12:artifact:snapshot",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:periodic-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:periodic-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:periodic-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:periodic-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional evidence carries another identity",
+      "id": "run:periodic-2026-12:identity:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:periodic-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:periodic-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:periodic-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:periodic-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:periodic-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:periodic-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:periodic-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:periodic-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:periodic-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:periodic-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:opening",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:periodic-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000204/accrual' != '00000000-0000-4000-8000-000000000204/accrual'",
+      "id": "run:periodic-2026-12:voucher-id:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:periodic-2026-12:voucher-status:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:periodic-2026-12:voucher-nonempty:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:periodic-2026-12:entry-side:00000000-0000-4000-8000-000000000204/accrual/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1200.00' does not carry policy scale 2",
+      "id": "run:periodic-2026-12:entry-scale:00000000-0000-4000-8000-000000000204/accrual/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is not in the chart",
+      "id": "run:periodic-2026-12:entry-account:00000000-0000-4000-8000-000000000204/accrual/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is disabled or not postable",
+      "id": "run:periodic-2026-12:entry-postable:00000000-0000-4000-8000-000000000204/accrual/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:periodic-2026-12:entry-positive:00000000-0000-4000-8000-000000000204/accrual/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:periodic-2026-12:entry-side:00000000-0000-4000-8000-000000000204/accrual/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '1200.00' does not carry policy scale 2",
+      "id": "run:periodic-2026-12:entry-scale:00000000-0000-4000-8000-000000000204/accrual/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2241' is not in the chart",
+      "id": "run:periodic-2026-12:entry-account:00000000-0000-4000-8000-000000000204/accrual/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '2241' is disabled or not postable",
+      "id": "run:periodic-2026-12:entry-postable:00000000-0000-4000-8000-000000000204/accrual/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:periodic-2026-12:entry-positive:00000000-0000-4000-8000-000000000204/accrual/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 1200.00 != credit 1200.00",
+      "id": "run:periodic-2026-12:voucher-balanced:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:periodic-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:periodic-2026-12:detail-delta-format:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:periodic-2026-12:detail-scale:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 1200.00 - raw 1200.00",
+      "id": "run:periodic-2026-12:detail-delta-value:d1",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot 'accrual'",
+      "id": "run:periodic-2026-12:detail-slot:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 1200.00 != slot debit 1200.00",
+      "id": "run:periodic-2026-12:detail-slot-total:accrual",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:periodic-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:periodic-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:periodic-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:periodic-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:profit-close-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:profit-close-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:profit-close-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:profit-close-2026-12:raw-digest:raw/profit_close/happy-run-2026-12.json",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:profit-close-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:profit-close-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:profit-close-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:profit-close-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional source differs from the execution record",
+      "id": "run:profit-close-2026-12:source:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:profit-close-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:profit-close-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:profit-close-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:profit-close-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional evidence carries another identity",
+      "id": "run:profit-close-2026-12:identity:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:profit-close-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:profit-close-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:profit-close-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:profit-close-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:profit-close-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:profit-close-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:profit-close-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:profit-close-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000205/5101' != '00000000-0000-4000-8000-000000000205/5101'",
+      "id": "run:profit-close-2026-12:voucher-id:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:profit-close-2026-12:voucher-status:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:profit-close-2026-12:voucher-nonempty:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/5101/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '150700.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/5101/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/5101/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '5101' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/5101/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/5101/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/5101/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '150700.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/5101/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/5101/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/5101/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/5101/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 150700.00 != credit 150700.00",
+      "id": "run:profit-close-2026-12:voucher-balanced:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000205/6001' != '00000000-0000-4000-8000-000000000205/6001'",
+      "id": "run:profit-close-2026-12:voucher-id:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:profit-close-2026-12:voucher-status:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:profit-close-2026-12:voucher-nonempty:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6001/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '500000.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6001/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6001' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6001/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6001' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6001/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6001/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6001/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '500000.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6001/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6001/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6001/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6001/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 500000.00 != credit 500000.00",
+      "id": "run:profit-close-2026-12:voucher-balanced:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000205/6401' != '00000000-0000-4000-8000-000000000205/6401'",
+      "id": "run:profit-close-2026-12:voucher-id:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:profit-close-2026-12:voucher-status:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:profit-close-2026-12:voucher-nonempty:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6401/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '300000.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6401/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6401' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6401/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6401' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6401/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6401/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6401/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '300000.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6401/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6401/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6401/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6401/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 300000.00 != credit 300000.00",
+      "id": "run:profit-close-2026-12:voucher-balanced:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "voucherId '00000000-0000-4000-8000-000000000205/6602' != '00000000-0000-4000-8000-000000000205/6602'",
+      "id": "run:profit-close-2026-12:voucher-id:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate status must be 'candidate', got 'candidate'",
+      "id": "run:profit-close-2026-12:voucher-status:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate voucher has no entries",
+      "id": "run:profit-close-2026-12:voucher-nonempty:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'credit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6602/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '2200.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6602/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6602/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "account '6602' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6602/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6602/entries/0",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal side 'debit'",
+      "id": "run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6602/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "amount '2200.00' does not carry policy scale 2",
+      "id": "run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6602/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is not in the chart",
+      "id": "run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6602/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "account '4103' is disabled or not postable",
+      "id": "run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6602/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate amount must be positive",
+      "id": "run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6602/entries/1",
+      "status": "pass"
+    },
+    {
+      "detail": "debit 2200.00 != credit 2200.00",
+      "id": "run:profit-close-2026-12:voucher-balanced:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:profit-close-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:profit-close-2026-12:detail-delta-format:d-5101",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:profit-close-2026-12:detail-scale:d-5101",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 150700.00 - raw 150700.00",
+      "id": "run:profit-close-2026-12:detail-delta-value:d-5101",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:profit-close-2026-12:detail-delta-format:d-6001",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:profit-close-2026-12:detail-scale:d-6001",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 500000.00 - raw 500000.00",
+      "id": "run:profit-close-2026-12:detail-delta-value:d-6001",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:profit-close-2026-12:detail-delta-format:d-6401",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:profit-close-2026-12:detail-scale:d-6401",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 300000.00 - raw 300000.00",
+      "id": "run:profit-close-2026-12:detail-delta-value:d-6401",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '0'",
+      "id": "run:profit-close-2026-12:detail-delta-format:d-6602",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:profit-close-2026-12:detail-scale:d-6602",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta 0 != amount 2200.00 - raw 2200.00",
+      "id": "run:profit-close-2026-12:detail-delta-value:d-6602",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot '5101'",
+      "id": "run:profit-close-2026-12:detail-slot:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 150700.00 != slot debit 150700.00",
+      "id": "run:profit-close-2026-12:detail-slot-total:5101",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot '6001'",
+      "id": "run:profit-close-2026-12:detail-slot:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 500000.00 != slot debit 500000.00",
+      "id": "run:profit-close-2026-12:detail-slot-total:6001",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot '6401'",
+      "id": "run:profit-close-2026-12:detail-slot:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 300000.00 != slot debit 300000.00",
+      "id": "run:profit-close-2026-12:detail-slot-total:6401",
+      "status": "pass"
+    },
+    {
+      "detail": "no detail carries candidate slot '6602'",
+      "id": "run:profit-close-2026-12:detail-slot:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "detail total 2200.00 != slot debit 2200.00",
+      "id": "run:profit-close-2026-12:detail-slot-total:6602",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:profit-close-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "a closing entry side differs from the classification",
+      "id": "run:profit-close-2026-12:profit-close-direction",
+      "status": "pass"
+    },
+    {
+      "detail": "balance verification is not balanced",
+      "id": "run:profit-close-2026-12:profit-close-balanced",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:profit-close-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:profit-close-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:profit-close-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:profit-close-blocked-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:profit-close-blocked-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:profit-close-blocked-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:profit-close-blocked-2026-12:raw-digest:raw/profit_close/blocked-unconfirmed-adjustment.json",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:profit-close-blocked-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:profit-close-blocked-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:profit-close-blocked-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:profit-close-blocked-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:profit-close-blocked-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:profit-close-blocked-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:profit-close-blocked-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:profit-close-blocked-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'blocked'",
+      "id": "run:profit-close-blocked-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:profit-close-blocked-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-blocked-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-blocked-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:profit-close-blocked-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:profit-close-blocked-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:profit-close-blocked-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:profit-close-blocked-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:profit-close-blocked-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:profit-close-blocked-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-blocked-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:profit-close-blocked-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal issue severity 'blocking'",
+      "id": "run:profit-close-blocked-2026-12:issue-severity:PROFIT_CLOSE_TRIAL_BALANCE_DIGEST",
+      "status": "pass"
+    },
+    {
+      "detail": "a blocked/conflict/rejected result must not carry candidate vouchers",
+      "id": "run:profit-close-blocked-2026-12:blocked-no-candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "a blocked result must explain a blocking issue",
+      "id": "run:profit-close-blocked-2026-12:blocked-has-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:profit-close-blocked-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:profit-close-blocked-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:profit-close-blocked-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:profit-close-zero-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:profit-close-zero-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:profit-close-zero-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:profit-close-zero-2026-12:raw-digest:raw/profit_close/zero-balance.json",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:profit-close-zero-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:profit-close-zero-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:profit-close-zero-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:profit-close-zero-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional source differs from the execution record",
+      "id": "run:profit-close-zero-2026-12:source:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:profit-close-zero-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:profit-close-zero-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:profit-close-zero-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:profit-close-zero-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "professional evidence carries another identity",
+      "id": "run:profit-close-zero-2026-12:identity:professional",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'success'",
+      "id": "run:profit-close-zero-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:profit-close-zero-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-zero-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:profit-close-zero-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:profit-close-zero-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:profit-close-zero-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:profit-close-zero-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:profit-close-zero-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:profit-close-zero-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:profit-close-zero-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:profit-close-zero-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:profit-close-zero-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "a success result must not carry blocking issues",
+      "id": "run:profit-close-zero-2026-12:success-no-blocking",
+      "status": "pass"
+    },
+    {
+      "detail": "a closing entry side differs from the classification",
+      "id": "run:profit-close-zero-2026-12:profit-close-direction",
+      "status": "pass"
+    },
+    {
+      "detail": "balance verification is not balanced",
+      "id": "run:profit-close-zero-2026-12:profit-close-balanced",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:profit-close-zero-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:profit-close-zero-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:profit-close-zero-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "declared raw files do not equal the files in the declared raw path",
+      "id": "run:payroll-zero-2026-12:raw-inventory-complete",
+      "status": "pass"
+    },
+    {
+      "detail": "pack rawFiles differ from the declared raw inventory",
+      "id": "run:payroll-zero-2026-12:rawFiles-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "pack execution differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:execution",
+      "status": "pass"
+    },
+    {
+      "detail": "pack identity differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:identity",
+      "status": "pass"
+    },
+    {
+      "detail": "pack professionalStatus differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:professionalStatus",
+      "status": "pass"
+    },
+    {
+      "detail": "pack summary differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:summary",
+      "status": "pass"
+    },
+    {
+      "detail": "pack differences differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:differences",
+      "status": "pass"
+    },
+    {
+      "detail": "pack pending differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:pending",
+      "status": "pass"
+    },
+    {
+      "detail": "pack displayState differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:displayState",
+      "status": "pass"
+    },
+    {
+      "detail": "pack stateBasis differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:stateBasis",
+      "status": "pass"
+    },
+    {
+      "detail": "pack objectId differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:objectId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack moduleVersion differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:moduleVersion",
+      "status": "pass"
+    },
+    {
+      "detail": "pack label differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:label",
+      "status": "pass"
+    },
+    {
+      "detail": "pack actionIds differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:actionIds",
+      "status": "pass"
+    },
+    {
+      "detail": "pack entryPoint differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:entryPoint",
+      "status": "pass"
+    },
+    {
+      "detail": "pack module differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:module",
+      "status": "pass"
+    },
+    {
+      "detail": "pack runId differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:runId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack synthetic differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:synthetic",
+      "status": "pass"
+    },
+    {
+      "detail": "pack syntheticNote differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:syntheticNote",
+      "status": "pass"
+    },
+    {
+      "detail": "pack details differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:details",
+      "status": "pass"
+    },
+    {
+      "detail": "pack candidates differs from the independently derived projection",
+      "id": "run:payroll-zero-2026-12:projection:candidates",
+      "status": "pass"
+    },
+    {
+      "detail": "raw file digest mismatch",
+      "id": "run:payroll-zero-2026-12:raw-digest:raw/payroll-zero/result.json",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceSystem is missing or empty",
+      "id": "run:payroll-zero-2026-12:source:system-present",
+      "status": "pass"
+    },
+    {
+      "detail": "executionRecord.sourceId is missing or empty",
+      "id": "run:payroll-zero-2026-12:source:id-present",
+      "status": "pass"
+    },
+    {
+      "detail": "pack source differs from the execution record",
+      "id": "run:payroll-zero-2026-12:projection:source",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another source",
+      "id": "run:payroll-zero-2026-12:source:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "execution companyId='demo-joint-01', manifest='demo-joint-01'",
+      "id": "run:payroll-zero-2026-12:identity:companyId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'",
+      "id": "run:payroll-zero-2026-12:identity:ledgerId",
+      "status": "pass"
+    },
+    {
+      "detail": "execution periodId='2026-12', manifest='2026-12'",
+      "id": "run:payroll-zero-2026-12:identity:periodId",
+      "status": "pass"
+    },
+    {
+      "detail": "a candidate voucher carries another identity",
+      "id": "run:payroll-zero-2026-12:identity:vouchers",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected execution status 'warning'",
+      "id": "run:payroll-zero-2026-12:status-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "unexpected decision 'new'",
+      "id": "run:payroll-zero-2026-12:decision-enum",
+      "status": "pass"
+    },
+    {
+      "detail": "inputSha256 is not a 64-hex digest",
+      "id": "run:payroll-zero-2026-12:digest:inputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "outputSha256 is not a 64-hex digest",
+      "id": "run:payroll-zero-2026-12:digest:outputSha256",
+      "status": "pass"
+    },
+    {
+      "detail": "businessId is not a 64-hex digest",
+      "id": "run:payroll-zero-2026-12:digest:businessId",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidence differs from the execution record",
+      "id": "run:payroll-zero-2026-12:evidence-verbatim",
+      "status": "pass"
+    },
+    {
+      "detail": "missing required evidence roles: []",
+      "id": "run:payroll-zero-2026-12:evidence-roles",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate evidence roles",
+      "id": "run:payroll-zero-2026-12:evidence-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence roles are not sorted",
+      "id": "run:payroll-zero-2026-12:evidence-sorted",
+      "status": "pass"
+    },
+    {
+      "detail": "opening and previous must be mutually exclusive",
+      "id": "run:payroll-zero-2026-12:evidence-opening-previous",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:chart",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:company",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:period",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:policy",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:review",
+      "status": "pass"
+    },
+    {
+      "detail": "evidence digest is not 64-hex",
+      "id": "run:payroll-zero-2026-12:evidence-hash:source",
+      "status": "pass"
+    },
+    {
+      "detail": "duplicate candidate slot",
+      "id": "run:payroll-zero-2026-12:voucher-slot-unique",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta is not a decimal string: '-0.001'",
+      "id": "run:payroll-zero-2026-12:detail-delta-format:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "detail amount does not carry policy scale",
+      "id": "run:payroll-zero-2026-12:detail-scale:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "roundingDelta -0.001 != amount 0.00 - raw 0.001",
+      "id": "run:payroll-zero-2026-12:detail-delta-value:payroll:gross:dept-prod:PRODUCTION",
+      "status": "pass"
+    },
+    {
+      "detail": "illegal issue severity 'warning'",
+      "id": "run:payroll-zero-2026-12:issue-severity:PAYROLL_ZERO_ACCRUAL",
+      "status": "pass"
+    },
+    {
+      "detail": "a warning result must carry a warning issue",
+      "id": "run:payroll-zero-2026-12:warning-has-warning",
+      "status": "pass"
+    },
+    {
+      "detail": "offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source",
+      "id": "run:payroll-zero-2026-12:posted-not-allowed",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a formal voucher number",
+      "id": "run:payroll-zero-2026-12:no-formal-number",
+      "status": "pass"
+    },
+    {
+      "detail": "engine output carries a posted status",
+      "id": "run:payroll-zero-2026-12:no-posted-status",
+      "status": "pass"
+    },
+    {
+      "detail": "pack evidenceIndex differs from the declared raw inventory",
+      "id": "pack:evidence-index",
+      "status": "pass"
+    },
+    {
+      "detail": "not-applicable list is missing actions: []",
+      "id": "notApplicable:required",
+      "status": "pass"
+    },
+    {
+      "detail": "an implemented action is labelled 不适用",
+      "id": "notApplicable:no-fake-engine",
+      "status": "pass"
+    },
+    {
+      "detail": "candidate lines differ from the external adjustment table",
+      "id": "reconciliation:candidates-match-external",
+      "status": "pass"
+    }
+  ],
+  "failures": 0,
+  "schemaVersion": "efs/delivery-check/v1",
+  "tool": "delivery_check.py",
+  "toolVersion": "1.3.0",
+  "total": 662,
+  "verdict": "PASS"
+}

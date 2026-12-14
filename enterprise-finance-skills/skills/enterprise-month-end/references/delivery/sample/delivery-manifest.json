@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "efs/delivery-manifest/v1",
+  "task": {
+    "taskId": "01M9S3G61TC3R8PTK7WQ12S3HM",
+    "taskNumber": 10,
+    "title": "EFS-A03：标准输出与结果交付",
+    "baseline": "d10e88d023f177f0d5ec6aa19c12588cca7f334d",
+    "scope": "五模块结果展示与交付（只读、不重算、不导入、不登账、不审核、不结账）",
+    "disclaimer": "全部企业、账套、科目、金额、来源编号、期间与人员均为虚构样例；本 manifest 与派生报告不是正式账簿事实。"
+  },
+  "identity": {
+    "companyId": "demo-joint-01",
+    "ledgerId": "ledger-joint-001",
+    "currency": "CNY",
+    "periodId": "2026-12"
+  },
+  "scope": {
+    "periodId": "2026-12",
+    "runCount": 8,
+    "modules": [
+      "fixed-asset-depreciation",
+      "generic-amortization",
+      "payroll-accrual",
+      "periodic-expense-accrual",
+      "profit-close"
+    ],
+    "note": "同一个虚构企业 / 账套 / 本位币 / 自然月下，五个入口各自独立运行；展示层不跨模块串联、不加总、不结转。"
+  },
+  "runs": [
+    {
+      "runId": "depreciation-2026-12",
+      "module": "fixed-asset-depreciation",
+      "label": "固定资产折旧",
+      "actionIds": ["EFS-ACT-01"],
+      "entryPoint": "scripts/enterprise_month_end.py",
+      "pattern": "month-end",
+      "raw": "raw/depreciation",
+      "resultFile": "month-end-result.json",
+      "professionalFile": "depreciation-result.json",
+      "materials": "materials/depreciation",
+      "objectId": "asset-joint-01",
+      "expectation": "已生成候选",
+      "rawFiles": [
+        {"role": "result", "path": "raw/depreciation/month-end-result.json"},
+        {"role": "professional", "path": "raw/depreciation/depreciation-result.json"},
+        {"role": "executionRecord", "path": "raw/depreciation/execution-record.json"},
+        {"role": "voucher", "path": "raw/depreciation/voucher.json"},
+        {"role": "snapshot", "path": "raw/depreciation/snapshot-draft.json"},
+        {"role": "summary", "path": "raw/depreciation/summary.txt"}
+      ]
+    },
+    {
+      "runId": "amortization-2026-12",
+      "module": "generic-amortization",
+      "label": "无形资产摊销",
+      "actionIds": ["EFS-ACT-02"],
+      "entryPoint": "scripts/amortization_cli.py",
+      "pattern": "month-end",
+      "raw": "raw/amortization",
+      "resultFile": "month-end-result.json",
+      "professionalFile": "amortization-result.json",
+      "materials": "materials/amortization",
+      "objectId": "intangible-joint-01",
+      "expectation": "已生成候选",
+      "rawFiles": [
+        {"role": "result", "path": "raw/amortization/month-end-result.json"},
+        {"role": "professional", "path": "raw/amortization/amortization-result.json"},
+        {"role": "executionRecord", "path": "raw/amortization/execution-record.json"},
+        {"role": "voucher", "path": "raw/amortization/voucher.json"},
+        {"role": "snapshot", "path": "raw/amortization/snapshot-draft.json"},
+        {"role": "summary", "path": "raw/amortization/summary.txt"}
+      ]
+    },
+    {
+      "runId": "payroll-2026-12",
+      "module": "payroll-accrual",
+      "label": "工资及单位承担计提",
+      "actionIds": ["EFS-ACT-04", "EFS-ACT-05"],
+      "entryPoint": "scripts/payroll_accrual.py",
+      "pattern": "month-end",
+      "raw": "raw/payroll/result.json",
+      "resultFile": "result.json",
+      "materials": "materials/payroll",
+      "objectId": "payroll-joint-2026-12-01",
+      "expectation": "已生成候选",
+      "rawFiles": [
+        {"role": "result", "path": "raw/payroll/result.json"}
+      ]
+    },
+    {
+      "runId": "periodic-2026-12",
+      "module": "periodic-expense-accrual",
+      "label": "周期性费用计提",
+      "actionIds": ["EFS-ACT-06"],
+      "entryPoint": "scripts/periodic_accrual.py",
+      "pattern": "month-end",
+      "raw": "raw/periodic",
+      "resultFile": "month-end-result.json",
+      "professionalFile": "periodic-accrual-result.json",
+      "materials": "materials/periodic-accrual",
+      "objectId": "expense-item-joint-01",
+      "expectation": "已生成候选",
+      "rawFiles": [
+        {"role": "result", "path": "raw/periodic/month-end-result.json"},
+        {"role": "professional", "path": "raw/periodic/periodic-accrual-result.json"},
+        {"role": "executionRecord", "path": "raw/periodic/execution-record.json"},
+        {"role": "voucher", "path": "raw/periodic/voucher.json"},
+        {"role": "snapshot", "path": "raw/periodic/snapshot-draft.json"},
+        {"role": "summary", "path": "raw/periodic/summary.txt"}
+      ]
+    },
+    {
+      "runId": "profit-close-2026-12",
+      "module": "profit-close",
+      "label": "损益结转",
+      "actionIds": ["EFS-ACT-07"],
+      "entryPoint": "scripts/profit_close.py",
+      "pattern": "profit-close-payload",
+      "raw": "raw/profit_close/happy-run-2026-12.json",
+      "materials": "materials/profit-close/bundle.json",
+      "objectId": "profit-close-2026-12",
+      "expectation": "已生成候选",
+      "rawFiles": [
+        {"role": "payload", "path": "raw/profit_close/happy-run-2026-12.json"}
+      ]
+    },
+    {
+      "runId": "profit-close-blocked-2026-12",
+      "module": "profit-close",
+      "label": "损益结转（未确认调整阻断样例）",
+      "actionIds": ["EFS-ACT-07"],
+      "entryPoint": "scripts/profit_close.py",
+      "pattern": "profit-close-payload",
+      "raw": "raw/profit_close/blocked-unconfirmed-adjustment.json",
+      "materials": "materials/profit-close/bundle-negative.json",
+      "objectId": "profit-close-2026-12",
+      "expectation": "阻断",
+      "rawFiles": [
+        {"role": "payload", "path": "raw/profit_close/blocked-unconfirmed-adjustment.json"}
+      ]
+    },
+    {
+      "runId": "profit-close-zero-2026-12",
+      "module": "profit-close",
+      "label": "损益结转（零余额无需结转样例）",
+      "actionIds": ["EFS-ACT-07"],
+      "entryPoint": "scripts/profit_close.py",
+      "pattern": "profit-close-payload",
+      "raw": "raw/profit_close/zero-balance.json",
+      "materials": "materials/profit-close/bundle-zero.json",
+      "objectId": "profit-close-2026-12",
+      "expectation": "已计算",
+      "rawFiles": [
+        {"role": "payload", "path": "raw/profit_close/zero-balance.json"}
+      ]
+    },
+    {
+      "runId": "payroll-zero-2026-12",
+      "module": "payroll-accrual",
+      "label": "工资计提（量化到零待复核样例）",
+      "actionIds": ["EFS-ACT-04", "EFS-ACT-05"],
+      "entryPoint": "scripts/payroll_accrual.py",
+      "pattern": "month-end",
+      "raw": "raw/payroll-zero/result.json",
+      "resultFile": "result.json",
+      "materials": "materials/payroll-zero",
+      "objectId": "payroll-joint-2026-12-01",
+      "expectation": "待复核",
+      "rawFiles": [
+        {"role": "result", "path": "raw/payroll-zero/result.json"}
+      ]
+    }
+  ],
+  "reconciliation": {
+    "externalAdjustments": "materials/external/formal-adjustments.json",
+    "runIds": [
+      "depreciation-2026-12",
+      "amortization-2026-12",
+      "payroll-2026-12",
+      "periodic-2026-12"
+    ],
+    "note": "外部模拟调整表由虚构业务单据独立编写，不由任何模块结果回填；核对只比较候选行与外部行，不重算金额。"
+  },
+  "notApplicable": [
+    {
+      "actionId": "EFS-ACT-08",
+      "action": "销售成本",
+      "reason": "事实由外部成本/存货系统产生，包内无计算引擎；不得本地推算或倒挤。"
+    },
+    {
+      "actionId": "EFS-ACT-09",
+      "action": "增值税期末结转",
+      "reason": "属外部税务系统职责，包内无计算引擎，不启动税务计算。"
+    },
+    {
+      "actionId": "EFS-ACT-10",
+      "action": "税金及附加",
+      "reason": "属外部税务系统职责，包内无计算引擎。"
+    },
+    {
+      "actionId": "EFS-ACT-11",
+      "action": "所得税",
+      "reason": "属外部税务系统职责，包内无计算引擎。"
+    },
+    {
+      "actionId": "EFS-ACT-13",
+      "action": "月末账务检查",
+      "reason": "本阶段仅定义契约，包内无可执行检查引擎。"
+    },
+    {
+      "actionId": "EFS-ACT-14",
+      "action": "月末处理任务编排",
+      "reason": "本阶段仅定义契约，包内无编排器；五个入口不自动串联。"
+    },
+    {
+      "actionId": "EXT-01",
+      "action": "生产领料",
+      "reason": "权威值由生产/仓储系统产生，本 Skill 不查询库存、不改库存台账。"
+    },
+    {
+      "actionId": "EXT-02",
+      "action": "制造费用分配",
+      "reason": "分配标准与分配率属企业成本政策，须外部确认，本 Skill 不擅自分摊。"
+    },
+    {
+      "actionId": "EXT-03",
+      "action": "生产成本",
+      "reason": "成本计算单由外部成本核算系统产生，本 Skill 不反推、不按毛利率倒挤。"
+    },
+    {
+      "actionId": "EXT-04",
+      "action": "往来核销",
+      "reason": "属业务事实匹配，本 Skill 只输出候选与差异供复核，不直接改账。"
+    },
+    {
+      "actionId": "EXT-05",
+      "action": "正式结账",
+      "reason": "期间关闭与总账过账由外部系统完成；本 Skill 不记账、不过账、不关账。"
+    }
+  ]
+}

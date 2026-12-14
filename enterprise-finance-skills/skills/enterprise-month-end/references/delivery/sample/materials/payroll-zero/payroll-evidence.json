@@ -1,0 +1,15 @@
+{
+  "payroll-confirm-joint-01": {
+    "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+    "companyId": "demo-joint-01",
+    "confirmedAt": "2026-12-31T09:00:00Z",
+    "confirmedBy": "虚构薪酬主管",
+    "kind": "payroll-confirmation",
+    "ledgerId": "ledger-joint-001",
+    "periodId": "2026-12",
+    "sourceContentSha256": "fa224c46197a149c2428cb4e8f552e4cc0b1a65a23175f46d1d698c83fd2e854",
+    "sourceId": "payroll-joint-2026-12-01",
+    "sourceRevision": 1,
+    "sourceSystem": "payroll-fixture"
+  }
+}
