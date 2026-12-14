@@ -1,21 +1,38 @@
 #!/usr/bin/env python3
-"""Standalone EFS-04 payroll accrual entry point.
+"""Standalone payroll accrual entry point.
 
-The command reads one explicit, fictional material directory and either writes
-a complete ``efs/month-end-result/v1`` document or re-verifies one.  It never
-scans a user directory, reads an employee record, posts a voucher, pays anyone
-or computes individual income tax / social-insurance rates.
+Two equivalent surfaces live here:
 
-Generate a candidate result::
+* The batch product path (``basis`` / ``accrue`` subcommands) remembers the
+  reusable policy, account mapping and department attribution, computes one
+  period from a single batch JSON document and writes the candidate vouchers.
+* The legacy explicit-materials path (``--input/--output/--verify``) is kept
+  byte-compatible for existing records.
 
-    python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
+Neither path scans a user directory, reads an employee record, posts a voucher,
+pays anyone or computes individual income tax / social-insurance rates.
+
+Batch first use (one invocation remembers, computes and writes the vouchers)::
+
+    python3 -I -B -S <skill>/scripts/payroll_accrual.py accrue \
+        --period 2026-12 --input payroll.json --save-basis \
+        --state DIR --out OUT
+
+Reusable facts::
+
+    python3 -I -B -S <skill>/scripts/payroll_accrual.py basis \
+        --action init|update|show --state DIR [--input JSON] [--out OUT]
+
+Legacy candidate result::
+
+    python3 -I -B -S <skill>/scripts/payroll_accrual.py \
         --input DIR --output result.json \
         --execution-id 00000000-0000-4000-8000-000000000001 \
         --started-at 2026-12-31T10:00:00Z
 
-Re-verify a recorded result against the same materials::
+Re-verify a recorded legacy result against the same materials::
 
-    python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
+    python3 -I -B -S <skill>/scripts/payroll_accrual.py \
         --input DIR --verify result.json
 """
 
@@ -34,6 +51,7 @@ if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 import month_end_result as mer  # noqa: E402
+import payroll_batch  # noqa: E402
 from efs_core import errors as E  # noqa: E402
 from efs_core.contexts import (  # noqa: E402
     AccountingPeriod,
@@ -125,10 +143,13 @@ def _write_result(result, path):
     os.replace(temporary, path)
 
 
-def main(argv=None):
+def _legacy_main(argv=None):
     parser = argparse.ArgumentParser(
         prog="payroll_accrual.py",
-        description="Generate or re-verify one EFS-04 payroll accrual result.",
+        description=(
+            "Generate or re-verify one legacy payroll accrual result, or use "
+            "the batch basis/accrue subcommands."
+        ),
     )
     parser.add_argument("--input", metavar="DIR", help="explicit material directory")
     parser.add_argument("--output", metavar="FILE", help="write the result here")
@@ -231,6 +252,13 @@ def main(argv=None):
         )
         print("decision=rejected")
         return 2
+
+
+def main(argv=None):
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] in ("basis", "accrue"):
+        return payroll_batch.main(arguments)
+    return _legacy_main(arguments)
 
 
 if __name__ == "__main__":

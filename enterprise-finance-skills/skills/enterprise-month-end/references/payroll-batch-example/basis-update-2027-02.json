@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "efs/payroll-batch/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "effectivePeriod": "2027-02",
+  "accountMapping": {
+    "wagePayableCode": "2211",
+    "socialInsurancePayableCode": "2212",
+    "housingFundPayableCode": "2213"
+  },
+  "attributions": [
+    {
+      "departmentId": "dept-temp",
+      "departmentName": "临时项目部",
+      "expenseNature": "PROJECT",
+      "expenseAccountCode": "5202",
+      "effectivePeriod": "2027-02"
+    }
+  ]
+}

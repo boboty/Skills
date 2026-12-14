@@ -2,6 +2,10 @@
 
 本目录是 `payroll-accrual` 模块的**完全虚构**示例，仅用于演示输入格式与离线复验。企业、部门、账号、金额和确认人均为虚构，不对应任何真实企业、员工或工资数据。
 
+> 这是**旧显式材料入口**（`--input/--output/--verify`）的样例，继续可用。普通月度
+> 批量计提（单份批量 JSON、账套记忆、跨月续算）的样例见
+> `../payroll-batch-example/`，说明见 `../batch-payroll-accrual.md`。
+
 - 输入文件共 10 个，字段说明见上一层 `../payroll-accrual.md`。
 - `result.json` 由模块以固定 `executionId`/`startedAt` 生成，是候选结果，不是已入账凭证。
 - 复验命令（在安装包根目录执行，`<skill>` 为安装后的 `enterprise-month-end` 目录）：
