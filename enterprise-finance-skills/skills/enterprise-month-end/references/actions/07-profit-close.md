@@ -157,5 +157,6 @@
 ## 9 自检
 
 ```sh
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/profit_close.py --example
+# <skill> 为安装后的 enterprise-month-end 目录
+python3 -I -B -S <skill>/scripts/profit_close.py --example
 ```

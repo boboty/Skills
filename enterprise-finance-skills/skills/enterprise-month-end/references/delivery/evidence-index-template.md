@@ -26,10 +26,10 @@
 ## 2. 原始文件索引
 
 | runId | role | path | sha256 | size |
-|---|---|---|---|
-| depreciation-2026-12 | raw/depreciation/month-end-result.json | `<64 hex>` | `<bytes>` |
-| depreciation-2026-12 | raw/depreciation/depreciation-result.json | `<64 hex>` | `<bytes>` |
-| profit-close-2026-12 | raw/profit_close/happy-run-2026-12.json | `<64 hex>` | `<bytes>` |
+|---|---|---|---|---|
+| depreciation-2026-12 | result | raw/depreciation/month-end-result.json | `<64 hex>` | `<bytes>` |
+| depreciation-2026-12 | professional | raw/depreciation/depreciation-result.json | `<64 hex>` | `<bytes>` |
+| profit-close-2026-12 | result | raw/profit_close/happy-run-2026-12.json | `<64 hex>` | `<bytes>` |
 
 规则：
 

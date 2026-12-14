@@ -51,7 +51,7 @@ EXAMPLES_SRC = os.path.join(SUBPROJECT, "examples", "assets", "v1")
 SKILL_NAME = "enterprise-month-end"
 CONTRACT_VERSION = "v1"
 MANIFEST_VERSION = "efs/month-end-package/v1"
-DEFAULT_SKILL_VERSION = "2.0.0"
+DEFAULT_SKILL_VERSION = "2.1.0"
 
 # The independent professional entries that share this installed Skill package.
 # (module import name, entry point relative to the package root)

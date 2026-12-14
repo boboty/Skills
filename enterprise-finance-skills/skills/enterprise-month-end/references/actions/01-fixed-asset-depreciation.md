@@ -36,7 +36,7 @@
 
 ## 3 输入契约
 
-### 3.1 公共上下文（`contracts/v1`，全部必选）
+### 3.1 公共上下文（`references/contracts/`，全部必选）
 
 | 文件 | 关键字段 | 来源 | 权威 | 单位 | 期间 |
 |---|---|---|---|---|---|
@@ -173,11 +173,18 @@
 ## 9 自检
 
 ```sh
-# 构建并核对安装包
-python3 -I -B -S tools/build_package.py build
-python3 -I -B -S tools/build_package.py verify --package dist/2.0.0/enterprise-month-end
+# 安装包内用随包虚构样例试算（<skill> 为安装后的 enterprise-month-end 目录）
+OUT=$(mktemp -d)
+python3 -I -B -S <skill>/scripts/enterprise_month_end.py run \
+    --materials <skill>/references/delivery/sample/materials/depreciation \
+    --store "$OUT/store" --out "$OUT/out" \
+    --opening <skill>/references/delivery/sample/materials/depreciation/opening-snapshot.json \
+    --opening-confirmation <skill>/references/delivery/sample/materials/depreciation/opening-confirmation.json \
+    --execution-id 00000000-0000-4000-8000-000000000201 \
+    --started-at 2026-12-31T10:00:00Z
+cat "$OUT/out/summary.txt"   # 预期 status=success decision=new candidates=1
 
-# 用随包虚构样例只读复算
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/enterprise_month_end.py verify \
-    --materials examples/assets/v1 --store examples/assets/v1/snapshot-store
+# 构建与核对安装包属于子工程源码命令（tools/ 与 dist/ 不随包安装）
+python3 -I -B -S tools/build_package.py build
+python3 -I -B -S tools/build_package.py verify --package dist/<skillVersion>/enterprise-month-end
 ```

@@ -4,19 +4,19 @@
 
 - 输入文件共 10 个，字段说明见上一层 `../payroll-accrual.md`。
 - `result.json` 由模块以固定 `executionId`/`startedAt` 生成，是候选结果，不是已入账凭证。
-- 复验命令（在 `enterprise-finance-skills/` 根目录）：
+- 复验命令（在安装包根目录执行，`<skill>` 为安装后的 `enterprise-month-end` 目录）：
 
 ```sh
-python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
-    --input skills/enterprise-month-end/references/payroll-accrual-example \
-    --verify skills/enterprise-month-end/references/payroll-accrual-example/result.json
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <skill>/references/payroll-accrual-example \
+    --verify <skill>/references/payroll-accrual-example/result.json
 ```
 
 重新生成候选（会覆盖 `result.json`，仅用于开发）：
 
 ```sh
-python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
-    --input skills/enterprise-month-end/references/payroll-accrual-example \
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <skill>/references/payroll-accrual-example \
     --output /tmp/payroll-result.json \
     --execution-id 00000000-0000-4000-8000-000000000101 \
     --started-at 2026-12-31T10:00:00Z

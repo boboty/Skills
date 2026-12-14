@@ -6,7 +6,7 @@
 |---|---|
 | 动作 ID | `EFS-ACT-12` |
 | 动作键 | `difference-adjustment` / `voucher-correction` |
-| 所属模块 | 共享机制（`month_end_snapshot.py`）+ 契约边界（`EFS-01-contracts.md` 5.3） |
+| 所属模块 | 共享机制（`month_end_snapshot.py`）+ 契约边界（子工程 `docs/EFS-01-contracts.md` 5.3，不随包安装） |
 | 包内入口 | `scripts/enterprise_month_end.py publish`（折旧）与 `scripts/amortization_cli.py publish`（摊销）；**周期计提入口没有更正参数** |
 | 模块版本 | 依赖各模块自身版本 |
 | 契约版本 | `v1` + `efs/month-end-snapshot/v1` |
@@ -127,18 +127,19 @@
 ## 9 自检
 
 ```sh
+# <skill> 为安装后的 enterprise-month-end 目录
 # 折旧与摊销入口：publish --help 应列出三个更正参数
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/enterprise_month_end.py publish --help \
+python3 -I -B -S <skill>/scripts/enterprise_month_end.py publish --help \
     | grep -c 'correction'
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/amortization_cli.py publish --help \
+python3 -I -B -S <skill>/scripts/amortization_cli.py publish --help \
     | grep -c 'correction'
 
 # 周期计提入口：没有这三个参数（预期输出 0）
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/periodic_accrual.py publish --help \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py publish --help \
     | grep -c 'correction'
 
 # 用未识别参数调用周期计提更正，预期 rc=2
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/periodic_accrual.py publish \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py publish \
     --materials /dev/null --store /dev/null --confirmation /dev/null \
     --correction-authorization /dev/null --correct-current-version 1 \
     --correct-current-sha256 deadbeef; echo "rc=$?"

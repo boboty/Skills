@@ -241,7 +241,7 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
 ## 13. EFS-02～06 联合安装包（仅薄接线，独立入口）
 
 本轮把已分别验收的 EFS-02/03/04/05/06 装入同一个 `enterprise-month-end/`
-本地安装包。`tools/build_package.py` 默认构建 Skill 版本 `2.0.0`，`scripts/`
+本地安装包。`tools/build_package.py` 默认构建 Skill 版本 `2.1.0`，`scripts/`
 内保留五个专业入口，**不新增统一派发、统一工作流、自动过账/关账或检查**：
 
 | 模块 | 入口 | 模块版本 |
@@ -256,7 +256,10 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
   数组逐项记录五个模块的 `module`/`moduleVersion`/`entryPoint`；
   `contractClosure` 仍为 7 份 v1 契约，`scripts/` 与 `references/` 构成闭包。
 - 包按版本目录保存：`dist/<skillVersion>/enterprise-month-end`。既有的 `1.0.0`
-  折旧包不会被不同内容覆盖且仍可单独运行；联合包使用独立版本 `2.0.0`。
+  折旧包不会被不同内容覆盖且仍可单独运行；联合包使用独立版本 `2.1.0`（已发布的
+  `2.0.0` 制品不重打，变更详见 `CHANGELOG.md`）。
+- `references/delivery/`（EFS-A03）为随包发布的**只读**结果交付/展示参考：标准输出、
+  七态、模板、转换/核对/回归工具与适配边界；不改五个入口、`efs_core` 或公共契约。
 - `tests/test_joint_month_end.py`：同一虚构企业/账套/CNY/2026-12 逐模块独立
   运行，四个专业候选逐项对账到**静态模拟外部调整表**；EFS-06 只消费**静态
   已确认调整后余额表**，未确认调整（摘要不符或未确认）被阻断且无结转候选。

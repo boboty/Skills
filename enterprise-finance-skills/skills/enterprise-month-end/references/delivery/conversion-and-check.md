@@ -45,7 +45,8 @@ delivery_check.py ──▶ checks.json / checks.txt（PASS / FAIL）
 
 ## 3. 命令
 
-在 `skills/enterprise-month-end/references/delivery/` 下：
+在 `<skill>/references/delivery/` 下（`<skill>` 为安装后的 `enterprise-month-end`
+目录；源码工作树中为 `skills/enterprise-month-end/`）：
 
 ```sh
 # 生成交付包、报告、证据索引
@@ -187,4 +188,5 @@ python3 -I -B -S $S/payroll_accrual.py \
   用例验证（`currentStatus=expired` 且无候选）。
 - 核对器是**开发/交付核对**，不是独立验收；独立验收由全新 Verifier 执行。
 - 自测原始输出（运行日志、反例回归、逐字节复现、检查结果）归档在本 worktree 的
-  gitignored `.cache/a03-evidence-r4/`，不随包发布。
+  gitignored `.cache/a03-evidence-r4/`，不随包发布；这是源码工作树的本地证据，
+  不是安装包路径。

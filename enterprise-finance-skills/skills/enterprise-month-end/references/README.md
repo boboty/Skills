@@ -14,6 +14,9 @@
 | `payroll-accrual.md` | EFS-04 工资汇总、科目映射与外部确认 |
 | `periodic_accrual.md` | EFS-05 周期费用计提与反转政策 |
 | `profit_close_classification.json` / `profit_close_example_bundle.json` | EFS-06 科目分类与虚构余额表 bundle |
+| `actions/` | 14 个专业动作的输入/处理/输出/阻断契约与能力状态（EFS-A01） |
+| `intake/` | 非标准输入的识别、字段字典、追问与构造规范及虚构示例（EFS-A02） |
+| `delivery/` | 结果交付与展示：标准输出、七态、模板、转换/核对工具与适配边界（EFS-A03，只读） |
 | `input-templates/` | 可直接复制的虚构输入模板 |
 | `contracts/` | 本包实际引用的 v1 契约闭包（构建时从源码复制，勿手改） |
 

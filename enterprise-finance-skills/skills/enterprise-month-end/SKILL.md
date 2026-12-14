@@ -10,6 +10,10 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
 结转各自运行，互不自动串联；没有统一工作流、自动过账、自动关账或自动检查。五个模块
 共享同一套 `efs_core`、月末装配/快照机制与契约闭包。
 
+结果的**只读展示与交付**由 `references/delivery/`（EFS-A03）提供：它消费五个入口的
+真实输出，生成交付包、展示报告与证据索引并可独立核对，但**不重算金额、不导入、不
+登账、不审核、不结账**；离线工具**永不**产生“已确认入账”。
+
 所有企业、科目、金额、来源编号和期间都是**虚构样例**。程序不扫描目录、不读取真实
 账簿、不推导身份、不连接数据库或 Web、不产生任何正式记账、关账、申报或支付动作。
 
@@ -24,6 +28,10 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
 | 中文参考模板（可选） | `references/intake/templates/` |
 | 非标准资料 → 有效输入、缺失/冲突/局部阻断示例 | `references/intake/examples/` |
 | 模块字段与边界 | `references/asset-ledger.md`、`references/amortization/README.md`、`references/payroll-accrual.md`、`references/periodic_accrual.md` |
+| 五个入口实际写出什么、Schema 版本与交付包结构（EFS-A03 标准输出） | `references/delivery/standard-output.md` |
+| 七种展示状态、明细/候选/异常/证据模板与宿主过账证据边界 | `references/delivery/README.md` 及同目录模板 |
+| 原始输出 → 交付包/报告/证据索引，以及独立核对与反例回归 | `references/delivery/conversion-and-check.md` |
+| 未来目标系统适配边界（未知字段/辅助核算阻断，不宣称可安全导入） | `references/delivery/adapter-interface.md` |
 | 公共契约 | `references/contracts/`（子工程源码为 `contracts/v1/`） |
 
 ## 模块与独立入口
@@ -109,6 +117,15 @@ python3 -I -B -S <skill>/scripts/profit_close.py \
 业务阻断**不视为**入口错误：`run` 仍返回 `0` 并写出 `status=blocked` 的结果与问题列表，
 调用方**必须**读取 `status`/`decision`，不能只看退出码。
 
+## 结果交付（只读，EFS-A03）
+
+五个入口的真实输出可由 `references/delivery/` 转为只读交付展示：交付包
+（`efs/delivery-pack/v1`）、展示报告与原始文件证据索引，并由独立核对器复核。该层只
+搬移字段与推导展示状态，**不重算金额**、**不导入/登账/审核/结账**；离线工具**永不**
+产生“已确认入账”，本地确认只作为提交复核的材料。完整说明见
+`references/delivery/README.md`，字段与 Schema 见 `standard-output.md`，命令见
+`conversion-and-check.md`。
+
 ## 材料目录（全部显式，缺一即阻断）
 
 材料全部显式、虚构；缺一即阻断。公共上下文为 `workspace-binding.json`、`company.json`、
@@ -129,7 +146,9 @@ python3 -I -B -S <skill>/scripts/profit_close.py \
 
 ## 版本
 
-- Skill 版本：`2.0.0`
+- Skill 版本：`2.1.0`（向后兼容新增：接入 EFS-A03 结果交付/展示参考与 `references/`
+  索引；既有 CLI、冻结契约、`efs_core` 与计算不变）
+- 结果交付层：`1.3.0`（`references/delivery/`，只读；不重算、不导入、不抬升入账）
 - 模块与模块版本：
   - `fixed-asset-depreciation` `1.0.0`（`scripts/enterprise_month_end.py`）
   - `generic-amortization` `1.0.0`（`scripts/amortization_cli.py`）
@@ -138,7 +157,9 @@ python3 -I -B -S <skill>/scripts/profit_close.py \
   - `profit-close` `1.1.0`（`scripts/profit_close.py`）
 - 公共层：`efs_core` `1.0.0`；契约版本：`v1`
 - `manifest.json` 保留 deprecated 单模块字段与 `modules` 数组；`SHA256SUMS` 给出逐文件摘要。
-- 旧版 `1.0.0` 折旧包保留可单独运行；本联合包使用独立版本 `2.0.0`。
+- 变更：`2.0.0` → `2.1.0` 只新增交付层参考与文档索引，未修改五个入口、`efs_core`、
+  公共契约或快照/防重/证据机制；已发布的 `2.0.0` 制品不重打。
+- 旧版 `1.0.0` 折旧包保留可单独运行；本联合包使用独立版本 `2.1.0`。
 
 ## 包内目录
 
@@ -148,7 +169,8 @@ enterprise-month-end/
 ├── manifest.json            版本、入口与逐文件摘要
 ├── SHA256SUMS               逐文件 SHA-256
 ├── scripts/                 五个专业入口与模块、月末组合与快照机制、efs_core 副本
-└── references/              契约闭包（contracts/）、动作契约、输入规范、模块说明与模板
+└── references/              契约闭包（contracts/）、动作契约、输入规范、
+                             结果交付与展示、模块说明与模板
 ```
 
 ## 限制

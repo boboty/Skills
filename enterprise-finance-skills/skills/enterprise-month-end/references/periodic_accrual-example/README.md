@@ -29,28 +29,29 @@
 
 ## 复验命令
 
-从子工程根目录执行（`STORE` 为临时受控状态目录，首次运行会写入期初基线）：
+从安装包根目录执行（`<skill>` 为安装后的 `enterprise-month-end` 目录；`STORE` 为临时
+受控状态目录，首次运行会写入期初基线）：
 
 ```sh
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py run \
-    --materials skills/enterprise-month-end/references/periodic_accrual-example \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py run \
+    --materials <skill>/references/periodic_accrual-example \
     --store "$STORE" \
     --out /tmp/efs05-example-out \
-    --opening skills/enterprise-month-end/references/periodic_accrual-example/opening-snapshot.json \
-    --opening-confirmation skills/enterprise-month-end/references/periodic_accrual-example/opening-confirmation.json \
+    --opening <skill>/references/periodic_accrual-example/opening-snapshot.json \
+    --opening-confirmation <skill>/references/periodic_accrual-example/opening-confirmation.json \
     --execution-id 33333333-3333-4333-a333-333333333333 \
     --started-at 2026-03-31T10:00:00Z
 
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py verify \
-    --materials skills/enterprise-month-end/references/periodic_accrual-example \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py verify \
+    --materials <skill>/references/periodic_accrual-example \
     --store "$STORE"
 
 # 演示显式外部确认后的本地快照发布（非真实记账）
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py publish \
-    --materials skills/enterprise-month-end/references/periodic_accrual-example \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py publish \
+    --materials <skill>/references/periodic_accrual-example \
     --store "$STORE" \
-    --confirmation skills/enterprise-month-end/references/periodic_accrual-example/confirmation.json \
-    --confirmation-evidence skills/enterprise-month-end/references/periodic_accrual-example/confirmation-evidence.json
+    --confirmation <skill>/references/periodic_accrual-example/confirmation.json \
+    --confirmation-evidence <skill>/references/periodic_accrual-example/confirmation-evidence.json
 ```
 
 `verify` 成功只说明材料内部一致、可由同一材料复算，不表示已记账或已关账；

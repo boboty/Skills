@@ -123,7 +123,8 @@
 ## 9 自检
 
 ```sh
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/amortization_cli.py verify \
-    --materials dist/2.0.0/enterprise-month-end/references/amortization/example \
-    --store dist/2.0.0/enterprise-month-end/references/amortization/example/snapshot-store
+# <skill> 为安装后的 enterprise-month-end 目录
+python3 -I -B -S <skill>/scripts/amortization_cli.py verify \
+    --materials <skill>/references/amortization/example \
+    --store <skill>/references/amortization/example/snapshot-store
 ```

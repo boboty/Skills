@@ -4,7 +4,7 @@
 科目、金额、来源编号、期间与人员都是**虚构**的，不得当作真实账簿数据。
 
 - 基线提交：`d10e88d023f177f0d5ec6aa19c12588cca7f334d`
-- 安装包：`enterprise-month-end` `2.0.0`（五入口）
+- 安装包：`enterprise-month-end` `2.1.0`（五入口）
 - 统一身份：`companyId=demo-joint-01`、`ledgerId=ledger-joint-001`、
   `currency=CNY`、`periodId=2026-12`
 - 执行时间：`2026-12-31T10:00:00Z`（固定，便于复现）

@@ -47,20 +47,21 @@
 ## 命令
 
 本模块提供独立入口 `scripts/amortization_cli.py`（与共享入口的正式接线属于
-EFS-07 联合任务）。以下命令在子工程根目录执行：
+EFS-07 联合任务）。以下命令在安装包根目录执行（`<skill>` 为安装后的
+`enterprise-month-end` 目录）：
 
 ```sh
 # 试算并写出候选结果（不发布）
-python3 -I -B -S skills/enterprise-month-end/scripts/amortization_cli.py run \
+python3 -I -B -S <skill>/scripts/amortization_cli.py run \
     --materials <材料目录> --store <受控状态目录> --out <输出目录> \
     [--opening <期初快照> --opening-confirmation <期初确认>]
 
 # 复算并核对已记录结果（只读材料与状态）
-python3 -I -B -S skills/enterprise-month-end/scripts/amortization_cli.py verify \
+python3 -I -B -S <skill>/scripts/amortization_cli.py verify \
     --materials <材料目录> --store <受控状态目录>
 
 # 凭显式外部确认原子发布本月快照
-python3 -I -B -S skills/enterprise-month-end/scripts/amortization_cli.py publish \
+python3 -I -B -S <skill>/scripts/amortization_cli.py publish \
     --materials <材料目录> --store <受控状态目录> --confirmation <期末确认文件> \
     [--confirmation-evidence <外部过账/调整证据表>] [--result <待发布结果>]
 ```
@@ -73,9 +74,9 @@ python3 -I -B -S skills/enterprise-month-end/scripts/amortization_cli.py publish
 `example/` 是可直接 `verify` 的完整虚构材料与期初快照存储：
 
 ```sh
-python3 -I -B -S skills/enterprise-month-end/scripts/amortization_cli.py verify \
-    --materials skills/enterprise-month-end/references/amortization/example \
-    --store skills/enterprise-month-end/references/amortization/example/snapshot-store
+python3 -I -B -S <skill>/scripts/amortization_cli.py verify \
+    --materials <skill>/references/amortization/example \
+    --store <skill>/references/amortization/example/snapshot-store
 ```
 
 样例对象为 36,000.00 元、36 个月的虚构软件著作权，2026-01-15 启用，启用次月起摊，

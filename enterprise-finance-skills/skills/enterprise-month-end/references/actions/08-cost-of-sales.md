@@ -46,7 +46,7 @@
 | `lines[].costObjectId` | 可选，成本对象/商品稳定键 | 否 | 外部 | 成本系统 | — | — |
 | `export` | `{sourceSystem, sourceId, exportedAt}` | 是 | 外部 | 导出系统 | — | — |
 
-公共上下文沿用 `contracts/v1` 五份对象与 `review`/`review-evidence`/`history`。
+公共上下文沿用 `references/contracts/` 五份对象与 `review`/`review-evidence`/`history`。
 
 ## 4 处理步骤（设计）
 

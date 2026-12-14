@@ -161,11 +161,12 @@
 
 ```sh
 STORE=$(mktemp -d)
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/periodic_accrual.py run \
-    --materials dist/2.0.0/enterprise-month-end/references/periodic_accrual-example \
+# <skill> 为安装后的 enterprise-month-end 目录
+python3 -I -B -S <skill>/scripts/periodic_accrual.py run \
+    --materials <skill>/references/periodic_accrual-example \
     --store "$STORE" --out "$STORE/out" \
-    --opening dist/2.0.0/enterprise-month-end/references/periodic_accrual-example/opening-snapshot.json \
-    --opening-confirmation dist/2.0.0/enterprise-month-end/references/periodic_accrual-example/opening-confirmation.json \
+    --opening <skill>/references/periodic_accrual-example/opening-snapshot.json \
+    --opening-confirmation <skill>/references/periodic_accrual-example/opening-confirmation.json \
     --execution-id 33333333-3333-4333-a333-333333333333 \
     --started-at 2026-03-31T10:00:00Z
 cat "$STORE/out/summary.txt"   # 预期 status=success decision=new candidates=1

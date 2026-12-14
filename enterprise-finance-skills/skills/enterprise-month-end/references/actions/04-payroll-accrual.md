@@ -140,7 +140,8 @@
 ## 9 自检
 
 ```sh
-python3 -I -B -S dist/2.0.0/enterprise-month-end/scripts/payroll_accrual.py \
-    --input dist/2.0.0/enterprise-month-end/references/payroll-accrual-example \
-    --verify dist/2.0.0/enterprise-month-end/references/payroll-accrual-example/result.json
+# <skill> 为安装后的 enterprise-month-end 目录
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <skill>/references/payroll-accrual-example \
+    --verify <skill>/references/payroll-accrual-example/result.json
 ```

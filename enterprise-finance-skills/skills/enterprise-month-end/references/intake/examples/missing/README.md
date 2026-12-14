@@ -18,7 +18,7 @@
 `attempt-efs-02/` 把残值写成空字符串 `""`（空白格经映射后的形态）：
 
 ```text
-$ python3 -I -B -S skills/enterprise-month-end/scripts/enterprise_month_end.py run \
+$ python3 -I -B -S <skill>/scripts/enterprise_month_end.py run \
     --materials .../missing/attempt-efs-02 ... 
 EFS_VERIFY_FAILED code=EFS_AMOUNT_FORMAT path=/assetLedger/residualValue \
   message=amount has an unsupported lexical form

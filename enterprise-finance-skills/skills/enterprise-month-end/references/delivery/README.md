@@ -16,8 +16,9 @@
 
 > 本目录只新增文档、模板、一个确定性展示转换器、一个独立核对器与一个反例回归。
 > 它不修改 `SKILL.md`、`references/` 共用索引、`references/actions/`、
-> `contracts/v1/`、`efs_core/`、计算引擎、快照/防重/证据机制或打包器。打包器已
-> 递归收录 `references/`，因此本目录会随包发布。
+> 公共契约（源码 `contracts/v1/`，包内 `references/contracts/`）、`efs_core/`、
+> 计算引擎、快照/防重/证据机制或打包器。打包器已递归收录 `references/`，因此本
+> 目录会随包发布。
 
 ## 1. 目录
 
@@ -62,7 +63,7 @@
 ## 3. 使用（只读）
 
 ```sh
-cd skills/enterprise-month-end/references/delivery
+cd <skill>/references/delivery   # <skill> 为安装后的 enterprise-month-end 目录
 
 # 1) 从原始输出生成交付包与报告（不重算、不抬升入账）
 python3 -I -B -S tools/delivery_convert.py \
@@ -86,7 +87,7 @@ python3 -I -B -S tools/delivery_regression.py
 
 A04 可以把本目录作为“结果展示与交付”的稳定落点。约定如下：
 
-- 稳定入口：`skills/enterprise-month-end/references/delivery/README.md`（本文件）。
+- 稳定入口：`<skill>/references/delivery/README.md`（本文件）。
 - 机器可读结构：`efs/delivery-pack/v1`（见 `standard-output.md` 第 4 节与
   `sample/delivery-pack.json`）。
 - 展示状态是**派生展示词汇**，不是引擎状态；A04 不得把它写回
@@ -132,6 +133,8 @@ A04 可以把本目录作为“结果展示与交付”的稳定落点。约定�
 ## 7. 版本
 
 - 交付层版本：`1.3.0`
+- 随 Skill：`2.1.0`（随 `references/` 递归打包；已发布的 `2.0.0` 制品不重打，
+  故 `2.0.0` 安装包不含本目录）
 - 交付包：`efs/delivery-pack/v1`
 - 交付清单：`efs/delivery-manifest/v1`
 - 核对结果：`efs/delivery-check/v1`（toolVersion 1.3.0）

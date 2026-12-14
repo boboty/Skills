@@ -100,21 +100,21 @@
 
 ## 5. 命令（仅虚构材料）
 
-从子工程根目录执行：
+从安装包根目录执行（`<skill>` 为安装后的 `enterprise-month-end` 目录）：
 
 ```sh
 # 生成候选结果与专业计算证据
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py run \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py run \
     --materials DIR --store STORE --out OUT \
     [--opening F --opening-confirmation F] \
     [--execution-id UUID] [--started-at TS]
 
 # 用同一材料复算并核对已记录结果
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py verify \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py verify \
     --materials DIR --store STORE
 
 # 由显式外部确认发布本月快照
-python3 -I -B -S skills/enterprise-month-end/scripts/periodic_accrual.py publish \
+python3 -I -B -S <skill>/scripts/periodic_accrual.py publish \
     --materials DIR --store STORE --confirmation F \
     [--confirmation-evidence F] [--result F] [--out OUT]
 ```

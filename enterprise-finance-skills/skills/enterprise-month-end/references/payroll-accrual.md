@@ -1,6 +1,6 @@
 # 工资及社保公积金计提模块（payroll-accrual）输入与规则
 
-本文件是 `skills/enterprise-month-end/scripts/` 中 payroll 专用模块的随附说明。模块只处理**外部已确认的虚构汇总数据**，输出月末候选结果；它不登账、不支付、不计算个税、不推导社保费率或基数，也不读取员工个人资料、生产系统或任何未显式传入的文件。
+本文件是包内 `scripts/` 中 payroll 专用模块的随附说明。模块只处理**外部已确认的虚构汇总数据**，输出月末候选结果；它不登账、不支付、不计算个税、不推导社保费率或基数，也不读取员工个人资料、生产系统或任何未显式传入的文件。
 
 ## 1. 边界
 
@@ -145,18 +145,18 @@
 
 ## 7. 命令
 
-在 `enterprise-finance-skills/` 根目录：
+在安装包根目录（`<skill>` 为安装后的 `enterprise-month-end` 目录）：
 
 ```sh
-python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
-    --input skills/enterprise-month-end/references/payroll-accrual-example \
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <skill>/references/payroll-accrual-example \
     --output /tmp/payroll-result.json \
     --execution-id 00000000-0000-4000-8000-000000000101 \
     --started-at 2026-12-31T10:00:00Z
 
-python3 -I -B -S skills/enterprise-month-end/scripts/payroll_accrual.py \
-    --input skills/enterprise-month-end/references/payroll-accrual-example \
-    --verify skills/enterprise-month-end/references/payroll-accrual-example/result.json
+python3 -I -B -S <skill>/scripts/payroll_accrual.py \
+    --input <skill>/references/payroll-accrual-example \
+    --verify <skill>/references/payroll-accrual-example/result.json
 ```
 
 第二条按记录的 `executionId`/`startedAt` 重新确定性求值并逐值比较；退出码 0 表示材料能复现记录结果，不表示已入账或已获外部确认。
