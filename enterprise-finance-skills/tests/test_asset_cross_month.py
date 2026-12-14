@@ -239,6 +239,54 @@ class CrossMonthTest(unittest.TestCase):
         self.assertIsNone(second.snapshot_draft)
         self.assertEqual(first.result.to_dict(), before)
 
+    def test_book_opening_difference_carries_across_months(self):
+        ledger = A.ledger_obj(
+            assetId="000020",
+            assetName="虚构零二零",
+            originalCost="21415.93",
+            residualValue="1070.80",
+            usefulLifeMonths=36,
+            inServiceDate="2024-06-15",
+        )
+        store_dir, materials, directory = _case(self.root, "2026-12", ledger=ledger)
+        store = A.make_store(store_dir, materials["asset-ledger.json"])
+        opening, confirmation = A.book_confirmed_opening(
+            materials["asset-ledger.json"],
+            materials["depreciation-policy.json"],
+            "2026-11",
+            "16389.13",
+        )
+        A.seed_raw_opening(
+            store_dir, materials["asset-ledger.json"], opening, confirmation
+        )
+        first = _run(directory, store_dir, self.root, "2026-12", A.EXEC_2026_12)
+        first_outcome = first.holder["outcome"]
+        self.assertEqual(first.result.execution_record.status, "success")
+        self.assertEqual(first_outcome.amount_text, "565.14")
+        self.assertEqual(first_outcome.cumulative_text, "16954.27")
+        self.assertEqual(
+            first_outcome.professional["opening"]["priorScheduleDelta"], "0.07"
+        )
+        _publish(first, store)
+
+        store_dir2, _materials2, directory2 = _case(self.root, "2027-01", ledger=ledger)
+        second = _run(directory2, store_dir, self.root, "2027-01", A.EXEC_2027_01)
+        second_outcome = second.holder["outcome"]
+        self.assertEqual(second.result.execution_record.status, "success")
+        self.assertEqual(second_outcome.amount_text, "565.14")
+        self.assertEqual(second_outcome.cumulative_text, "17519.41")
+        self.assertEqual(
+            second_outcome.professional["prior"]["cumulativeDepreciation"],
+            "16954.27",
+        )
+        self.assertEqual(
+            second_outcome.professional["opening"]["theoreticalOpeningCumulative"],
+            "16954.20",
+        )
+        self.assertEqual(
+            second_outcome.professional["opening"]["priorScheduleDelta"], "0.07"
+        )
+
     def test_published_month_requires_explicit_history(self):
         store_dir, materials, directory = _case(self.root, "2026-12", status="notRequired")
         store = A.make_store(store_dir, materials["asset-ledger.json"])

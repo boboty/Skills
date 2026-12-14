@@ -21,7 +21,7 @@ import month_end_snapshot as snap  # noqa: E402
 
 import depreciation  # noqa: E402
 from efs_core import ids  # noqa: E402
-from efs_core.amounts import quantize_amount  # noqa: E402
+from efs_core.amounts import parse_amount_text, quantize_amount  # noqa: E402
 from efs_core.canonical import sha256_hex  # noqa: E402
 from efs_core.contexts import (  # noqa: E402
     AccountingPeriod,
@@ -148,8 +148,8 @@ def _accounting_policy():
     return AccountingPolicy.from_mapping(_contexts("2026-12")["accounting-policy.json"])
 
 
-def business_for(period_id):
-    return business_id(COMPANY_ID, LEDGER_ID, period_id, MODULE, depreciation.SOURCE_SYSTEM, ASSET_ID)
+def business_for(period_id, asset_id=ASSET_ID):
+    return business_id(COMPANY_ID, LEDGER_ID, period_id, MODULE, depreciation.SOURCE_SYSTEM, asset_id)
 
 
 def opening_content(ledger_raw, policy_raw, period_id):
@@ -188,8 +188,8 @@ def opening_content(ledger_raw, policy_raw, period_id):
     }
 
 
-def _review(period_id, status="unposted", extra=None):
-    business = business_for(period_id)
+def _review(period_id, status="unposted", extra=None, asset_id=ASSET_ID):
+    business = business_for(period_id, asset_id)
     last = ids.month_bounds(period_id)[1]
     as_of = last.isoformat() + "T10:00:00Z"
     valid_until = last.isoformat() + "T10:00:01Z"
@@ -269,7 +269,7 @@ def build_materials(period_id="2026-12", ledger=None, policy=None, opening_perio
     materials = _contexts(period_id)
     materials["asset-ledger.json"] = ledger_raw
     materials["depreciation-policy.json"] = policy_raw
-    review, evidence = _review(period_id, status)
+    review, evidence = _review(period_id, status, asset_id=ledger_raw["assetId"])
     materials["review.json"] = review
     materials["review-evidence.json"] = evidence
     materials["history.json"] = []
@@ -513,6 +513,25 @@ def custom_opening(ledger_raw, policy_raw, period_id, mutate):
     snapshot, confirmation = opening_objects(ledger_raw, policy_raw, period_id)
     content = copy.deepcopy(snapshot["content"])
     mutate(content)
+    snapshot["content"] = content
+    confirmation["contentSha256"] = sha256_hex(content)
+    return snapshot, confirmation
+
+
+def book_confirmed_opening(ledger_raw, policy_raw, period_id, cumulative_text):
+    """Build an opening pair carrying an explicit book-confirmed cumulative.
+
+    The schedule-derived fields are kept; only the cumulative and its derived
+    net book value are replaced, which models a real general-ledger opening that
+    differs from the theoretical straight-line amount.
+    """
+    snapshot, confirmation = opening_objects(ledger_raw, policy_raw, period_id)
+    content = copy.deepcopy(snapshot["content"])
+    scale = _accounting_policy().scale
+    opening = parse_amount_text(cumulative_text, "/openingCumulativeDepreciation")
+    cost = parse_amount_text(content["originalCost"], "/originalCost")
+    content["cumulativeDepreciation"] = mer.format_amount(opening, scale)
+    content["netBookValue"] = mer.format_amount(cost - opening, scale)
     snapshot["content"] = content
     confirmation["contentSha256"] = sha256_hex(content)
     return snapshot, confirmation

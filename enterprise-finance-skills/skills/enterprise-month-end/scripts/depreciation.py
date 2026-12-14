@@ -53,6 +53,8 @@ E_ASSET_TERM_INVALID = "EFS_ASSET_TERM_INVALID"
 E_ASSET_PRIOR_MISMATCH = "EFS_ASSET_PRIOR_MISMATCH"
 E_ASSET_SCHEDULE_MISMATCH = "EFS_ASSET_SCHEDULE_MISMATCH"
 E_ASSET_STATE_INVALID = "EFS_ASSET_STATE_INVALID"
+E_ASSET_PRIOR_SCHEDULE_DIFF = "EFS_ASSET_PRIOR_SCHEDULE_DIFF"
+E_ASSET_TAIL_TOPUP_REVIEW = "EFS_ASSET_TAIL_TOPUP_REVIEW"
 
 
 def _divide(value, count):
@@ -304,31 +306,332 @@ class DepreciationOutcome:
     schedule: dict
     content: dict
     professional: dict
+    diagnostics: tuple = ()
 
 
 def _schedule(ledger, dep_policy):
     in_service = _month_of(ledger.in_service_date)
-    if dep_policy.start_rule == "IN_SERVICE_MONTH":
-        start = in_service
+    if ledger.disposal_date is not None and ledger.disposal_date < ledger.in_service_date:
+        fail(E_ASSET_TERM_INVALID, "/assetLedger/disposalDate", "disposal precedes in-service date")
+    disposal = _month_of(ledger.disposal_date) if ledger.disposal_date is not None else None
+    return _schedule_of(
+        dep_policy.start_rule,
+        dep_policy.end_rule,
+        in_service,
+        disposal,
+        ledger.useful_life_months,
+    )
+
+
+def _schedule_of(start_rule, end_rule, in_service_period, disposal_period, useful_life_months):
+    """Derive the depreciation months from the policy rules alone.
+
+    Pure month arithmetic shared by the month-end path and the batch path; it
+    never reads an asset ledger, so both callers derive exactly one schedule.
+    """
+    require_enum(start_rule, START_RULES, "/startRule")
+    require_enum(end_rule, END_RULES, "/endRule")
+    if start_rule == "IN_SERVICE_MONTH":
+        start = in_service_period
     else:
-        start = snap.next_period(in_service)
-    life_end = snap.add_months(start, ledger.useful_life_months - 1)
-    last = life_end
-    if ledger.disposal_date is not None:
-        disposal = _month_of(ledger.disposal_date)
-        if ledger.disposal_date < ledger.in_service_date:
-            fail(E_ASSET_TERM_INVALID, "/assetLedger/disposalDate", "disposal precedes in-service date")
-        if dep_policy.end_rule == "DISPOSAL_MONTH":
-            candidate = disposal
+        start = snap.next_period(in_service_period)
+    last = snap.add_months(start, useful_life_months - 1)
+    if disposal_period is not None:
+        if snap.month_index(disposal_period) < snap.month_index(in_service_period):
+            fail(E_ASSET_TERM_INVALID, "/disposalPeriod", "disposal precedes in-service month")
+        if end_rule == "DISPOSAL_MONTH":
+            candidate = disposal_period
         else:
-            candidate = snap.previous_period(disposal)
+            candidate = snap.previous_period(disposal_period)
         if snap.month_index(candidate) < snap.month_index(last):
             last = candidate
     return {
-        "inServiceMonth": in_service,
+        "inServiceMonth": in_service_period,
         "startMonth": start,
         "lastDepreciationMonth": last,
     }
+
+
+def _coerce_amount(value, path):
+    if isinstance(value, decimal.Decimal):
+        if not value.is_finite():
+            fail(E_ASSET_TERM_INVALID, path, "amount must be a finite decimal")
+        return value
+    return parse_amount_text(value, path)
+
+
+@dataclass(frozen=True)
+class AssetDepreciationResult:
+    """Output of the stateless single-asset straight-line core."""
+
+    status: str
+    depreciable_base: decimal.Decimal
+    monthly_depreciation: decimal.Decimal
+    period_depreciation: decimal.Decimal
+    raw_amount: decimal.Decimal
+    rounding_delta: decimal.Decimal
+    opening_cumulative: decimal.Decimal
+    closing_cumulative: decimal.Decimal
+    net_book_value: decimal.Decimal
+    opening_months_depreciated: int
+    closing_months_depreciated: int
+    remaining_months: int
+    is_final_month: bool
+    tail_top_up: decimal.Decimal
+    theoretical_opening_cumulative: decimal.Decimal
+    prior_schedule_delta: decimal.Decimal
+    diagnostics: tuple
+    asset_id: str
+    period_id: str
+    opening_basis: str
+    start_month: str
+    last_depreciation_month: str
+
+    def to_dict(self, scale):
+        """Project the result into the batch-facing camelCase JSON shape."""
+        data = {
+            "assetId": self.asset_id,
+            "periodId": self.period_id,
+            "status": self.status,
+            "depreciableBase": format_amount(self.depreciable_base, scale),
+            "monthlyDepreciation": format_amount(self.monthly_depreciation, scale),
+            "periodDepreciation": format_amount(self.period_depreciation, scale),
+            "rawAmount": _plain(self.raw_amount),
+            "roundingDelta": rounding_delta(self.period_depreciation, self.raw_amount),
+            "openingCumulative": format_amount(self.opening_cumulative, scale),
+            "closingCumulative": format_amount(self.closing_cumulative, scale),
+            "netBookValue": format_amount(self.net_book_value, scale),
+            "openingMonthsDepreciated": self.opening_months_depreciated,
+            "closingMonthsDepreciated": self.closing_months_depreciated,
+            "remainingMonths": self.remaining_months,
+            "isFinalMonth": self.is_final_month,
+            "tailTopUp": _plain(self.tail_top_up),
+            "theoreticalOpeningCumulative": format_amount(
+                self.theoretical_opening_cumulative, scale
+            ),
+            "priorScheduleDelta": format_amount(self.prior_schedule_delta, scale),
+            "openingBasis": self.opening_basis,
+            "startMonth": self.start_month,
+            "lastDepreciationMonth": self.last_depreciation_month,
+            "diagnostics": [dict(item) for item in self.diagnostics],
+        }
+        return data
+
+
+def compute_asset_depreciation(
+    *,
+    period_id,
+    scale,
+    rounding,
+    start_rule,
+    end_rule,
+    asset_id,
+    original_cost,
+    residual_value,
+    useful_life_months,
+    in_service_period,
+    opening_months_depreciated,
+    opening_cumulative_depreciation,
+    method="STRAIGHT_LINE",
+    disposal_period=None,
+    opening_basis="projected",
+):
+    """Compute one natural month of a single asset with straight-line depreciation.
+
+    This is the only depreciation calculation core. It is stateless: it takes an
+    explicit opening fact (``opening_months_depreciated`` plus
+    ``opening_cumulative_depreciation``) instead of a confirmed snapshot, so the
+    month-end entry and the batch entry share one algorithm.
+
+    The opening cumulative is a book-confirmed fact and is never changed or
+    forced to equal the theoretical schedule amount. When it differs, the gap is
+    reported through ``theoretical_opening_cumulative``/``prior_schedule_delta``
+    and a non-blocking ``EFS_ASSET_PRIOR_SCHEDULE_DIFF`` warning. Hard accounting
+    invariants still raise ``EfsError`` and block.
+    """
+    require_enum(method, METHODS, "/method")
+    require_enum(start_rule, START_RULES, "/startRule")
+    require_enum(end_rule, END_RULES, "/endRule")
+    months = require_int(useful_life_months, "/usefulLifeMonths", minimum=1)
+    cost = _coerce_amount(original_cost, "/originalCost")
+    residual = _coerce_amount(residual_value, "/residualValue")
+    if cost < 0 or residual < 0:
+        fail(E_ASSET_TERM_INVALID, "/originalCost", "cost and residual must not be negative")
+    if fraction_digits(_plain(cost)) != scale or fraction_digits(_plain(residual)) != scale:
+        fail(E_ASSET_TERM_INVALID, "/originalCost", "cost or residual does not use the policy scale")
+    base = cost - residual
+    if base <= 0:
+        fail(E_ASSET_TERM_INVALID, "/residualValue", "residual leaves no depreciable amount")
+    schedule = _schedule_of(
+        start_rule,
+        end_rule,
+        in_service_period,
+        disposal_period,
+        months,
+    )
+    done = require_int(
+        opening_months_depreciated, "/openingMonthsDepreciated", minimum=0, maximum=months
+    )
+    opening = _coerce_amount(
+        opening_cumulative_depreciation, "/openingCumulativeDepreciation"
+    )
+    if fraction_digits(_plain(opening)) != scale:
+        fail(
+            E_ASSET_TERM_INVALID,
+            "/openingCumulativeDepreciation",
+            "the opening cumulative does not use the policy scale",
+        )
+    if opening < 0:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/openingCumulativeDepreciation",
+            "the opening cumulative must not be negative",
+        )
+    if opening > base:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/openingCumulativeDepreciation",
+            "the opening cumulative exceeds the depreciable amount",
+        )
+    if done == 0 and opening != 0:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/openingCumulativeDepreciation",
+            "a zero-month opening cannot carry a cumulative amount",
+        )
+    if done == months and opening != base:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/openingCumulativeDepreciation",
+            "the asset reached the end of its life without the full depreciable amount",
+        )
+    monthly = quantize_amount(_divide(base, months), scale, rounding)
+    theoretical = base if done == months else _multiply(monthly, done)
+    prior_delta = opening - theoretical
+    current_index = snap.month_index(period_id)
+    start_index = snap.month_index(schedule["startMonth"])
+    last_index = snap.month_index(schedule["lastDepreciationMonth"])
+    if current_index < start_index:
+        expected_done = 0
+        eligible = False
+    elif current_index > last_index:
+        expected_done = max(0, last_index - start_index + 1)
+        eligible = False
+    else:
+        expected_done = current_index - start_index
+        eligible = True
+    if done != expected_done:
+        fail(
+            E_ASSET_SCHEDULE_MISMATCH,
+            "/openingMonthsDepreciated",
+            "the opening months do not match the derived depreciation schedule",
+        )
+    diagnostics = []
+    if prior_delta != 0:
+        diagnostics.append(
+            {
+                "code": E_ASSET_PRIOR_SCHEDULE_DIFF,
+                "severity": "warning",
+                "path": "/openingCumulativeDepreciation",
+                "message": (
+                    "the book opening cumulative differs from the straight-line "
+                    "schedule by %s; the book amount is kept" % _plain(prior_delta)
+                ),
+            }
+        )
+    if not eligible:
+        zero = quantize_amount(decimal.Decimal(0), scale, rounding)
+        return AssetDepreciationResult(
+            status="no-depreciation",
+            depreciable_base=base,
+            monthly_depreciation=monthly,
+            period_depreciation=zero,
+            raw_amount=decimal.Decimal(0),
+            rounding_delta=decimal.Decimal(0),
+            opening_cumulative=opening,
+            closing_cumulative=opening,
+            net_book_value=cost - opening,
+            opening_months_depreciated=done,
+            closing_months_depreciated=done,
+            remaining_months=months - done,
+            is_final_month=False,
+            tail_top_up=decimal.Decimal(0),
+            theoretical_opening_cumulative=theoretical,
+            prior_schedule_delta=prior_delta,
+            diagnostics=tuple(diagnostics),
+            asset_id=asset_id,
+            period_id=period_id,
+            opening_basis=opening_basis,
+            start_month=schedule["startMonth"],
+            last_depreciation_month=schedule["lastDepreciationMonth"],
+        )
+    closing_months = done + 1
+    is_final = closing_months == months
+    if is_final:
+        amount = base - opening
+        raw = amount
+        tail = amount - monthly
+    else:
+        exact = _divide(base, months)
+        amount = monthly
+        raw = exact
+        tail = decimal.Decimal(0)
+    if amount < 0:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/openingCumulativeDepreciation",
+            "the opening cumulative exceeds the depreciable amount",
+        )
+    closing = opening + amount
+    if closing > base:
+        fail(
+            E_ASSET_TERM_INVALID,
+            "/openingCumulativeDepreciation",
+            "the computed cumulative exceeds the depreciable amount",
+        )
+    if not is_final and closing == base:
+        fail(
+            E_ASSET_TERM_INVALID,
+            "/usefulLifeMonths",
+            "the schedule finishes before the stated life",
+        )
+    tolerance = decimal.Decimal(months) * decimal.Decimal(1).scaleb(-scale)
+    if is_final and abs(tail) > tolerance:
+        diagnostics.append(
+            {
+                "code": E_ASSET_TAIL_TOPUP_REVIEW,
+                "severity": "warning",
+                "path": "/tailTopUp",
+                "message": (
+                    "the final-month top-up %s exceeds the accumulated rounding "
+                    "drift; review the opening basis" % _plain(tail)
+                ),
+            }
+        )
+    return AssetDepreciationResult(
+        status="accrued",
+        depreciable_base=base,
+        monthly_depreciation=monthly,
+        period_depreciation=amount,
+        raw_amount=raw,
+        rounding_delta=decimal.Decimal(rounding_delta(amount, raw)),
+        opening_cumulative=opening,
+        closing_cumulative=closing,
+        net_book_value=cost - closing,
+        opening_months_depreciated=done,
+        closing_months_depreciated=closing_months,
+        remaining_months=months - closing_months,
+        is_final_month=is_final,
+        tail_top_up=tail,
+        theoretical_opening_cumulative=theoretical,
+        prior_schedule_delta=prior_delta,
+        diagnostics=tuple(diagnostics),
+        asset_id=asset_id,
+        period_id=period_id,
+        opening_basis=opening_basis,
+        start_month=schedule["startMonth"],
+        last_depreciation_month=schedule["lastDepreciationMonth"],
+    )
 
 
 def compute_depreciation(company, accounting_policy, chart, period, ledger, dep_policy, prior):
@@ -366,92 +669,60 @@ def compute_depreciation(company, accounting_policy, chart, period, ledger, dep_
     if prior is None:
         fail(E_ASSET_PRIOR_MISMATCH, "/snapshot", "a confirmed prior snapshot is required")
     content = prior.content
-    _validate_prior(content, ledger, base, months, schedule, prior, scale, accounting_policy.rounding)
-    monthly = quantize_amount(_divide(base, months), scale, accounting_policy.rounding)
+    _validate_prior(content, ledger, base, months, schedule, prior)
     current = period.period_id
     current_index = snap.month_index(current)
     start_index = snap.month_index(schedule["startMonth"])
     last_index = snap.month_index(schedule["lastDepreciationMonth"])
     if current_index < start_index:
         expected_done = 0
-        eligible = False
     elif current_index > last_index:
         # A disposal before the derived start month leaves no eligible
         # depreciation month at all; the lower bound is zero, never negative.
         expected_done = max(0, last_index - start_index + 1)
-        eligible = False
     else:
         expected_done = current_index - start_index
-        eligible = True
     if content["monthsDepreciated"] != expected_done:
         fail(
             E_ASSET_SCHEDULE_MISMATCH,
             "/snapshot/content/monthsDepreciated",
             "the prior snapshot does not match the derived depreciation schedule",
         )
-    prior_cumulative = parse_amount_text(
-        content["cumulativeDepreciation"], "/snapshot/content/cumulativeDepreciation"
+    opening_basis = "book_confirmed" if prior.raw["kind"] == snap.KIND_OPENING else "projected"
+    core = compute_asset_depreciation(
+        period_id=current,
+        scale=scale,
+        rounding=accounting_policy.rounding,
+        method=dep_policy.method,
+        start_rule=dep_policy.start_rule,
+        end_rule=dep_policy.end_rule,
+        asset_id=ledger.asset_id,
+        original_cost=ledger.original_cost,
+        residual_value=ledger.residual_value,
+        useful_life_months=months,
+        in_service_period=schedule["inServiceMonth"],
+        disposal_period=(
+            _month_of(ledger.disposal_date) if ledger.disposal_date is not None else None
+        ),
+        opening_months_depreciated=expected_done,
+        opening_cumulative_depreciation=parse_amount_text(
+            content["cumulativeDepreciation"], "/snapshot/content/cumulativeDepreciation"
+        ),
+        opening_basis=opening_basis,
     )
-    if not eligible:
-        zero = quantize_amount(decimal.Decimal(0), scale, accounting_policy.rounding)
-        outcome_content = _content(ledger, base, months, schedule, expected_done, prior_cumulative, scale)
-        professional = _build_professional(
-            company,
-            period,
-            ledger,
-            dep_policy,
-            prior,
-            content,
-            schedule,
-            False,
-            "no-depreciation",
-            format_amount(zero, scale),
-            monthly,
-            prior_cumulative,
-            expected_done,
-            "0",
-            scale,
-        )
-        return DepreciationOutcome(
-            status="no-depreciation",
-            amount_text=format_amount(zero, scale),
-            raw_text="0",
-            delta_text="0",
-            slot=None,
-            monthly_text=format_amount(monthly, scale),
-            cumulative_text=format_amount(prior_cumulative, scale),
-            months_depreciated=expected_done,
-            remaining_months=months - expected_done,
-            net_book_text=format_amount(ledger.original_cost - prior_cumulative, scale),
-            is_final=False,
-            schedule=_schedule_dict(schedule, False),
-            content=outcome_content,
-            professional=professional,
-        )
-    m = expected_done + 1
-    is_final = m == months
-    if is_final:
-        amount = base - prior_cumulative
-        raw_text = _plain(amount)
-        tail = _plain(amount - monthly)
-    else:
-        exact = _divide(base, months)
-        amount = quantize_amount(exact, scale, accounting_policy.rounding)
-        raw_text = _plain(exact)
-        tail = "0"
-    if amount < 0:
-        fail(
-            E_ASSET_STATE_INVALID,
-            "/snapshot/content/cumulativeDepreciation",
-            "the prior cumulative exceeds the depreciable amount",
-        )
-    cumulative = prior_cumulative + amount
-    if cumulative > base:
-        fail(E_ASSET_TERM_INVALID, "/assetLedger", "the computed cumulative exceeds the depreciable amount")
-    if not is_final and cumulative == base:
-        fail(E_ASSET_TERM_INVALID, "/assetLedger/usefulLifeMonths", "the schedule finishes before the stated life")
-    amount_text = format_amount(amount, scale)
-    outcome_content = _content(ledger, base, months, schedule, m, cumulative, scale)
+    core_schedule = {
+        "startMonth": core.start_month,
+        "lastDepreciationMonth": core.last_depreciation_month,
+    }
+    outcome_content = _content(
+        ledger,
+        base,
+        months,
+        core_schedule,
+        core.closing_months_depreciated,
+        core.closing_cumulative,
+        scale,
+    )
     professional = _build_professional(
         company,
         period,
@@ -459,31 +730,26 @@ def compute_depreciation(company, accounting_policy, chart, period, ledger, dep_
         dep_policy,
         prior,
         content,
-        schedule,
-        is_final,
-        "accrued",
-        amount_text,
-        monthly,
-        cumulative,
-        m,
-        tail,
+        core_schedule,
+        core,
         scale,
     )
     return DepreciationOutcome(
-        status="accrued",
-        amount_text=amount_text,
-        raw_text=raw_text,
-        delta_text=rounding_delta(amount, parse_amount_text(raw_text, "/detail/rawAmount")),
-        slot="dep-" + ledger.usage,
-        monthly_text=format_amount(monthly, scale),
-        cumulative_text=format_amount(cumulative, scale),
-        months_depreciated=m,
-        remaining_months=months - m,
-        net_book_text=format_amount(ledger.original_cost - cumulative, scale),
-        is_final=is_final,
-        schedule=_schedule_dict(schedule, is_final),
+        status=core.status,
+        amount_text=format_amount(core.period_depreciation, scale),
+        raw_text=_plain(core.raw_amount),
+        delta_text=rounding_delta(core.period_depreciation, core.raw_amount),
+        slot=None if core.status != "accrued" else "dep-" + ledger.usage,
+        monthly_text=format_amount(core.monthly_depreciation, scale),
+        cumulative_text=format_amount(core.closing_cumulative, scale),
+        months_depreciated=core.closing_months_depreciated,
+        remaining_months=core.remaining_months,
+        net_book_text=format_amount(core.net_book_value, scale),
+        is_final=core.is_final_month,
+        schedule=_schedule_dict(core_schedule, core.is_final_month),
         content=outcome_content,
         professional=professional,
+        diagnostics=core.diagnostics,
     )
 
 
@@ -503,16 +769,10 @@ def _build_professional(
     prior,
     content,
     schedule,
-    is_final,
-    status,
-    amount_text,
-    monthly,
-    cumulative,
-    months_done,
-    tail,
+    core,
     scale,
 ):
-    return {
+    professional = {
         "schemaVersion": VERSION_RESULT,
         "companyId": company.company_id,
         "ledgerId": company.ledger_id,
@@ -545,20 +805,32 @@ def _build_professional(
             "monthsDepreciated": content["monthsDepreciated"],
             "cumulativeDepreciation": content["cumulativeDepreciation"],
         },
-        "schedule": _schedule_dict(schedule, is_final),
+        "schedule": _schedule_dict(schedule, core.is_final_month),
         "computation": {
-            "monthlyDepreciation": format_amount(monthly, scale),
-            "periodDepreciation": amount_text,
-            "cumulativeDepreciation": format_amount(cumulative, scale),
-            "monthsDepreciated": months_done,
-            "remainingMonths": ledger.useful_life_months - months_done,
-            "netBookValue": format_amount(ledger.original_cost - cumulative, scale),
-            "tailTopUp": tail,
-            "isFinalMonth": is_final,
+            "monthlyDepreciation": format_amount(core.monthly_depreciation, scale),
+            "periodDepreciation": format_amount(core.period_depreciation, scale),
+            "cumulativeDepreciation": format_amount(core.closing_cumulative, scale),
+            "monthsDepreciated": core.closing_months_depreciated,
+            "remainingMonths": core.remaining_months,
+            "netBookValue": format_amount(core.net_book_value, scale),
+            "tailTopUp": _plain(core.tail_top_up),
+            "isFinalMonth": core.is_final_month,
         },
-        "status": status,
-        "issues": [],
+        "status": core.status,
+        "issues": [dict(item) for item in core.diagnostics],
     }
+    # The published result keeps its exact legacy shape while the opening basis
+    # follows the schedule. Only a book opening that differs from the schedule
+    # (or an abnormal final-month top-up) adds the disclosure block, so existing
+    # verified examples stay byte-for-byte compatible.
+    if core.diagnostics:
+        professional["opening"] = {
+            "theoreticalOpeningCumulative": format_amount(
+                core.theoretical_opening_cumulative, scale
+            ),
+            "priorScheduleDelta": format_amount(core.prior_schedule_delta, scale),
+        }
+    return professional
 
 
 def _content(ledger, base, months, schedule, months_done, cumulative, scale):
@@ -577,7 +849,7 @@ def _content(ledger, base, months, schedule, months_done, cumulative, scale):
     }
 
 
-def _validate_prior(content, ledger, base, months, schedule, prior, scale, rounding):
+def _validate_prior(content, ledger, base, months, schedule, prior):
     require_object(content, "/snapshot/content")
     check_fields(
         content,
@@ -611,13 +883,16 @@ def _validate_prior(content, ledger, base, months, schedule, prior, scale, round
     remaining = require_int(content["remainingMonths"], "/snapshot/content/remainingMonths", minimum=0, maximum=months)
     if remaining != months - done:
         fail(E_ASSET_PRIOR_MISMATCH, "/snapshot/content/remainingMonths", "remaining months is inconsistent")
-    month = quantize_amount(_divide(base, months), scale, rounding)
-    if done == months:
-        expected = base
-    else:
-        expected = _multiply(month, done)
-    if cumulative != expected:
-        fail(E_ASSET_PRIOR_MISMATCH, "/snapshot/content/cumulativeDepreciation", "the prior cumulative does not follow the schedule")
+    # The book-confirmed opening cumulative is accepted as-is. It is not forced
+    # to equal the theoretical monthly schedule; the gap is disclosed later as
+    # ``theoreticalOpeningCumulative`` / ``priorScheduleDelta`` and only the
+    # accounting invariants below remain hard blocks.
+    if cumulative > base:
+        fail(
+            E_ASSET_STATE_INVALID,
+            "/snapshot/content/cumulativeDepreciation",
+            "the prior cumulative exceeds the depreciable amount",
+        )
     expected_net = ledger.original_cost - cumulative
     if content["netBookValue"] != _plain(expected_net):
         fail(E_ASSET_PRIOR_MISMATCH, "/snapshot/content/netBookValue", "the prior net book value is inconsistent")
@@ -711,6 +986,11 @@ def make_compute(ledger, dep_policy, prior):
             return (), (), (Issue(error.code, "blocking", error.path, error.message),), "blocked"
         holder["outcome"] = outcome
         holder.pop("error", None)
+        # Diagnostics stay in the professional result. They are disclosure
+        # notes (a book opening that differs from the schedule, or an unusual
+        # final-month top-up), not review gates: the month computation and its
+        # candidate voucher are complete, and a normal month still publishes its
+        # snapshot so the next month can inherit it.
         if outcome.status == "accrued":
             return details, candidates, (), "success"
         return details, (), (), "success"
