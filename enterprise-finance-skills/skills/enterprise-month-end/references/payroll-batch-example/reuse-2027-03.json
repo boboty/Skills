@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "efs/payroll-batch/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "periodId": "2027-03",
+  "reusePreviousStandard": {
+    "declaration": "本月沿用上月标准且无变化",
+    "previousPeriodId": "2027-02"
+  }
+}

@@ -62,6 +62,7 @@ from efs_core.voucher import (  # noqa: E402
     validate_voucher_against_context,
 )
 from payroll_source import (  # noqa: E402
+    COMPONENTS,
     SLOT_EMPLOYER,
     SLOT_WAGES,
     PayrollConfirmation,
@@ -89,6 +90,17 @@ _COMPONENT_SLOT = {
     "personal-hf": None,
 }
 
+# The lexical input field that carries each component.  Both entry paths use
+# the same names, so a row can be normalised once and quantized by one shared
+# routine instead of two subtly different loops.
+COMPONENT_FIELDS = {
+    "gross": "grossWages",
+    "employer-si": "employerSocialInsurance",
+    "employer-hf": "employerHousingFund",
+    "personal-si": "personalSocialInsurance",
+    "personal-hf": "personalHousingFund",
+}
+
 
 class _Computation:
     __slots__ = ("details", "candidates", "issues", "warning")
@@ -102,6 +114,193 @@ class _Computation:
 
 def _add(mapping, key, value, path):
     mapping[key] = sum_decimals([mapping.get(key, _ZERO), value], path)
+
+
+class ComponentDetail:
+    """One quantized payroll component, shared by both entry paths.
+
+    ``row_index`` keeps the source row so a caller can drop every component of
+    a blocked row without re-parsing the input.
+    """
+
+    __slots__ = (
+        "row_index",
+        "component",
+        "department_id",
+        "department_name",
+        "expense_nature",
+        "expense_account_code",
+        "raw_amount",
+        "amount",
+        "rounding_delta",
+        "detail_id",
+    )
+
+    def __init__(
+        self,
+        row_index,
+        component,
+        department_id,
+        department_name,
+        expense_nature,
+        expense_account_code,
+        raw_amount,
+        amount,
+        rounding_delta_text,
+        detail_id,
+    ):
+        self.row_index = row_index
+        self.component = component
+        self.department_id = department_id
+        self.department_name = department_name
+        self.expense_nature = expense_nature
+        self.expense_account_code = expense_account_code
+        self.raw_amount = raw_amount
+        self.amount = amount
+        self.rounding_delta = rounding_delta_text
+        self.detail_id = detail_id
+
+    def slot(self):
+        return _COMPONENT_SLOT[self.component]
+
+
+class ComponentComputation:
+    """The single deterministic payroll aggregation used by both entries."""
+
+    __slots__ = ("details", "issues", "totals", "expense_gross", "expense_employer")
+
+    def __init__(
+        self,
+        details=(),
+        issues=(),
+        totals=None,
+        expense_gross=None,
+        expense_employer=None,
+    ):
+        self.details = tuple(details)
+        self.issues = tuple(issues)
+        self.totals = dict(totals or {})
+        self.expense_gross = dict(expense_gross or {})
+        self.expense_employer = dict(expense_employer or {})
+
+
+def compute_payroll_components(rows, scale, rounding, path_prefix="/allocations"):
+    """Quantize every applicable component of normalised payroll rows.
+
+    ``rows`` is a sequence of mappings with ``department_id``,
+    ``department_name``, ``expense_nature``, ``expense_account_code`` and an
+    ``amounts`` mapping of ``component -> lexical amount string``.  A component
+    that is absent from ``amounts`` does not participate at all: it is never
+    interpreted as zero.  That is how the batch path represents an explicitly
+    inapplicable housing fund without inventing an amount.
+
+    This is the single rounding and detail-id implementation.  The month-end
+    shell and the batch entry both call it, so their totals cannot drift.
+    ``issues`` is a tuple of ``(code, path, message)``; the caller decides
+    whether they block the whole batch or only the offending row.
+    """
+    details = []
+    issues = []
+    gross_total = _ZERO
+    employer_si_total = _ZERO
+    employer_hf_total = _ZERO
+    personal_si_total = _ZERO
+    personal_hf_total = _ZERO
+    expense_gross = {}
+    expense_employer = {}
+    for index, row in enumerate(rows):
+        path = "%s/%d" % (path_prefix, index)
+        amounts = row["amounts"]
+        values = {}
+        for component in COMPONENTS:
+            if component not in amounts:
+                continue
+            values[component] = parse_amount_text(
+                amounts[component], path + "/" + COMPONENT_FIELDS[component]
+            )
+        gross_raw = values.get("gross", _ZERO)
+        employer_raw = sum_decimals(
+            [values.get("employer-si", _ZERO), values.get("employer-hf", _ZERO)],
+            path,
+        )
+        personal_raw = sum_decimals(
+            [values.get("personal-si", _ZERO), values.get("personal-hf", _ZERO)],
+            path,
+        )
+        if sum_decimals([gross_raw, employer_raw, personal_raw], path) == 0:
+            issues.append(
+                (E_ROW_EMPTY, path, "an allocation row carries no amount")
+            )
+        if personal_raw > gross_raw:
+            issues.append(
+                (
+                    E_PERSONAL_EXCEEDS_GROSS,
+                    path,
+                    "the personal-borne portion exceeds the confirmed gross wage",
+                )
+            )
+        account = row["expense_account_code"]
+        for component in COMPONENTS:
+            value = values.get(component)
+            if value is None or value == 0:
+                continue
+            amount = quantize_amount(value, scale, rounding, path)
+            details.append(
+                ComponentDetail(
+                    index,
+                    component,
+                    row["department_id"],
+                    row.get("department_name"),
+                    row["expense_nature"],
+                    account,
+                    amounts[component],
+                    format_amount(amount, scale),
+                    rounding_delta(amount, value),
+                    "payroll:%s:%s:%s"
+                    % (component, row["department_id"], row["expense_nature"]),
+                )
+            )
+            if component == "gross":
+                gross_total = sum_decimals([gross_total, amount], "/")
+                if amount > 0:
+                    _add(expense_gross, account, amount, "/")
+            elif component == "employer-si":
+                employer_si_total = sum_decimals(
+                    [employer_si_total, amount], "/"
+                )
+                if amount > 0:
+                    _add(expense_employer, account, amount, "/")
+            elif component == "employer-hf":
+                employer_hf_total = sum_decimals(
+                    [employer_hf_total, amount], "/"
+                )
+                if amount > 0:
+                    _add(expense_employer, account, amount, "/")
+            elif component == "personal-si":
+                personal_si_total = sum_decimals(
+                    [personal_si_total, amount], "/"
+                )
+            else:
+                personal_hf_total = sum_decimals(
+                    [personal_hf_total, amount], "/"
+                )
+    totals = {
+        "gross": gross_total,
+        "employer_si": employer_si_total,
+        "employer_hf": employer_hf_total,
+        "employer_total": sum_decimals(
+            [employer_si_total, employer_hf_total], "/"
+        ),
+        "personal_si": personal_si_total,
+        "personal_hf": personal_hf_total,
+    }
+    return ComponentComputation(
+        details=details,
+        issues=issues,
+        totals=totals,
+        expense_gross=expense_gross,
+        expense_employer=expense_employer,
+    )
 
 
 def _confirmation_issues(binding, source, confirmation, business, review, started_at):
@@ -253,105 +452,32 @@ def _compute(
                 "an expense account must not also be a payable account",
             )
         )
-    for index, allocation in enumerate(source.allocations):
-        path = "/source/allocations/%d" % index
-        gross = parse_amount_text(allocation.gross_wages, path + "/grossWages")
-        employer = sum_decimals(
-            [
-                parse_amount_text(
-                    allocation.employer_social_insurance,
-                    path + "/employerSocialInsurance",
-                ),
-                parse_amount_text(
-                    allocation.employer_housing_fund,
-                    path + "/employerHousingFund",
-                ),
-            ],
-            path,
-        )
-        personal = sum_decimals(
-            [
-                parse_amount_text(
-                    allocation.personal_social_insurance,
-                    path + "/personalSocialInsurance",
-                ),
-                parse_amount_text(
-                    allocation.personal_housing_fund,
-                    path + "/personalHousingFund",
-                ),
-            ],
-            path,
-        )
-        if sum_decimals([gross, employer, personal], path) == 0:
-            issues.append(
-                mer.Issue(
-                    E_ROW_EMPTY,
-                    "blocking",
-                    path,
-                    "an allocation row carries no amount",
-                )
-            )
-        if personal > gross:
-            issues.append(
-                mer.Issue(
-                    E_PERSONAL_EXCEEDS_GROSS,
-                    "blocking",
-                    path,
-                    "the personal-borne portion exceeds the confirmed gross wage",
-                )
-            )
+    rows = [
+        {
+            "department_id": allocation.department_id,
+            "department_name": allocation.department_name,
+            "expense_nature": allocation.expense_nature,
+            "expense_account_code": allocation.expense_account_code,
+            "amounts": dict(allocation.amounts()),
+        }
+        for allocation in source.allocations
+    ]
+    computation = compute_payroll_components(
+        rows, policy.scale, policy.rounding, "/source/allocations"
+    )
+    for code, path, message in computation.issues:
+        issues.append(mer.Issue(code, "blocking", mer._issue_path(path), message))
     if issues:
         return _Computation(issues=tuple(issues))
 
-    details = []
-    expense_gross = {}
-    expense_employer = {}
-    gross_total = _ZERO
-    employer_si_total = _ZERO
-    employer_hf_total = _ZERO
+    totals = computation.totals
+    expense_gross = computation.expense_gross
+    expense_employer = computation.expense_employer
+    gross_total = totals["gross"]
+    employer_si_total = totals["employer_si"]
+    employer_hf_total = totals["employer_hf"]
+    employer_total = totals["employer_total"]
     scale = policy.scale
-    rounding = policy.rounding
-
-    for index, allocation in enumerate(source.allocations):
-        account = allocation.expense_account_code
-        for component, raw_text in allocation.amounts():
-            value = parse_amount_text(
-                raw_text, "/source/allocations/%d" % index
-            )
-            if value == 0:
-                continue
-            amount = quantize_amount(
-                value, scale, rounding, "/source/allocations/%d" % index
-            )
-            amount_text = format_amount(amount, scale)
-            delta_text = rounding_delta(amount, value)
-            detail_id = "payroll:%s:%s:%s" % (
-                component,
-                allocation.department_id,
-                allocation.expense_nature,
-            )
-            details.append(
-                mer.Detail(detail_id, raw_text, amount_text, delta_text, None)
-            )
-            if component == "gross":
-                gross_total = sum_decimals([gross_total, amount], "/")
-                if amount > 0:
-                    _add(expense_gross, account, amount, "/")
-            elif component == "employer-si":
-                employer_si_total = sum_decimals(
-                    [employer_si_total, amount], "/"
-                )
-                if amount > 0:
-                    _add(expense_employer, account, amount, "/")
-            elif component == "employer-hf":
-                employer_hf_total = sum_decimals(
-                    [employer_hf_total, amount], "/"
-                )
-                if amount > 0:
-                    _add(expense_employer, account, amount, "/")
-    employer_total = sum_decimals(
-        [employer_si_total, employer_hf_total], "/"
-    )
     not_required = financial_status == "notRequired"
     wages_exists = (not not_required) and gross_total > 0
     employer_exists = (not not_required) and employer_total > 0
@@ -361,9 +487,8 @@ def _compute(
         SLOT_EMPLOYER: employer_exists,
     }
     detail_out = []
-    for detail in details:
-        component = detail.detail_id.split(":", 2)[1]
-        slot = _COMPONENT_SLOT[component]
+    for detail in computation.details:
+        slot = detail.slot()
         detail_out.append(
             mer.Detail(
                 detail.detail_id,

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "efs/payroll-batch/v1",
+  "companyId": "demo-01",
+  "ledgerId": "ledger-001",
+  "currency": "CNY",
+  "periodId": "2027-02",
+  "accounts": [
+    {
+      "code": "2201",
+      "name": "应付职工薪酬-工资"
+    },
+    {
+      "code": "2202",
+      "name": "应付职工薪酬-社会保险费"
+    },
+    {
+      "code": "2203",
+      "name": "应付职工薪酬-住房公积金"
+    },
+    {
+      "code": "5001",
+      "name": "生产成本"
+    },
+    {
+      "code": "5101",
+      "name": "制造费用"
+    },
+    {
+      "code": "5201",
+      "name": "管理费用"
+    },
+    {
+      "code": "5301",
+      "name": "销售费用"
+    },
+    {
+      "code": "2211",
+      "name": "应付职工薪酬-工资(新)"
+    },
+    {
+      "code": "2212",
+      "name": "应付职工薪酬-社会保险费(新)"
+    },
+    {
+      "code": "2213",
+      "name": "应付职工薪酬-住房公积金(新)"
+    }
+  ],
+  "allocations": [
+    {
+      "departmentId": "dept-prod",
+      "departmentName": "生产部",
+      "expenseNature": "PRODUCTION",
+      "expenseAccountCode": "5001",
+      "grossWages": "120000.00",
+      "employerSocialInsurance": "19200.00",
+      "employerHousingFund": "9600.00",
+      "personalSocialInsurance": "12600.00",
+      "personalHousingFund": "9600.00"
+    },
+    {
+      "departmentId": "dept-prod",
+      "departmentName": "生产部",
+      "expenseNature": "MANUFACTURING_OVERHEAD",
+      "expenseAccountCode": "5101",
+      "grossWages": "30000.00",
+      "employerSocialInsurance": "4800.00",
+      "employerHousingFund": "2400.00",
+      "personalSocialInsurance": "3150.00",
+      "personalHousingFund": "2400.00"
+    },
+    {
+      "departmentId": "dept-admin",
+      "departmentName": "行政部",
+      "expenseNature": "ADMIN",
+      "expenseAccountCode": "5201",
+      "grossWages": "50000.005",
+      "employerSocialInsurance": "8000.00",
+      "employerHousingFund": "4000.00",
+      "personalSocialInsurance": "5250.00",
+      "personalHousingFund": "4000.00"
+    },
+    {
+      "departmentId": "dept-sales",
+      "departmentName": "销售部",
+      "expenseNature": "SELLING",
+      "expenseAccountCode": "5301",
+      "grossWages": "20000.00",
+      "employerSocialInsurance": "3200.00",
+      "employerHousingFund": "1600.00",
+      "personalSocialInsurance": "2100.00",
+      "personalHousingFund": "1600.00"
+    }
+  ]
+}

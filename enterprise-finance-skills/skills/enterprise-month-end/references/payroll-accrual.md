@@ -2,6 +2,11 @@
 
 本文件是包内 `scripts/` 中 payroll 专用模块的随附说明。模块只处理**外部已确认的虚构汇总数据**，输出月末候选结果；它不登账、不支付、不计算个税、不推导社保费率或基数，也不读取员工个人资料、生产系统或任何未显式传入的文件。
 
+> **普通月度工资计提请先读 `batch-payroll-accrual.md`。** 本文件描述的是旧的
+> 显式材料目录入口（`--input/--output/--verify`），它继续保留以兼容既有记录；
+> 新的批量主路径（`basis` / `accrue` 子命令，单份批量 JSON、账套记忆、跨月续算）
+> 见该文档。两个入口共用同一套量化算法（`payroll_engine.compute_payroll_components`）。
+
 ## 1. 边界
 
 - 输入是**按部门、费用性质、显式费用科目**归集的汇总行，不是员工明细。每行包含应发工资、单位承担社保、单位承担公积金、个人承担社保、个人承担公积金。
@@ -145,7 +150,19 @@
 
 ## 7. 命令
 
-在安装包根目录（`<skill>` 为安装后的 `enterprise-month-end` 目录）：
+**批量主路径（推荐）**，详见 `batch-payroll-accrual.md`：
+
+```sh
+python3 -I -B -S <skill>/scripts/payroll_accrual.py basis \
+    --action init|update|show --state <state_root> [--input <json>] [--out <dir>]
+
+python3 -I -B -S <skill>/scripts/payroll_accrual.py accrue \
+    --period <YYYY-MM> [--input <payroll.json>] [--save-basis] \
+    --state <state_root> --out <dir>
+```
+
+**旧显式材料入口（兼容保留）**，在安装包根目录（`<skill>` 为安装后的
+`enterprise-month-end` 目录）：
 
 ```sh
 python3 -I -B -S <skill>/scripts/payroll_accrual.py \
@@ -164,6 +181,9 @@ python3 -I -B -S <skill>/scripts/payroll_accrual.py \
 ## 8. 限制与后续
 
 - 未实现个税、社保费率/基数、支付、过账/关账、跨月快照、锁、审批或正式发布。
-- 未实现统一包接线（入口从子工程根加载公共层）；最终打包、独立安装和版本清单属于联合任务。
+- 旧入口从显式材料目录读取，不做账套记忆；单份批量 JSON、状态根隔离、跨月续算
+  由 `accrue` / `basis` 子命令提供，两份入口共用同一量化算法。
+- 安装包构建后，`accrue` / `basis` 入口可从与安装目录无关的 cwd 运行；打包清单与
+  版本记录仍由 `tools/build_package.py` 统一生成。
 - 科目专业属性（费用性质、余额方向等）不在公共科目表中，由外部显式映射提供；模块不猜测。
 - 仅使用虚构汇总数据；任何真实员工、工资或企业数据都不应进入仓库、日志或测试。
