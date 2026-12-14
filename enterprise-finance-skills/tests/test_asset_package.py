@@ -219,27 +219,37 @@ class PackageTest(unittest.TestCase):
             os.path.isdir(os.path.join(A.ROOT, "dist", "1.0.0"))
         )
 
-    def test_batch_module_version_is_used_when_the_file_is_present(self):
-        # This source tree has no batch module yet; the manifest therefore keeps
-        # the legacy fixed-asset version and command list.
-        if BP._batch_module() is None:
-            self.assertEqual(BP._commands(), ["run", "verify", "publish"])
-            self.assertEqual(BP._source_versions()["moduleVersion"], "1.0.0")
-
-        class FakeBatch(object):
-            MODULE_VERSION = "1.1.0"
-
-        original = BP._batch_module
-        BP._batch_module = lambda: FakeBatch
-        try:
-            versions = BP._source_versions()
-            commands = BP._commands()
-        finally:
-            BP._batch_module = original
+    def test_batch_module_versions_and_commands_reflect_source(self):
+        # The current source tree ships every batch module, so the installed
+        # manifest reports each batch version and advertises every product
+        # command.
+        versions = BP._source_versions()
         self.assertEqual(versions["moduleVersion"], "1.1.0")
+        self.assertEqual(versions["modules"][0]["moduleVersion"], "1.1.0")
         self.assertEqual(
-            commands, ["run", "verify", "publish", "basis", "depreciate"]
+            BP._commands(),
+            [
+                "run",
+                "verify",
+                "publish",
+                "basis",
+                "depreciate",
+                "amortize",
+                "accrue",
+                "close",
+            ],
         )
+
+        # A source tree without any batch module keeps the legacy surface.
+        original = BP._batch_versions
+        BP._batch_versions = lambda: {}
+        try:
+            legacy = BP._source_versions()
+            legacy_commands = BP._commands()
+        finally:
+            BP._batch_versions = original
+        self.assertEqual(legacy["moduleVersion"], "1.0.0")
+        self.assertEqual(legacy_commands, ["run", "verify", "publish"])
 
 
 if __name__ == "__main__":

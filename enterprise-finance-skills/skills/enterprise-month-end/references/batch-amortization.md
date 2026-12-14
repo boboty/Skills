@@ -321,7 +321,8 @@ python3 -I -B -S <skill>/scripts/amortization_cli.py amortize \
 ```
 
 这一次调用完成：记住该账套依据、计算 `2026-11` 摊销、输出建议凭证。
-下月同账套只需 `--state --company --ledger --period`，不再传清单。
+下月同账套**不重传 `--input`（不重新上传清单）**；完整参数仍需
+`--state --company --ledger --period --out`。
 
 ### 8.2 次月续算（1 次调用）
 
@@ -434,7 +435,8 @@ python3 -I -B -S <skill>/scripts/amortization_cli.py basis \
 - 直接按**原始工作簿**提取事实，构造**一份**批量 JSON，**一次**调用完成计算与建议凭证；
   不拆成逐事项多次调用，不要求用户按模板重写原表。
 - **首次清单只发 1 次** `amortize --input ... --save-basis --state ...`；不先 `basis init`。
-- **次月只发 1 次** `amortize --state ... --period ...`，不重传清单；已存账套的
+- **次月只发 1 次** `amortize --state ... --company ... --ledger ... --period ... --out ...`，
+  不重传 `--input`；已存账套的
   新增/变更用 `basis --action add|update`。
 - 直接引用程序输出；**不另写脚本复算金额、不 `shasum`/`sha256sum`/`hashlib` 核对摘要**。
 - 只使用本文件记录的字段；内部标识、摘要、基准月数由程序生成，宿主**不读源码、不手算**。

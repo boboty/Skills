@@ -318,7 +318,8 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
 
 这一次调用完成：记住该账套依据、计算 `2026-11` 折旧、输出建议凭证；输入带
 `externalCurrentDepreciation` 时，结果 JSON 与 `summary.md` 同时给出外部复核。
-下月同账套只需 `--state --company --ledger --period`，不再传清单。
+下月同账套**不重传 `--input`（不重新上传清单）**；完整参数仍需
+`--state --company --ledger --period --out`。
 
 ### 8.2 只建档不计算（`basis init`，次级用法）
 
@@ -444,7 +445,8 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py basis \
   不拆成逐资产多次调用，不要求用户按模板重写原表。
 - **首次清单只发 1 次** `depreciate --input ... --save-basis --state ...`；不先
   `basis init`、不拆成两次调用（拆两步会丢当次 `externalComparison`）。
-- **次月只发 1 次** `depreciate --state ... --period ...`，不重传清单；已存账套的
+- **次月只发 1 次** `depreciate --state ... --company ... --ledger ... --period ... --out ...`，
+  不重传 `--input`；已存账套的
   新增/变更用 `basis --action add|update`。
 - 直接引用程序输出；**不另写脚本复算金额、不 `shasum`/`sha256sum`/`hashlib` 核对摘要**。
 - 只使用本文件与 `../SKILL.md` 记录的字段；内部标识、`businessId`、`contentSha256`、

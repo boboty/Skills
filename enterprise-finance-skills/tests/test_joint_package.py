@@ -21,10 +21,10 @@ sys.path.insert(0, os.path.join(support.ROOT, "tools"))
 import build_package as BP  # noqa: E402
 
 EXPECTED_MODULES = {
-    ("generic-amortization", "1.0.0", "scripts/amortization_cli.py"),
-    ("payroll-accrual", "1.0.0", "scripts/payroll_accrual.py"),
-    ("periodic-expense-accrual", "1.0.0", "scripts/periodic_accrual.py"),
-    ("profit-close", "1.1.0", "scripts/profit_close.py"),
+    ("generic-amortization", "1.1.0", "scripts/amortization_cli.py"),
+    ("payroll-accrual", "1.2.0", "scripts/payroll_accrual.py"),
+    ("periodic-expense-accrual", "1.1.0", "scripts/periodic_accrual.py"),
+    ("profit-close", "1.2.0", "scripts/profit_close.py"),
 }
 
 
@@ -90,6 +90,9 @@ class JointPackageTest(unittest.TestCase):
         self.assertEqual(len(manifest["contractClosure"]), 7)
         # Only the commands this source tree actually exposes are advertised.
         self.assertEqual(manifest["commands"], BP._commands())
+        # Every batch product path installed in the package is advertised.
+        for command in ("basis", "depreciate", "amortize", "accrue", "close"):
+            self.assertIn(command, manifest["commands"])
         self.assertEqual(BP.verify_package(package), [])
 
     def test_installed_package_runs_all_five_modules(self):

@@ -29,8 +29,8 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
   **不要先 `basis init`**，也不要把首次导入拆成“basis + accrue”两步。
 - **次月及以后（1 次调用，无重传）**：
   `accrue --period 2026-02 --state <state_root> --out <out_dir>`。
-  状态根下只有**一个**账套时，`--company/--ledger` 可省略（程序自动定位）；
-  同一 state 根下有多个账套时必须再次给出 `--company --ledger`。
+  **本模块仅一个已登记账套时**，`--company/--ledger` 可省略（程序自动定位）；**本模块有多个
+  已登记账套时**必须再次给出 `--company --ledger`（其他模块或未登记账套不影响）。
 - **已存账套的新增 / 变更**：`basis --action add|update --state ... --input delta.json`。
 - **只建档不计算 / 分步排错（次级，不是首次主路径）**：`basis --action init` 仅保存依据。
 - **一次性无状态试算**：`accrue --period ... --input batch.json --out ...`，不传
@@ -230,11 +230,11 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
   已有目标账套，不新建第二份。
 - `.`、`..` 及其它不能安全作为单段路径的合法 ID 也会被编码（例如 `.` →
   `~1-.-0`），避免路径折叠；字面身份仍以 `basis.json` 内字段为准。
-- 自动定位（只给 `--period --state`）会读取每个 `basis.json` 并核对其中字面身份；
+- 自动定位（不传 `--input`、且本模块仅一个已登记账套时，可省略 `--company/--ledger`；完整命令为 `--period --state ... --out`）会读取每个 `basis.json` 并核对其中字面身份；
   只有完整通过依据结构校验的文件才计入账套；非对象/缺字段/结构不合法的相邻依据会被
   跳过，不影响唯一有效账套的定位；显式指定账套时仍会给出可定位的校验错误。
 - 自动定位以 `basis.json` 内的**字面身份**为准，不以目录名拼写为准：首导复用了大小写
-  不同的空目录时，目录可能以另一拼写出现，但依据仍能被发现；存在多个有效账套时稳定
+  不同的空目录时，目录可能以另一拼写出现，但依据仍能被发现；本模块存在多个有效账套时稳定
   返回“需要选择”，不会无提示地返回另一账套。
 - 自动定位只计入**可按支持布局寻址**的账套：候选依据必须能通过
   `(companyId, ledgerId)` 解析到同一物理依据；错放在任意层级、无法按身份选中的备份目录
@@ -263,9 +263,9 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
 - **状态根必须显式给出，且位于 Skill 安装目录之外**（程序会拒绝安装目录内的
   `--state`）。路径先 `realpath` 归一（解析符号链接与 `..`），同一目录的不同写法落到
   同一存储；文件内再次校验 `companyId`/`ledgerId`，跨账套绝对隔离。
-- **跨会话定位**：同一 workspace 的新会话要复用**同一个** `--state`；只需
-  `--period --state` 即可续算（状态根下唯一账套时自动定位）。同一 state 根下有多个
-  账套时，必须再给 `--company --ledger`。
+- **跨会话定位**：同一 workspace 的新会话要复用**同一个** `--state`；**不重传 `--input`**，
+  给 `--period --state --out` 即可续算（**本模块仅一个已登记账套时**自动定位）；本模块有多个
+  已登记账套时，必须再给 `--company --ledger`。
 - **不得写入安装目录**；状态根应使用 workspace 内已授权目录或用户指定目录。
 - 写入采用同目录临时文件 + `fsync` + 原子替换，`fcntl` 排他锁串行化读改写；内容相同的
   重放不重写文件。
@@ -342,7 +342,8 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
 ```
 
 这一次调用完成：记住该账套依据、计算 `2026-01` 各事项费用、输出建议凭证。
-下月同账套只需 `--period --state`，不再传清单。
+下月同账套**不重传 `--input`（不重新上传清单）**；给 `--period --state --out`（本模块仅一个
+已登记账套时自动定位，多个时必须给 `--company --ledger`）。
 
 ### 8.2 次月续算（1 次调用）
 
@@ -455,7 +456,8 @@ python3 -I -B -S <skill>/scripts/periodic_accrual.py accrue \
   不拆成逐事项多次调用。
 - **首次清单只发 1 次** `accrue --input ... --save-basis --state ...`；不先
   `basis init`、不拆成两次调用。
-- **次月只发 1 次** `accrue --state --period`，不重传清单；已存账套的新增/变更用
+- **次月只发 1 次** `accrue --state --company --ledger --period --out`（本模块仅一个已登记
+  账套时可省账套参数），不重传 `--input`；已存账套的新增/变更用
   `basis --action add|update`。
 - 直接引用程序输出；**不另写脚本复算金额、不 `shasum`/`sha256sum`/`hashlib` 核对摘要**。
 - 只使用本文件与 `periodic_accrual.md` 记录的字段；内部标识、`businessId`、

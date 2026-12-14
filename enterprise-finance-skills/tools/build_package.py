@@ -69,6 +69,26 @@ DEV_OUTPUT_ROOT = os.path.join(SUBPROJECT, "build", "dev")
 # so old replay fixtures and packages stay valid.
 BATCH_MODULE = "depreciation_batch"
 
+# Each professional entry can carry its own batch implementation.  When the
+# batch file is present the installed module reports that batch version and the
+# manifest advertises the commands the entry actually exposes; a source tree
+# without it keeps the legacy version and command list so old record/replay
+# fixtures and packages stay valid.
+BATCH_MODULES = {
+    "depreciation": "depreciation_batch",
+    "amortization": "amortization_batch",
+    "payroll_engine": "payroll_batch",
+    "periodic_accrual_engine": "periodic_batch",
+    "profit_close": "profit_close_batch",
+}
+BATCH_COMMANDS = {
+    "depreciation_batch": ("basis", "depreciate"),
+    "amortization_batch": ("basis", "amortize"),
+    "payroll_batch": ("basis", "accrue"),
+    "periodic_batch": ("basis", "accrue"),
+    "profit_close_batch": ("basis", "close"),
+}
+
 # The independent professional entries that share this installed Skill package.
 # (module import name, entry point relative to the package root)
 MODULE_ENTRIES = (
@@ -168,6 +188,23 @@ def contract_closure():
     return seen
 
 
+def _batch_versions():
+    """Return ``{entry module: batch module}`` for the batch files present."""
+    saved = list(sys.path)
+    for path in reversed((SCRIPTS_SRC, SUBPROJECT)):
+        if path not in sys.path:
+            sys.path.insert(0, path)
+    try:
+        found = {}
+        for module_name in BATCH_MODULES:
+            batch_name = BATCH_MODULES[module_name]
+            if os.path.isfile(os.path.join(SCRIPTS_SRC, batch_name + ".py")):
+                found[module_name] = __import__(batch_name)
+        return found
+    finally:
+        sys.path[:] = saved
+
+
 def _source_versions():
     saved = list(sys.path)
     for path in reversed((SCRIPTS_SRC, SUBPROJECT)):
@@ -176,19 +213,21 @@ def _source_versions():
     try:
         import efs_core
 
+        batch_versions = _batch_versions()
         modules = []
         for module_name, entry in MODULE_ENTRIES:
             module = __import__(module_name)
+            batch = batch_versions.get(module_name)
             modules.append(
                 {
                     "module": module.MODULE,
-                    "moduleVersion": module.MODULE_VERSION,
+                    "moduleVersion": (
+                        batch.MODULE_VERSION if batch is not None
+                        else module.MODULE_VERSION
+                    ),
                     "entryPoint": entry,
                 }
             )
-        batch = _batch_module()
-        if batch is not None:
-            modules[0]["moduleVersion"] = batch.MODULE_VERSION
     finally:
         sys.path[:] = saved
     return {
@@ -216,8 +255,16 @@ def _batch_module():
 def _commands():
     """List the entry commands the package actually exposes."""
     commands = ["run", "verify", "publish"]
-    if _batch_module() is not None:
-        commands.extend(["basis", "depreciate"])
+    seen = set(commands)
+    batch_versions = _batch_versions()
+    for module_name in BATCH_MODULES:
+        if module_name not in batch_versions:
+            continue
+        batch_name = BATCH_MODULES[module_name]
+        for command in BATCH_COMMANDS[batch_name]:
+            if command not in seen:
+                commands.append(command)
+                seen.add(command)
     return commands
 
 
