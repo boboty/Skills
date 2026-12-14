@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """EFS-02 enterprise-month-end local entry point.
 
-The entry point loads only its own bundled public code and the explicit material
-directory given on the command line. It never scans for data, never reads a real
-ledger, and never posts anything.
+The entry point loads only its own bundled public code and the explicit files
+given on the command line. It never scans for data, never reads a real ledger,
+and never posts anything.
 
-Commands (fictional materials only)::
+Commands::
+
+    enterprise_month_end.py basis       --action init|add|update|show --state DIR
+    enterprise_month_end.py depreciate  --period YYYY-MM --out DIR
+
+The legacy single-asset commands are kept unchanged for existing records::
 
     enterprise_month_end.py run     --materials DIR --store DIR [--opening F --opening-confirmation F] --out DIR
     enterprise_month_end.py verify  --materials DIR --store DIR
@@ -41,6 +46,7 @@ import month_end_result as mer  # noqa: E402
 import month_end_snapshot as snap  # noqa: E402
 
 import depreciation  # noqa: E402
+import depreciation_batch  # noqa: E402
 from efs_core import errors as E  # noqa: E402
 from efs_core.canonical import canonical_bytes  # noqa: E402
 from efs_core.errors import EfsError, fail  # noqa: E402
@@ -341,7 +347,10 @@ def _shell_publish(args):
 def _parser():
     parser = argparse.ArgumentParser(
         prog="enterprise_month_end.py",
-        description="Run, verify or publish one fictional fixed-asset depreciation month.",
+        description=(
+            "Remember an account set and compute a batch depreciation month, or "
+            "run/verify/publish one single-asset depreciation month."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("run", "verify", "publish"):
@@ -375,6 +384,28 @@ def _parser():
                 "--correct-current-sha256",
                 help="expected current version snapshot digest of the month to correct",
             )
+    basis = sub.add_parser("basis", help="remember or change an account set asset basis")
+    basis.add_argument(
+        "--action", required=True, choices=("init", "add", "update", "show"),
+        help="init the account set, add assets, update assets, or show the basis",
+    )
+    basis.add_argument("--state", required=True, help="explicit business memory root")
+    basis.add_argument("--input", help="batch basis or delta JSON document")
+    basis.add_argument("--company", help="company ID (optional with --input)")
+    basis.add_argument("--ledger", help="ledger ID (optional with --input)")
+    basis.add_argument("--out", help="optional output directory")
+    depreciate = sub.add_parser(
+        "depreciate", help="compute one month for a whole account set and build a candidate voucher"
+    )
+    depreciate.add_argument("--period", required=True, help="target accounting period YYYY-MM")
+    depreciate.add_argument("--out", required=True, help="output directory")
+    depreciate.add_argument("--state", help="saved business memory root")
+    depreciate.add_argument("--company", help="company ID")
+    depreciate.add_argument("--ledger", help="ledger ID")
+    depreciate.add_argument("--input", help="one-off batch JSON document")
+    depreciate.add_argument(
+        "--save-basis", action="store_true", help="remember the --input basis for later months"
+    )
     return parser
 
 
@@ -385,11 +416,20 @@ def main(argv=None):
             return _shell_run(args)
         if args.command == "verify":
             return _shell_verify(args)
-        return _shell_publish(args)
+        if args.command == "publish":
+            return _shell_publish(args)
+        if args.command == "basis":
+            return depreciation_batch.run_basis(args)
+        return depreciation_batch.run_depreciate(args)
     except EfsError as error:
+        prefix = (
+            "EFS_BATCH_FAILED"
+            if getattr(args, "command", None) in ("basis", "depreciate")
+            else "EFS_VERIFY_FAILED"
+        )
         sys.stderr.write(
-            "EFS_VERIFY_FAILED code=%s path=%s message=%s\n"
-            % (error.code, error.path, error.message)
+            "%s code=%s path=%s message=%s\n"
+            % (prefix, error.code, error.path, error.message)
         )
         print("decision=rejected")
         return 2
