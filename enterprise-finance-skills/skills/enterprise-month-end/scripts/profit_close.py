@@ -36,6 +36,14 @@ Boundaries (mirrors the EFS-06 contract):
 
 The module is a source-tree assembly only. Packaging the governed EFS-01 copy
 and wiring the unified Skill entry point is deferred to the joint task.
+
+EFS-R08 adds a *batch product path* on the same entry point (``basis`` and
+``close`` subcommands, implemented in ``profit_close_batch``). It reuses the
+exact closing computation above through :func:`compute_closing`, but accepts a
+simplified batch document, remembers account classification and the current
+year-profit account in an external state root, and emits aggregated candidate
+vouchers. The legacy ``--evaluate`` / ``--bundle`` / ``--example`` path and its
+per-account candidate vouchers are unchanged.
 """
 
 import argparse
@@ -897,7 +905,7 @@ def _require_balanced_trial_balance(source):
     return debit_total, credit_total
 
 
-def _compute_close(
+def compute_closing(
     binding,
     company,
     policy,
@@ -905,14 +913,19 @@ def _compute_close(
     period,
     source,
     classification,
-    review,
     business,
     execution_id,
     module_version,
     voucher_date,
 ):
-    _require_external_confirmation(source, review)
-    _require_classification_binding(source, classification, chart, period)
+    """The single closing computation core shared by both entry points.
+
+    It is intentionally free of the EFS-06 governance materials (external
+    confirmation, classification reference digests, review and history): the
+    legacy audit path validates those first and then calls this function, while
+    the batch path validates its own simplified inputs and calls the exact same
+    computation. There is no second, divergent closing algorithm.
+    """
     trial_balance_debit, trial_balance_credit = _require_balanced_trial_balance(
         source
     )
@@ -958,10 +971,14 @@ def _compute_close(
     details = []
     candidates = []
     lines = []
-    total_debit = decimal.Decimal(0)
-    total_credit = decimal.Decimal(0)
-    profit_debit = decimal.Decimal(0)
-    profit_credit = decimal.Decimal(0)
+    # Accumulate exact Decimal values in lists and sum them with the shared
+    # ``sum_decimals`` helper. Sequential ``+=`` under the process-wide
+    # Decimal context (precision 28) loses the last digits of wide-scale
+    # amounts even though every voucher and detail line is exact.
+    total_debit_values = []
+    total_credit_values = []
+    profit_debit_values = []
+    profit_credit_values = []
     zero_balance_text = _format_signed(decimal.Decimal(0), policy.scale)
 
     for index, balance in enumerate(source.balances):
@@ -1102,15 +1119,25 @@ def _compute_close(
             )
         )
         if closing_side == "debit":
-            total_debit += quantized
+            total_debit_values.append(quantized)
         else:
-            total_credit += quantized
+            total_credit_values.append(quantized)
         if profit_side == "debit":
-            total_debit += quantized
-            profit_debit += quantized
+            total_debit_values.append(quantized)
+            profit_debit_values.append(quantized)
         else:
-            total_credit += quantized
-            profit_credit += quantized
+            total_credit_values.append(quantized)
+            profit_credit_values.append(quantized)
+
+    total_debit = sum_decimals(total_debit_values, "/source/balances")
+    total_credit = sum_decimals(total_credit_values, "/source/balances")
+    profit_debit = sum_decimals(profit_debit_values, "/source/balances")
+    profit_credit = sum_decimals(profit_credit_values, "/source/balances")
+    # ``-profit_debit`` would apply the process-wide Decimal context and round
+    # wide-scale values; ``copy_negate`` is exact and context-free.
+    profit_net_change = sum_decimals(
+        [profit_credit, profit_debit.copy_negate()], "/source/balances"
+    )
 
     verification = BalanceVerification(
         module_version=module_version,
@@ -1132,10 +1159,42 @@ def _compute_close(
         trial_balance_balanced=trial_balance_debit == trial_balance_credit,
         profit_debit=_format_signed(profit_debit, policy.scale),
         profit_credit=_format_signed(profit_credit, policy.scale),
-        profit_net_change=_format_signed(profit_credit - profit_debit, policy.scale),
+        profit_net_change=_format_signed(profit_net_change, policy.scale),
         lines=tuple(lines),
     )
     return tuple(details), tuple(candidates), verification
+
+
+def _compute_close(
+    binding,
+    company,
+    policy,
+    chart,
+    period,
+    source,
+    classification,
+    review,
+    business,
+    execution_id,
+    module_version,
+    voucher_date,
+):
+    """Legacy EFS-06 path: governance checks, then the shared core."""
+    _require_external_confirmation(source, review)
+    _require_classification_binding(source, classification, chart, period)
+    return compute_closing(
+        binding,
+        company,
+        policy,
+        chart,
+        period,
+        source,
+        classification,
+        business,
+        execution_id,
+        module_version,
+        voucher_date,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1502,6 +1561,20 @@ def _run(raw, execution_id, started_at):
 
 
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    # The batch product entry (EFS-R08) shares this script but keeps its own
+    # module. The legacy flags (--evaluate / --bundle / --example) are
+    # untouched; the new subcommands are additive.
+    if argv and argv[0] in ("basis", "close"):
+        # ``python3 -I`` keeps the script directory off sys.path, so the batch
+        # module (which sits beside this entry point) must be reachable here.
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        import profit_close_batch
+
+        return profit_close_batch.main(argv)
     parser = argparse.ArgumentParser(
         prog="profit_close.py",
         description=(

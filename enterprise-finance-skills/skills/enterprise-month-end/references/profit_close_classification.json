@@ -1,6 +1,6 @@
 {
   "schemaVersion": "efs/profit-close-classification/v1",
-  "classificationId": "profit-close-main-2026-12-r1",
+  "classificationId": "profit-close-main-2026-12-r2",
   "companyId": "demo-pc-01",
   "ledgerId": "ledger-pc-001",
   "chartId": "main",

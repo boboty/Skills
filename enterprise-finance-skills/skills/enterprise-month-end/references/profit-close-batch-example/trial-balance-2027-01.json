@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "efs/profit-close-batch/v1",
+  "companyId": "demo-pc-01",
+  "ledgerId": "ledger-pc-001",
+  "currency": "CNY",
+  "periodId": "2027-01",
+  "balances": [
+    {"accountCode": "1001", "side": "debit", "amount": "1600.00"},
+    {"accountCode": "4103", "side": "credit", "amount": "800.00"},
+    {"accountCode": "6001", "side": "credit", "amount": "1200.00"},
+    {"accountCode": "6051", "side": "credit", "amount": "300.00"},
+    {"accountCode": "6401", "side": "debit", "amount": "500.00"},
+    {"accountCode": "6601", "side": "debit", "amount": "150.00"},
+    {"accountCode": "6602", "side": "debit", "amount": "50.00"}
+  ]
+}

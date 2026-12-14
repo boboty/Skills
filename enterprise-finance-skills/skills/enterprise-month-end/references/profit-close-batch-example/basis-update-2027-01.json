@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "efs/profit-close-batch/v1",
+  "companyId": "demo-pc-01",
+  "ledgerId": "ledger-pc-001",
+  "currency": "CNY",
+  "periodId": "2027-01",
+  "effectivePeriod": "2027-01",
+  "accounts": [
+    {"code": "6602", "category": "expense", "abnormalDirection": "mirror"}
+  ]
+}
