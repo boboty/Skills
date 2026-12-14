@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "efs/month-end-result/v1",
+  "details": [
+    {
+      "detailId": "payroll:gross:dept-prod:PRODUCTION",
+      "rawAmount": "0.001",
+      "amount": "0.00",
+      "roundingDelta": "-0.001"
+    }
+  ],
+  "candidateVouchers": [],
+  "issues": [
+    {
+      "code": "PAYROLL_ZERO_ACCRUAL",
+      "severity": "warning",
+      "path": "/source/allocations",
+      "message": "the confirmed summary produces no accrual amount at the policy scale"
+    }
+  ],
+  "executionRecord": {
+    "schemaVersion": "efs/execution-record/v1",
+    "executionId": "00000000-0000-4000-8000-000000000209",
+    "companyId": "demo-joint-01",
+    "ledgerId": "ledger-joint-001",
+    "periodId": "2026-12",
+    "module": "payroll-accrual",
+    "moduleVersion": "1.0.0",
+    "sourceSystem": "payroll-fixture",
+    "sourceId": "payroll-joint-2026-12-01",
+    "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+    "inputSha256": "3eac10d84f252c93a91ef79712e197344cdc94cc2804e5625573a4e77f30e134",
+    "outputSha256": "77bfa3e41bd2019b09e4362ed1f5507f6f570e5fe7cb03df147e14efef339d16",
+    "startedAt": "2026-12-31T10:00:00Z",
+    "finishedAt": "2026-12-31T10:00:00Z",
+    "status": "warning",
+    "decision": "new",
+    "evidence": [
+      {
+        "role": "chart",
+        "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+      },
+      {
+        "role": "company",
+        "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+      },
+      {
+        "role": "period",
+        "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+      },
+      {
+        "role": "policy",
+        "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+      },
+      {
+        "role": "review",
+        "sha256": "7e5130e97eb8b648d503d31cc5bac29af5a9a7e559246b8f8d6423d843c1ced5"
+      },
+      {
+        "role": "source",
+        "sha256": "d39bf434215bb5f3ab5693c1181923b1f680a6cb8d5bf1ed836d7b74933c452d"
+      }
+    ]
+  }
+}

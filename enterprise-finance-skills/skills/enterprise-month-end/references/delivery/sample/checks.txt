@@ -1,0 +1,663 @@
+verdict=PASS total=662 failures=0
+pass pack:schema unexpected pack schemaVersion
+pass pack:tool-display-only pack tool claims recomputation / posting / import
+pass pack:posting-policy pack must declare offline posting prohibited and host-organized
+pass pack:review-materials a local confirmation must be review material only, never applied
+pass pack:no-authority-field the delivery pack must not carry an authority field
+pass pack:boundary:candidateIsNotFormalVoucher boundary flag candidateIsNotFormalVoucher is not true
+pass pack:boundary:projectedBalanceIsNotFact boundary flag projectedBalanceIsNotFact is not true
+pass pack:boundary:automaticPostingProhibited boundary flag automaticPostingProhibited is not true
+pass pack:boundary:hostOrganizedPosting boundary flag hostOrganizedPosting is not true
+pass pack:boundary:noFormalImport boundary flag noFormalImport is not true
+pass pack:boundary:noJournalizing boundary flag noJournalizing is not true
+pass pack:boundary:noApproval boundary flag noApproval is not true
+pass pack:boundary:noClose boundary flag noClose is not true
+pass pack:boundary:noRecalculation boundary flag noRecalculation is not true
+pass pack:boundary:unknownTargetFieldsBlockImport boundary flag unknownTargetFieldsBlockImport is not true
+pass pack:identity pack identity differs from manifest
+pass pack:runs pack run ids differ from manifest
+pass run:depreciation-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:depreciation-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:depreciation-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:depreciation-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:depreciation-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:depreciation-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:depreciation-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:depreciation-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:depreciation-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:depreciation-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:depreciation-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:depreciation-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:depreciation-2026-12:projection:label pack label differs from the independently derived projection
+pass run:depreciation-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:depreciation-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:depreciation-2026-12:projection:module pack module differs from the independently derived projection
+pass run:depreciation-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:depreciation-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:depreciation-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:depreciation-2026-12:projection:details pack details differs from the independently derived projection
+pass run:depreciation-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/month-end-result.json raw file digest mismatch
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/depreciation-result.json raw file digest mismatch
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/execution-record.json raw file digest mismatch
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/voucher.json raw file digest mismatch
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/snapshot-draft.json raw file digest mismatch
+pass run:depreciation-2026-12:raw-digest:raw/depreciation/summary.txt raw file digest mismatch
+pass run:depreciation-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:depreciation-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:depreciation-2026-12:projection:source pack source differs from the execution record
+pass run:depreciation-2026-12:source:vouchers a candidate voucher carries another source
+pass run:depreciation-2026-12:artifact:execution-record standalone execution-record.json differs from the embedded record
+pass run:depreciation-2026-12:artifact:voucher standalone voucher.json differs from the candidate voucher
+pass run:depreciation-2026-12:artifact:summary summary.txt common fields differ from the result
+pass run:depreciation-2026-12:artifact:snapshot snapshot-draft.json differs from the execution identity
+pass run:depreciation-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:depreciation-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:depreciation-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:depreciation-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:depreciation-2026-12:identity:professional professional evidence carries another identity
+pass run:depreciation-2026-12:status-enum unexpected execution status 'success'
+pass run:depreciation-2026-12:decision-enum unexpected decision 'new'
+pass run:depreciation-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:depreciation-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:depreciation-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:depreciation-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:depreciation-2026-12:evidence-roles missing required evidence roles: []
+pass run:depreciation-2026-12:evidence-unique duplicate evidence roles
+pass run:depreciation-2026-12:evidence-sorted evidence roles are not sorted
+pass run:depreciation-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:depreciation-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:opening evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:depreciation-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:depreciation-2026-12:voucher-id:dep-production voucherId '00000000-0000-4000-8000-000000000201/dep-production' != '00000000-0000-4000-8000-000000000201/dep-production'
+pass run:depreciation-2026-12:voucher-status:dep-production candidate status must be 'candidate', got 'candidate'
+pass run:depreciation-2026-12:voucher-nonempty:dep-production candidate voucher has no entries
+pass run:depreciation-2026-12:entry-side:00000000-0000-4000-8000-000000000201/dep-production/entries/0 illegal side 'debit'
+pass run:depreciation-2026-12:entry-scale:00000000-0000-4000-8000-000000000201/dep-production/entries/0 amount '1900.00' does not carry policy scale 2
+pass run:depreciation-2026-12:entry-account:00000000-0000-4000-8000-000000000201/dep-production/entries/0 account '5101' is not in the chart
+pass run:depreciation-2026-12:entry-postable:00000000-0000-4000-8000-000000000201/dep-production/entries/0 account '5101' is disabled or not postable
+pass run:depreciation-2026-12:entry-positive:00000000-0000-4000-8000-000000000201/dep-production/entries/0 candidate amount must be positive
+pass run:depreciation-2026-12:entry-side:00000000-0000-4000-8000-000000000201/dep-production/entries/1 illegal side 'credit'
+pass run:depreciation-2026-12:entry-scale:00000000-0000-4000-8000-000000000201/dep-production/entries/1 amount '1900.00' does not carry policy scale 2
+pass run:depreciation-2026-12:entry-account:00000000-0000-4000-8000-000000000201/dep-production/entries/1 account '1602' is not in the chart
+pass run:depreciation-2026-12:entry-postable:00000000-0000-4000-8000-000000000201/dep-production/entries/1 account '1602' is disabled or not postable
+pass run:depreciation-2026-12:entry-positive:00000000-0000-4000-8000-000000000201/dep-production/entries/1 candidate amount must be positive
+pass run:depreciation-2026-12:voucher-balanced:dep-production debit 1900.00 != credit 1900.00
+pass run:depreciation-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:depreciation-2026-12:detail-delta-format:d1 roundingDelta is not a decimal string: '0'
+pass run:depreciation-2026-12:detail-scale:d1 detail amount does not carry policy scale
+pass run:depreciation-2026-12:detail-delta-value:d1 roundingDelta 0 != amount 1900.00 - raw 1900.00
+pass run:depreciation-2026-12:detail-slot:dep-production no detail carries candidate slot 'dep-production'
+pass run:depreciation-2026-12:detail-slot-total:dep-production detail total 1900.00 != slot debit 1900.00
+pass run:depreciation-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:depreciation-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:depreciation-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:depreciation-2026-12:no-posted-status engine output carries a posted status
+pass run:amortization-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:amortization-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:amortization-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:amortization-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:amortization-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:amortization-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:amortization-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:amortization-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:amortization-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:amortization-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:amortization-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:amortization-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:amortization-2026-12:projection:label pack label differs from the independently derived projection
+pass run:amortization-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:amortization-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:amortization-2026-12:projection:module pack module differs from the independently derived projection
+pass run:amortization-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:amortization-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:amortization-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:amortization-2026-12:projection:details pack details differs from the independently derived projection
+pass run:amortization-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:amortization-2026-12:raw-digest:raw/amortization/month-end-result.json raw file digest mismatch
+pass run:amortization-2026-12:raw-digest:raw/amortization/amortization-result.json raw file digest mismatch
+pass run:amortization-2026-12:raw-digest:raw/amortization/execution-record.json raw file digest mismatch
+pass run:amortization-2026-12:raw-digest:raw/amortization/voucher.json raw file digest mismatch
+pass run:amortization-2026-12:raw-digest:raw/amortization/snapshot-draft.json raw file digest mismatch
+pass run:amortization-2026-12:raw-digest:raw/amortization/summary.txt raw file digest mismatch
+pass run:amortization-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:amortization-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:amortization-2026-12:projection:source pack source differs from the execution record
+pass run:amortization-2026-12:source:vouchers a candidate voucher carries another source
+pass run:amortization-2026-12:artifact:execution-record standalone execution-record.json differs from the embedded record
+pass run:amortization-2026-12:artifact:voucher standalone voucher.json differs from the candidate voucher
+pass run:amortization-2026-12:artifact:summary summary.txt common fields differ from the result
+pass run:amortization-2026-12:artifact:snapshot snapshot-draft.json differs from the execution identity
+pass run:amortization-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:amortization-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:amortization-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:amortization-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:amortization-2026-12:identity:professional professional evidence carries another identity
+pass run:amortization-2026-12:status-enum unexpected execution status 'success'
+pass run:amortization-2026-12:decision-enum unexpected decision 'new'
+pass run:amortization-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:amortization-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:amortization-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:amortization-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:amortization-2026-12:evidence-roles missing required evidence roles: []
+pass run:amortization-2026-12:evidence-unique duplicate evidence roles
+pass run:amortization-2026-12:evidence-sorted evidence roles are not sorted
+pass run:amortization-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:amortization-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:opening evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:amortization-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:amortization-2026-12:voucher-id:amort-operations voucherId '00000000-0000-4000-8000-000000000202/amort-operations' != '00000000-0000-4000-8000-000000000202/amort-operations'
+pass run:amortization-2026-12:voucher-status:amort-operations candidate status must be 'candidate', got 'candidate'
+pass run:amortization-2026-12:voucher-nonempty:amort-operations candidate voucher has no entries
+pass run:amortization-2026-12:entry-side:00000000-0000-4000-8000-000000000202/amort-operations/entries/0 illegal side 'debit'
+pass run:amortization-2026-12:entry-scale:00000000-0000-4000-8000-000000000202/amort-operations/entries/0 amount '1000.00' does not carry policy scale 2
+pass run:amortization-2026-12:entry-account:00000000-0000-4000-8000-000000000202/amort-operations/entries/0 account '6602' is not in the chart
+pass run:amortization-2026-12:entry-postable:00000000-0000-4000-8000-000000000202/amort-operations/entries/0 account '6602' is disabled or not postable
+pass run:amortization-2026-12:entry-positive:00000000-0000-4000-8000-000000000202/amort-operations/entries/0 candidate amount must be positive
+pass run:amortization-2026-12:entry-side:00000000-0000-4000-8000-000000000202/amort-operations/entries/1 illegal side 'credit'
+pass run:amortization-2026-12:entry-scale:00000000-0000-4000-8000-000000000202/amort-operations/entries/1 amount '1000.00' does not carry policy scale 2
+pass run:amortization-2026-12:entry-account:00000000-0000-4000-8000-000000000202/amort-operations/entries/1 account '1702' is not in the chart
+pass run:amortization-2026-12:entry-postable:00000000-0000-4000-8000-000000000202/amort-operations/entries/1 account '1702' is disabled or not postable
+pass run:amortization-2026-12:entry-positive:00000000-0000-4000-8000-000000000202/amort-operations/entries/1 candidate amount must be positive
+pass run:amortization-2026-12:voucher-balanced:amort-operations debit 1000.00 != credit 1000.00
+pass run:amortization-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:amortization-2026-12:detail-delta-format:d1 roundingDelta is not a decimal string: '0'
+pass run:amortization-2026-12:detail-scale:d1 detail amount does not carry policy scale
+pass run:amortization-2026-12:detail-delta-value:d1 roundingDelta 0 != amount 1000.00 - raw 1000.00
+pass run:amortization-2026-12:detail-slot:amort-operations no detail carries candidate slot 'amort-operations'
+pass run:amortization-2026-12:detail-slot-total:amort-operations detail total 1000.00 != slot debit 1000.00
+pass run:amortization-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:amortization-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:amortization-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:amortization-2026-12:no-posted-status engine output carries a posted status
+pass run:payroll-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:payroll-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:payroll-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:payroll-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:payroll-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:payroll-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:payroll-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:payroll-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:payroll-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:payroll-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:payroll-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:payroll-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:payroll-2026-12:projection:label pack label differs from the independently derived projection
+pass run:payroll-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:payroll-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:payroll-2026-12:projection:module pack module differs from the independently derived projection
+pass run:payroll-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:payroll-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:payroll-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:payroll-2026-12:projection:details pack details differs from the independently derived projection
+pass run:payroll-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:payroll-2026-12:raw-digest:raw/payroll/result.json raw file digest mismatch
+pass run:payroll-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:payroll-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:payroll-2026-12:projection:source pack source differs from the execution record
+pass run:payroll-2026-12:source:vouchers a candidate voucher carries another source
+pass run:payroll-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:payroll-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:payroll-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:payroll-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:payroll-2026-12:status-enum unexpected execution status 'success'
+pass run:payroll-2026-12:decision-enum unexpected decision 'new'
+pass run:payroll-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:payroll-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:payroll-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:payroll-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:payroll-2026-12:evidence-roles missing required evidence roles: []
+pass run:payroll-2026-12:evidence-unique duplicate evidence roles
+pass run:payroll-2026-12:evidence-sorted evidence roles are not sorted
+pass run:payroll-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:payroll-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:payroll-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:payroll-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:payroll-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:payroll-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:payroll-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:payroll-2026-12:voucher-id:wages voucherId '00000000-0000-4000-8000-000000000203/wages' != '00000000-0000-4000-8000-000000000203/wages'
+pass run:payroll-2026-12:voucher-status:wages candidate status must be 'candidate', got 'candidate'
+pass run:payroll-2026-12:voucher-nonempty:wages candidate voucher has no entries
+pass run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/wages/entries/0 illegal side 'debit'
+pass run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/wages/entries/0 amount '120000.00' does not carry policy scale 2
+pass run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/wages/entries/0 account '5101' is not in the chart
+pass run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/wages/entries/0 account '5101' is disabled or not postable
+pass run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/wages/entries/0 candidate amount must be positive
+pass run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/wages/entries/1 illegal side 'credit'
+pass run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/wages/entries/1 amount '120000.00' does not carry policy scale 2
+pass run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/wages/entries/1 account '2201' is not in the chart
+pass run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/wages/entries/1 account '2201' is disabled or not postable
+pass run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/wages/entries/1 candidate amount must be positive
+pass run:payroll-2026-12:voucher-balanced:wages debit 120000.00 != credit 120000.00
+pass run:payroll-2026-12:voucher-id:employer voucherId '00000000-0000-4000-8000-000000000203/employer' != '00000000-0000-4000-8000-000000000203/employer'
+pass run:payroll-2026-12:voucher-status:employer candidate status must be 'candidate', got 'candidate'
+pass run:payroll-2026-12:voucher-nonempty:employer candidate voucher has no entries
+pass run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/0 illegal side 'debit'
+pass run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/0 amount '28800.00' does not carry policy scale 2
+pass run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/0 account '5101' is not in the chart
+pass run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/0 account '5101' is disabled or not postable
+pass run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/0 candidate amount must be positive
+pass run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/1 illegal side 'credit'
+pass run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/1 amount '19200.00' does not carry policy scale 2
+pass run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/1 account '2202' is not in the chart
+pass run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/1 account '2202' is disabled or not postable
+pass run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/1 candidate amount must be positive
+pass run:payroll-2026-12:entry-side:00000000-0000-4000-8000-000000000203/employer/entries/2 illegal side 'credit'
+pass run:payroll-2026-12:entry-scale:00000000-0000-4000-8000-000000000203/employer/entries/2 amount '9600.00' does not carry policy scale 2
+pass run:payroll-2026-12:entry-account:00000000-0000-4000-8000-000000000203/employer/entries/2 account '2203' is not in the chart
+pass run:payroll-2026-12:entry-postable:00000000-0000-4000-8000-000000000203/employer/entries/2 account '2203' is disabled or not postable
+pass run:payroll-2026-12:entry-positive:00000000-0000-4000-8000-000000000203/employer/entries/2 candidate amount must be positive
+pass run:payroll-2026-12:voucher-balanced:employer debit 28800.00 != credit 28800.00
+pass run:payroll-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:payroll-2026-12:detail-delta-format:payroll:gross:dept-prod:PRODUCTION roundingDelta is not a decimal string: '0'
+pass run:payroll-2026-12:detail-scale:payroll:gross:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-2026-12:detail-delta-value:payroll:gross:dept-prod:PRODUCTION roundingDelta 0 != amount 120000.00 - raw 120000.00
+pass run:payroll-2026-12:detail-delta-format:payroll:employer-si:dept-prod:PRODUCTION roundingDelta is not a decimal string: '0'
+pass run:payroll-2026-12:detail-scale:payroll:employer-si:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-2026-12:detail-delta-value:payroll:employer-si:dept-prod:PRODUCTION roundingDelta 0 != amount 19200.00 - raw 19200.00
+pass run:payroll-2026-12:detail-delta-format:payroll:employer-hf:dept-prod:PRODUCTION roundingDelta is not a decimal string: '0'
+pass run:payroll-2026-12:detail-scale:payroll:employer-hf:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-2026-12:detail-delta-value:payroll:employer-hf:dept-prod:PRODUCTION roundingDelta 0 != amount 9600.00 - raw 9600.00
+pass run:payroll-2026-12:detail-delta-format:payroll:personal-si:dept-prod:PRODUCTION roundingDelta is not a decimal string: '0'
+pass run:payroll-2026-12:detail-scale:payroll:personal-si:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-2026-12:detail-delta-value:payroll:personal-si:dept-prod:PRODUCTION roundingDelta 0 != amount 12600.00 - raw 12600.00
+pass run:payroll-2026-12:detail-delta-format:payroll:personal-hf:dept-prod:PRODUCTION roundingDelta is not a decimal string: '0'
+pass run:payroll-2026-12:detail-scale:payroll:personal-hf:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-2026-12:detail-delta-value:payroll:personal-hf:dept-prod:PRODUCTION roundingDelta 0 != amount 9600.00 - raw 9600.00
+pass run:payroll-2026-12:detail-slot:wages no detail carries candidate slot 'wages'
+pass run:payroll-2026-12:detail-slot-total:wages detail total 120000.00 != slot debit 120000.00
+pass run:payroll-2026-12:detail-slot:employer no detail carries candidate slot 'employer'
+pass run:payroll-2026-12:detail-slot-total:employer detail total 28800.00 != slot debit 28800.00
+pass run:payroll-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:payroll-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:payroll-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:payroll-2026-12:no-posted-status engine output carries a posted status
+pass run:periodic-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:periodic-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:periodic-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:periodic-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:periodic-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:periodic-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:periodic-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:periodic-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:periodic-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:periodic-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:periodic-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:periodic-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:periodic-2026-12:projection:label pack label differs from the independently derived projection
+pass run:periodic-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:periodic-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:periodic-2026-12:projection:module pack module differs from the independently derived projection
+pass run:periodic-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:periodic-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:periodic-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:periodic-2026-12:projection:details pack details differs from the independently derived projection
+pass run:periodic-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:periodic-2026-12:raw-digest:raw/periodic/month-end-result.json raw file digest mismatch
+pass run:periodic-2026-12:raw-digest:raw/periodic/periodic-accrual-result.json raw file digest mismatch
+pass run:periodic-2026-12:raw-digest:raw/periodic/execution-record.json raw file digest mismatch
+pass run:periodic-2026-12:raw-digest:raw/periodic/voucher.json raw file digest mismatch
+pass run:periodic-2026-12:raw-digest:raw/periodic/snapshot-draft.json raw file digest mismatch
+pass run:periodic-2026-12:raw-digest:raw/periodic/summary.txt raw file digest mismatch
+pass run:periodic-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:periodic-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:periodic-2026-12:projection:source pack source differs from the execution record
+pass run:periodic-2026-12:source:vouchers a candidate voucher carries another source
+pass run:periodic-2026-12:artifact:execution-record standalone execution-record.json differs from the embedded record
+pass run:periodic-2026-12:artifact:voucher standalone voucher.json differs from the candidate voucher
+pass run:periodic-2026-12:artifact:summary summary.txt common fields differ from the result
+pass run:periodic-2026-12:artifact:summary-module summary.txt module fields differ from the professional result
+pass run:periodic-2026-12:artifact:snapshot snapshot-draft.json differs from the execution identity
+pass run:periodic-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:periodic-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:periodic-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:periodic-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:periodic-2026-12:identity:professional professional evidence carries another identity
+pass run:periodic-2026-12:status-enum unexpected execution status 'success'
+pass run:periodic-2026-12:decision-enum unexpected decision 'new'
+pass run:periodic-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:periodic-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:periodic-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:periodic-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:periodic-2026-12:evidence-roles missing required evidence roles: []
+pass run:periodic-2026-12:evidence-unique duplicate evidence roles
+pass run:periodic-2026-12:evidence-sorted evidence roles are not sorted
+pass run:periodic-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:periodic-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:opening evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:periodic-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:periodic-2026-12:voucher-id:accrual voucherId '00000000-0000-4000-8000-000000000204/accrual' != '00000000-0000-4000-8000-000000000204/accrual'
+pass run:periodic-2026-12:voucher-status:accrual candidate status must be 'candidate', got 'candidate'
+pass run:periodic-2026-12:voucher-nonempty:accrual candidate voucher has no entries
+pass run:periodic-2026-12:entry-side:00000000-0000-4000-8000-000000000204/accrual/entries/0 illegal side 'debit'
+pass run:periodic-2026-12:entry-scale:00000000-0000-4000-8000-000000000204/accrual/entries/0 amount '1200.00' does not carry policy scale 2
+pass run:periodic-2026-12:entry-account:00000000-0000-4000-8000-000000000204/accrual/entries/0 account '6602' is not in the chart
+pass run:periodic-2026-12:entry-postable:00000000-0000-4000-8000-000000000204/accrual/entries/0 account '6602' is disabled or not postable
+pass run:periodic-2026-12:entry-positive:00000000-0000-4000-8000-000000000204/accrual/entries/0 candidate amount must be positive
+pass run:periodic-2026-12:entry-side:00000000-0000-4000-8000-000000000204/accrual/entries/1 illegal side 'credit'
+pass run:periodic-2026-12:entry-scale:00000000-0000-4000-8000-000000000204/accrual/entries/1 amount '1200.00' does not carry policy scale 2
+pass run:periodic-2026-12:entry-account:00000000-0000-4000-8000-000000000204/accrual/entries/1 account '2241' is not in the chart
+pass run:periodic-2026-12:entry-postable:00000000-0000-4000-8000-000000000204/accrual/entries/1 account '2241' is disabled or not postable
+pass run:periodic-2026-12:entry-positive:00000000-0000-4000-8000-000000000204/accrual/entries/1 candidate amount must be positive
+pass run:periodic-2026-12:voucher-balanced:accrual debit 1200.00 != credit 1200.00
+pass run:periodic-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:periodic-2026-12:detail-delta-format:d1 roundingDelta is not a decimal string: '0'
+pass run:periodic-2026-12:detail-scale:d1 detail amount does not carry policy scale
+pass run:periodic-2026-12:detail-delta-value:d1 roundingDelta 0 != amount 1200.00 - raw 1200.00
+pass run:periodic-2026-12:detail-slot:accrual no detail carries candidate slot 'accrual'
+pass run:periodic-2026-12:detail-slot-total:accrual detail total 1200.00 != slot debit 1200.00
+pass run:periodic-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:periodic-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:periodic-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:periodic-2026-12:no-posted-status engine output carries a posted status
+pass run:profit-close-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:profit-close-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:profit-close-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:profit-close-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:profit-close-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:profit-close-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:profit-close-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:profit-close-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:profit-close-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:profit-close-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:profit-close-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:profit-close-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:profit-close-2026-12:projection:label pack label differs from the independently derived projection
+pass run:profit-close-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:profit-close-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:profit-close-2026-12:projection:module pack module differs from the independently derived projection
+pass run:profit-close-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:profit-close-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:profit-close-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:profit-close-2026-12:projection:details pack details differs from the independently derived projection
+pass run:profit-close-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:profit-close-2026-12:raw-digest:raw/profit_close/happy-run-2026-12.json raw file digest mismatch
+pass run:profit-close-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:profit-close-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:profit-close-2026-12:projection:source pack source differs from the execution record
+pass run:profit-close-2026-12:source:vouchers a candidate voucher carries another source
+pass run:profit-close-2026-12:source:professional professional source differs from the execution record
+pass run:profit-close-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:profit-close-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:profit-close-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:profit-close-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:profit-close-2026-12:identity:professional professional evidence carries another identity
+pass run:profit-close-2026-12:status-enum unexpected execution status 'success'
+pass run:profit-close-2026-12:decision-enum unexpected decision 'new'
+pass run:profit-close-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:profit-close-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:profit-close-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:profit-close-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:profit-close-2026-12:evidence-roles missing required evidence roles: []
+pass run:profit-close-2026-12:evidence-unique duplicate evidence roles
+pass run:profit-close-2026-12:evidence-sorted evidence roles are not sorted
+pass run:profit-close-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:profit-close-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:profit-close-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:profit-close-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:profit-close-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:profit-close-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:profit-close-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:profit-close-2026-12:voucher-id:5101 voucherId '00000000-0000-4000-8000-000000000205/5101' != '00000000-0000-4000-8000-000000000205/5101'
+pass run:profit-close-2026-12:voucher-status:5101 candidate status must be 'candidate', got 'candidate'
+pass run:profit-close-2026-12:voucher-nonempty:5101 candidate voucher has no entries
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/5101/entries/0 illegal side 'credit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/5101/entries/0 amount '150700.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/5101/entries/0 account '5101' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/5101/entries/0 account '5101' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/5101/entries/0 candidate amount must be positive
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/5101/entries/1 illegal side 'debit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/5101/entries/1 amount '150700.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/5101/entries/1 account '4103' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/5101/entries/1 account '4103' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/5101/entries/1 candidate amount must be positive
+pass run:profit-close-2026-12:voucher-balanced:5101 debit 150700.00 != credit 150700.00
+pass run:profit-close-2026-12:voucher-id:6001 voucherId '00000000-0000-4000-8000-000000000205/6001' != '00000000-0000-4000-8000-000000000205/6001'
+pass run:profit-close-2026-12:voucher-status:6001 candidate status must be 'candidate', got 'candidate'
+pass run:profit-close-2026-12:voucher-nonempty:6001 candidate voucher has no entries
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6001/entries/0 illegal side 'debit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6001/entries/0 amount '500000.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6001/entries/0 account '6001' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6001/entries/0 account '6001' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6001/entries/0 candidate amount must be positive
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6001/entries/1 illegal side 'credit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6001/entries/1 amount '500000.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6001/entries/1 account '4103' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6001/entries/1 account '4103' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6001/entries/1 candidate amount must be positive
+pass run:profit-close-2026-12:voucher-balanced:6001 debit 500000.00 != credit 500000.00
+pass run:profit-close-2026-12:voucher-id:6401 voucherId '00000000-0000-4000-8000-000000000205/6401' != '00000000-0000-4000-8000-000000000205/6401'
+pass run:profit-close-2026-12:voucher-status:6401 candidate status must be 'candidate', got 'candidate'
+pass run:profit-close-2026-12:voucher-nonempty:6401 candidate voucher has no entries
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6401/entries/0 illegal side 'credit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6401/entries/0 amount '300000.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6401/entries/0 account '6401' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6401/entries/0 account '6401' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6401/entries/0 candidate amount must be positive
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6401/entries/1 illegal side 'debit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6401/entries/1 amount '300000.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6401/entries/1 account '4103' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6401/entries/1 account '4103' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6401/entries/1 candidate amount must be positive
+pass run:profit-close-2026-12:voucher-balanced:6401 debit 300000.00 != credit 300000.00
+pass run:profit-close-2026-12:voucher-id:6602 voucherId '00000000-0000-4000-8000-000000000205/6602' != '00000000-0000-4000-8000-000000000205/6602'
+pass run:profit-close-2026-12:voucher-status:6602 candidate status must be 'candidate', got 'candidate'
+pass run:profit-close-2026-12:voucher-nonempty:6602 candidate voucher has no entries
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6602/entries/0 illegal side 'credit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6602/entries/0 amount '2200.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6602/entries/0 account '6602' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6602/entries/0 account '6602' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6602/entries/0 candidate amount must be positive
+pass run:profit-close-2026-12:entry-side:00000000-0000-4000-8000-000000000205/6602/entries/1 illegal side 'debit'
+pass run:profit-close-2026-12:entry-scale:00000000-0000-4000-8000-000000000205/6602/entries/1 amount '2200.00' does not carry policy scale 2
+pass run:profit-close-2026-12:entry-account:00000000-0000-4000-8000-000000000205/6602/entries/1 account '4103' is not in the chart
+pass run:profit-close-2026-12:entry-postable:00000000-0000-4000-8000-000000000205/6602/entries/1 account '4103' is disabled or not postable
+pass run:profit-close-2026-12:entry-positive:00000000-0000-4000-8000-000000000205/6602/entries/1 candidate amount must be positive
+pass run:profit-close-2026-12:voucher-balanced:6602 debit 2200.00 != credit 2200.00
+pass run:profit-close-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:profit-close-2026-12:detail-delta-format:d-5101 roundingDelta is not a decimal string: '0'
+pass run:profit-close-2026-12:detail-scale:d-5101 detail amount does not carry policy scale
+pass run:profit-close-2026-12:detail-delta-value:d-5101 roundingDelta 0 != amount 150700.00 - raw 150700.00
+pass run:profit-close-2026-12:detail-delta-format:d-6001 roundingDelta is not a decimal string: '0'
+pass run:profit-close-2026-12:detail-scale:d-6001 detail amount does not carry policy scale
+pass run:profit-close-2026-12:detail-delta-value:d-6001 roundingDelta 0 != amount 500000.00 - raw 500000.00
+pass run:profit-close-2026-12:detail-delta-format:d-6401 roundingDelta is not a decimal string: '0'
+pass run:profit-close-2026-12:detail-scale:d-6401 detail amount does not carry policy scale
+pass run:profit-close-2026-12:detail-delta-value:d-6401 roundingDelta 0 != amount 300000.00 - raw 300000.00
+pass run:profit-close-2026-12:detail-delta-format:d-6602 roundingDelta is not a decimal string: '0'
+pass run:profit-close-2026-12:detail-scale:d-6602 detail amount does not carry policy scale
+pass run:profit-close-2026-12:detail-delta-value:d-6602 roundingDelta 0 != amount 2200.00 - raw 2200.00
+pass run:profit-close-2026-12:detail-slot:5101 no detail carries candidate slot '5101'
+pass run:profit-close-2026-12:detail-slot-total:5101 detail total 150700.00 != slot debit 150700.00
+pass run:profit-close-2026-12:detail-slot:6001 no detail carries candidate slot '6001'
+pass run:profit-close-2026-12:detail-slot-total:6001 detail total 500000.00 != slot debit 500000.00
+pass run:profit-close-2026-12:detail-slot:6401 no detail carries candidate slot '6401'
+pass run:profit-close-2026-12:detail-slot-total:6401 detail total 300000.00 != slot debit 300000.00
+pass run:profit-close-2026-12:detail-slot:6602 no detail carries candidate slot '6602'
+pass run:profit-close-2026-12:detail-slot-total:6602 detail total 2200.00 != slot debit 2200.00
+pass run:profit-close-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:profit-close-2026-12:profit-close-direction a closing entry side differs from the classification
+pass run:profit-close-2026-12:profit-close-balanced balance verification is not balanced
+pass run:profit-close-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:profit-close-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:profit-close-2026-12:no-posted-status engine output carries a posted status
+pass run:profit-close-blocked-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:profit-close-blocked-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:profit-close-blocked-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:label pack label differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:module pack module differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:details pack details differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:profit-close-blocked-2026-12:raw-digest:raw/profit_close/blocked-unconfirmed-adjustment.json raw file digest mismatch
+pass run:profit-close-blocked-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:profit-close-blocked-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:profit-close-blocked-2026-12:projection:source pack source differs from the execution record
+pass run:profit-close-blocked-2026-12:source:vouchers a candidate voucher carries another source
+pass run:profit-close-blocked-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:profit-close-blocked-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:profit-close-blocked-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:profit-close-blocked-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:profit-close-blocked-2026-12:status-enum unexpected execution status 'blocked'
+pass run:profit-close-blocked-2026-12:decision-enum unexpected decision 'new'
+pass run:profit-close-blocked-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:profit-close-blocked-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:profit-close-blocked-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:profit-close-blocked-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:profit-close-blocked-2026-12:evidence-roles missing required evidence roles: []
+pass run:profit-close-blocked-2026-12:evidence-unique duplicate evidence roles
+pass run:profit-close-blocked-2026-12:evidence-sorted evidence roles are not sorted
+pass run:profit-close-blocked-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:profit-close-blocked-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:profit-close-blocked-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:profit-close-blocked-2026-12:issue-severity:PROFIT_CLOSE_TRIAL_BALANCE_DIGEST illegal issue severity 'blocking'
+pass run:profit-close-blocked-2026-12:blocked-no-candidates a blocked/conflict/rejected result must not carry candidate vouchers
+pass run:profit-close-blocked-2026-12:blocked-has-blocking a blocked result must explain a blocking issue
+pass run:profit-close-blocked-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:profit-close-blocked-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:profit-close-blocked-2026-12:no-posted-status engine output carries a posted status
+pass run:profit-close-zero-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:profit-close-zero-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:profit-close-zero-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:label pack label differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:module pack module differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:details pack details differs from the independently derived projection
+pass run:profit-close-zero-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:profit-close-zero-2026-12:raw-digest:raw/profit_close/zero-balance.json raw file digest mismatch
+pass run:profit-close-zero-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:profit-close-zero-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:profit-close-zero-2026-12:projection:source pack source differs from the execution record
+pass run:profit-close-zero-2026-12:source:vouchers a candidate voucher carries another source
+pass run:profit-close-zero-2026-12:source:professional professional source differs from the execution record
+pass run:profit-close-zero-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:profit-close-zero-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:profit-close-zero-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:profit-close-zero-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:profit-close-zero-2026-12:identity:professional professional evidence carries another identity
+pass run:profit-close-zero-2026-12:status-enum unexpected execution status 'success'
+pass run:profit-close-zero-2026-12:decision-enum unexpected decision 'new'
+pass run:profit-close-zero-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:profit-close-zero-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:profit-close-zero-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:profit-close-zero-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:profit-close-zero-2026-12:evidence-roles missing required evidence roles: []
+pass run:profit-close-zero-2026-12:evidence-unique duplicate evidence roles
+pass run:profit-close-zero-2026-12:evidence-sorted evidence roles are not sorted
+pass run:profit-close-zero-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:profit-close-zero-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:profit-close-zero-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:profit-close-zero-2026-12:success-no-blocking a success result must not carry blocking issues
+pass run:profit-close-zero-2026-12:profit-close-direction a closing entry side differs from the classification
+pass run:profit-close-zero-2026-12:profit-close-balanced balance verification is not balanced
+pass run:profit-close-zero-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:profit-close-zero-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:profit-close-zero-2026-12:no-posted-status engine output carries a posted status
+pass run:payroll-zero-2026-12:raw-inventory-complete declared raw files do not equal the files in the declared raw path
+pass run:payroll-zero-2026-12:rawFiles-verbatim pack rawFiles differ from the declared raw inventory
+pass run:payroll-zero-2026-12:projection:execution pack execution differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:identity pack identity differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:professionalStatus pack professionalStatus differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:summary pack summary differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:differences pack differences differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:pending pack pending differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:displayState pack displayState differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:stateBasis pack stateBasis differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:objectId pack objectId differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:moduleVersion pack moduleVersion differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:label pack label differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:actionIds pack actionIds differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:entryPoint pack entryPoint differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:module pack module differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:runId pack runId differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:synthetic pack synthetic differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:syntheticNote pack syntheticNote differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:details pack details differs from the independently derived projection
+pass run:payroll-zero-2026-12:projection:candidates pack candidates differs from the independently derived projection
+pass run:payroll-zero-2026-12:raw-digest:raw/payroll-zero/result.json raw file digest mismatch
+pass run:payroll-zero-2026-12:source:system-present executionRecord.sourceSystem is missing or empty
+pass run:payroll-zero-2026-12:source:id-present executionRecord.sourceId is missing or empty
+pass run:payroll-zero-2026-12:projection:source pack source differs from the execution record
+pass run:payroll-zero-2026-12:source:vouchers a candidate voucher carries another source
+pass run:payroll-zero-2026-12:identity:companyId execution companyId='demo-joint-01', manifest='demo-joint-01'
+pass run:payroll-zero-2026-12:identity:ledgerId execution ledgerId='ledger-joint-001', manifest='ledger-joint-001'
+pass run:payroll-zero-2026-12:identity:periodId execution periodId='2026-12', manifest='2026-12'
+pass run:payroll-zero-2026-12:identity:vouchers a candidate voucher carries another identity
+pass run:payroll-zero-2026-12:status-enum unexpected execution status 'warning'
+pass run:payroll-zero-2026-12:decision-enum unexpected decision 'new'
+pass run:payroll-zero-2026-12:digest:inputSha256 inputSha256 is not a 64-hex digest
+pass run:payroll-zero-2026-12:digest:outputSha256 outputSha256 is not a 64-hex digest
+pass run:payroll-zero-2026-12:digest:businessId businessId is not a 64-hex digest
+pass run:payroll-zero-2026-12:evidence-verbatim pack evidence differs from the execution record
+pass run:payroll-zero-2026-12:evidence-roles missing required evidence roles: []
+pass run:payroll-zero-2026-12:evidence-unique duplicate evidence roles
+pass run:payroll-zero-2026-12:evidence-sorted evidence roles are not sorted
+pass run:payroll-zero-2026-12:evidence-opening-previous opening and previous must be mutually exclusive
+pass run:payroll-zero-2026-12:evidence-hash:chart evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:evidence-hash:company evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:evidence-hash:period evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:evidence-hash:policy evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:evidence-hash:review evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:evidence-hash:source evidence digest is not 64-hex
+pass run:payroll-zero-2026-12:voucher-slot-unique duplicate candidate slot
+pass run:payroll-zero-2026-12:detail-delta-format:payroll:gross:dept-prod:PRODUCTION roundingDelta is not a decimal string: '-0.001'
+pass run:payroll-zero-2026-12:detail-scale:payroll:gross:dept-prod:PRODUCTION detail amount does not carry policy scale
+pass run:payroll-zero-2026-12:detail-delta-value:payroll:gross:dept-prod:PRODUCTION roundingDelta -0.001 != amount 0.00 - raw 0.001
+pass run:payroll-zero-2026-12:issue-severity:PAYROLL_ZERO_ACCRUAL illegal issue severity 'warning'
+pass run:payroll-zero-2026-12:warning-has-warning a warning result must carry a warning issue
+pass run:payroll-zero-2026-12:posted-not-allowed offline delivery must not assert 已确认入账; the host organizes it from an independently obtained authoritative source
+pass run:payroll-zero-2026-12:no-formal-number engine output carries a formal voucher number
+pass run:payroll-zero-2026-12:no-posted-status engine output carries a posted status
+pass pack:evidence-index pack evidenceIndex differs from the declared raw inventory
+pass notApplicable:required not-applicable list is missing actions: []
+pass notApplicable:no-fake-engine an implemented action is labelled 不适用
+pass reconciliation:candidates-match-external candidate lines differ from the external adjustment table

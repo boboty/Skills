@@ -1,0 +1,34 @@
+{
+  "accountMapping": {
+    "chartId": "main",
+    "chartRevision": 1,
+    "housingFundPayableCode": "2203",
+    "revision": 1,
+    "socialInsurancePayableCode": "2202",
+    "wagePayableCode": "2201"
+  },
+  "allocations": [
+    {
+      "departmentId": "dept-prod",
+      "departmentName": "虚构生产部",
+      "employerHousingFund": "0.00",
+      "employerSocialInsurance": "0.00",
+      "expenseAccountCode": "5101",
+      "expenseNature": "PRODUCTION",
+      "grossWages": "0.001",
+      "personalHousingFund": "0.00",
+      "personalSocialInsurance": "0.00"
+    }
+  ],
+  "companyId": "demo-joint-01",
+  "confirmationRef": {
+    "id": "payroll-confirm-joint-01",
+    "sha256": "0110c8a82df3b3506827e4a3632e1d3ee07ea832018de74049e76a5104cb2338"
+  },
+  "ledgerId": "ledger-joint-001",
+  "periodId": "2026-12",
+  "schemaVersion": "efs/payroll-accrual-source/v1",
+  "sourceId": "payroll-joint-2026-12-01",
+  "sourceRevision": 1,
+  "sourceSystem": "payroll-fixture"
+}

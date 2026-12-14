@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "efs/host-posting-evidence/v1",
+  "authority": {
+    "status": "confirmed",
+    "authorizedSource": "<外部权威系统 / 批次 / 回执定位>",
+    "obtainedBy": "<责任方 / 角色>",
+    "obtainedAt": "2026-12-31T12:00:00Z",
+    "scope": "<本次确认覆盖的企业/账套/期间/对象>",
+    "independentOfDeliveryTools": true
+  },
+  "externalObject": {
+    "system": "<外部系统>",
+    "objectType": "voucher",
+    "objectId": "<外部对象 ID>",
+    "voucherNumbers": ["<正式凭证号>"],
+    "sourceLocation": "<导出文件 / 回执编号 / 可核验定位>"
+  },
+  "identity": {
+    "companyId": "<companyId>",
+    "ledgerId": "<ledgerId>",
+    "currency": "<CNY>",
+    "periodId": "<YYYY-MM>"
+  },
+  "time": {
+    "postedAt": "2026-12-31T11:00:00Z",
+    "confirmedAt": "2026-12-31T12:00:00Z"
+  },
+  "runs": [
+    {
+      "runId": "<交付包 runId>",
+      "executionId": "<executionId>",
+      "businessId": "<businessId>",
+      "candidateReconciliation": [
+        {
+          "slot": "<slot>",
+          "accountCode": "<accountCode>",
+          "side": "debit",
+          "amount": "<amount>",
+          "reconciled": true
+        }
+      ]
+    }
+  ],
+  "notes": "占位模板；全部为虚构/待填值，不得作为真实凭证。"
+}

@@ -1,0 +1,171 @@
+{
+  "files": [
+    {
+      "path": "raw/depreciation/month-end-result.json",
+      "role": "result",
+      "runId": "depreciation-2026-12",
+      "sha256": "9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01",
+      "size": 2201
+    },
+    {
+      "path": "raw/depreciation/depreciation-result.json",
+      "role": "professional",
+      "runId": "depreciation-2026-12",
+      "sha256": "ec33f039bc53ead0caebef94b7997937a871ed2402012537373c65f845adb871",
+      "size": 1135
+    },
+    {
+      "path": "raw/depreciation/execution-record.json",
+      "role": "executionRecord",
+      "runId": "depreciation-2026-12",
+      "sha256": "6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97",
+      "size": 1316
+    },
+    {
+      "path": "raw/depreciation/voucher.json",
+      "role": "voucher",
+      "runId": "depreciation-2026-12",
+      "sha256": "085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8",
+      "size": 674
+    },
+    {
+      "path": "raw/depreciation/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "depreciation-2026-12",
+      "sha256": "63e8bf7307c285a61a7d511630e77de3d2d5e045da2f29eae4460a7c5fdaeba2",
+      "size": 740
+    },
+    {
+      "path": "raw/depreciation/summary.txt",
+      "role": "summary",
+      "runId": "depreciation-2026-12",
+      "sha256": "6e86b88c831291e9caed007640b6001557c9c0bc097d5c19da33eec5e22dabdd",
+      "size": 184
+    },
+    {
+      "path": "raw/amortization/month-end-result.json",
+      "role": "result",
+      "runId": "amortization-2026-12",
+      "sha256": "6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33",
+      "size": 2222
+    },
+    {
+      "path": "raw/amortization/amortization-result.json",
+      "role": "professional",
+      "runId": "amortization-2026-12",
+      "sha256": "7132e91bd2b650a64a554341541c1c12c0b9da05abf5a8206e44d3ec5e5f975f",
+      "size": 1197
+    },
+    {
+      "path": "raw/amortization/execution-record.json",
+      "role": "executionRecord",
+      "runId": "amortization-2026-12",
+      "sha256": "2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c",
+      "size": 1324
+    },
+    {
+      "path": "raw/amortization/voucher.json",
+      "role": "voucher",
+      "runId": "amortization-2026-12",
+      "sha256": "65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d",
+      "size": 685
+    },
+    {
+      "path": "raw/amortization/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "amortization-2026-12",
+      "sha256": "d398fe495119f6116a76ee8246a4a8e0a7f9198c4685b5d2a98449b640a36474",
+      "size": 771
+    },
+    {
+      "path": "raw/amortization/summary.txt",
+      "role": "summary",
+      "runId": "amortization-2026-12",
+      "sha256": "c1e9ee73844fbfeb8b338e0fdaa66cebd61a8a4e282219367a00135b50f74188",
+      "size": 184
+    },
+    {
+      "path": "raw/payroll/result.json",
+      "role": "result",
+      "runId": "payroll-2026-12",
+      "sha256": "1aaa8f85b442b3f6a7f0c323eb6d8fe397c4deb445157e6b812ce90481f3ed20",
+      "size": 4451
+    },
+    {
+      "path": "raw/periodic/month-end-result.json",
+      "role": "result",
+      "runId": "periodic-2026-12",
+      "sha256": "5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046",
+      "size": 2216
+    },
+    {
+      "path": "raw/periodic/periodic-accrual-result.json",
+      "role": "professional",
+      "runId": "periodic-2026-12",
+      "sha256": "3858d6205b75930813480b1734d1e6b44bb2b56d196a8aeebb5540fdd0d8e08d",
+      "size": 1558
+    },
+    {
+      "path": "raw/periodic/execution-record.json",
+      "role": "executionRecord",
+      "runId": "periodic-2026-12",
+      "sha256": "4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac",
+      "size": 1332
+    },
+    {
+      "path": "raw/periodic/voucher.json",
+      "role": "voucher",
+      "runId": "periodic-2026-12",
+      "sha256": "9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f",
+      "size": 680
+    },
+    {
+      "path": "raw/periodic/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "periodic-2026-12",
+      "sha256": "6c91ac87e8b5b14055c4537652692076cdde0e4495e300312456f8f4ae7fb581",
+      "size": 1007
+    },
+    {
+      "path": "raw/periodic/summary.txt",
+      "role": "summary",
+      "runId": "periodic-2026-12",
+      "sha256": "52ae082e26a4edbe9904e63dadce55a5a999274d2bbdf71dad68f154b29a2b53",
+      "size": 252
+    },
+    {
+      "path": "raw/profit_close/happy-run-2026-12.json",
+      "role": "payload",
+      "runId": "profit-close-2026-12",
+      "sha256": "3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e",
+      "size": 8735
+    },
+    {
+      "path": "raw/profit_close/blocked-unconfirmed-adjustment.json",
+      "role": "payload",
+      "runId": "profit-close-blocked-2026-12",
+      "sha256": "2d39be67f9be77897a7cda7ad599d9daf361ebb25e22830b9a7579cc1d96ec3d",
+      "size": 2017
+    },
+    {
+      "path": "raw/profit_close/zero-balance.json",
+      "role": "payload",
+      "runId": "profit-close-zero-2026-12",
+      "sha256": "de29aec36b41c1ea1ac95552fafe69ef6b97e0b39be04d100621b6e76b636df7",
+      "size": 2661
+    },
+    {
+      "path": "raw/payroll-zero/result.json",
+      "role": "result",
+      "runId": "payroll-zero-2026-12",
+      "sha256": "55f906a5f1001a005a2b4e705f042c9d3edda748a8703bf687ed44bcbf11b89b",
+      "size": 2032
+    }
+  ],
+  "hostPostingEvidence": {
+    "generated": false,
+    "template": "posting-evidence-template.md"
+  },
+  "schemaVersion": "efs/delivery-evidence-index/v1",
+  "scope": "raw-engine-files-only"
+}

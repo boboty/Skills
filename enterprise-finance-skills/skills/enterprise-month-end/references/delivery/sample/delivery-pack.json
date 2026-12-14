@@ -1,0 +1,1558 @@
+{
+  "boundary": {
+    "automaticPostingProhibited": true,
+    "candidateIsNotFormalVoucher": true,
+    "hostOrganizedPosting": true,
+    "noApproval": true,
+    "noClose": true,
+    "noFormalImport": true,
+    "noJournalizing": true,
+    "noRecalculation": true,
+    "projectedBalanceIsNotFact": true,
+    "unknownTargetFieldsBlockImport": true
+  },
+  "evidenceIndex": [
+    {
+      "path": "raw/depreciation/month-end-result.json",
+      "role": "result",
+      "runId": "depreciation-2026-12",
+      "sha256": "9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01",
+      "size": 2201
+    },
+    {
+      "path": "raw/depreciation/depreciation-result.json",
+      "role": "professional",
+      "runId": "depreciation-2026-12",
+      "sha256": "ec33f039bc53ead0caebef94b7997937a871ed2402012537373c65f845adb871",
+      "size": 1135
+    },
+    {
+      "path": "raw/depreciation/execution-record.json",
+      "role": "executionRecord",
+      "runId": "depreciation-2026-12",
+      "sha256": "6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97",
+      "size": 1316
+    },
+    {
+      "path": "raw/depreciation/voucher.json",
+      "role": "voucher",
+      "runId": "depreciation-2026-12",
+      "sha256": "085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8",
+      "size": 674
+    },
+    {
+      "path": "raw/depreciation/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "depreciation-2026-12",
+      "sha256": "63e8bf7307c285a61a7d511630e77de3d2d5e045da2f29eae4460a7c5fdaeba2",
+      "size": 740
+    },
+    {
+      "path": "raw/depreciation/summary.txt",
+      "role": "summary",
+      "runId": "depreciation-2026-12",
+      "sha256": "6e86b88c831291e9caed007640b6001557c9c0bc097d5c19da33eec5e22dabdd",
+      "size": 184
+    },
+    {
+      "path": "raw/amortization/month-end-result.json",
+      "role": "result",
+      "runId": "amortization-2026-12",
+      "sha256": "6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33",
+      "size": 2222
+    },
+    {
+      "path": "raw/amortization/amortization-result.json",
+      "role": "professional",
+      "runId": "amortization-2026-12",
+      "sha256": "7132e91bd2b650a64a554341541c1c12c0b9da05abf5a8206e44d3ec5e5f975f",
+      "size": 1197
+    },
+    {
+      "path": "raw/amortization/execution-record.json",
+      "role": "executionRecord",
+      "runId": "amortization-2026-12",
+      "sha256": "2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c",
+      "size": 1324
+    },
+    {
+      "path": "raw/amortization/voucher.json",
+      "role": "voucher",
+      "runId": "amortization-2026-12",
+      "sha256": "65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d",
+      "size": 685
+    },
+    {
+      "path": "raw/amortization/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "amortization-2026-12",
+      "sha256": "d398fe495119f6116a76ee8246a4a8e0a7f9198c4685b5d2a98449b640a36474",
+      "size": 771
+    },
+    {
+      "path": "raw/amortization/summary.txt",
+      "role": "summary",
+      "runId": "amortization-2026-12",
+      "sha256": "c1e9ee73844fbfeb8b338e0fdaa66cebd61a8a4e282219367a00135b50f74188",
+      "size": 184
+    },
+    {
+      "path": "raw/payroll/result.json",
+      "role": "result",
+      "runId": "payroll-2026-12",
+      "sha256": "1aaa8f85b442b3f6a7f0c323eb6d8fe397c4deb445157e6b812ce90481f3ed20",
+      "size": 4451
+    },
+    {
+      "path": "raw/periodic/month-end-result.json",
+      "role": "result",
+      "runId": "periodic-2026-12",
+      "sha256": "5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046",
+      "size": 2216
+    },
+    {
+      "path": "raw/periodic/periodic-accrual-result.json",
+      "role": "professional",
+      "runId": "periodic-2026-12",
+      "sha256": "3858d6205b75930813480b1734d1e6b44bb2b56d196a8aeebb5540fdd0d8e08d",
+      "size": 1558
+    },
+    {
+      "path": "raw/periodic/execution-record.json",
+      "role": "executionRecord",
+      "runId": "periodic-2026-12",
+      "sha256": "4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac",
+      "size": 1332
+    },
+    {
+      "path": "raw/periodic/voucher.json",
+      "role": "voucher",
+      "runId": "periodic-2026-12",
+      "sha256": "9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f",
+      "size": 680
+    },
+    {
+      "path": "raw/periodic/snapshot-draft.json",
+      "role": "snapshot",
+      "runId": "periodic-2026-12",
+      "sha256": "6c91ac87e8b5b14055c4537652692076cdde0e4495e300312456f8f4ae7fb581",
+      "size": 1007
+    },
+    {
+      "path": "raw/periodic/summary.txt",
+      "role": "summary",
+      "runId": "periodic-2026-12",
+      "sha256": "52ae082e26a4edbe9904e63dadce55a5a999274d2bbdf71dad68f154b29a2b53",
+      "size": 252
+    },
+    {
+      "path": "raw/profit_close/happy-run-2026-12.json",
+      "role": "payload",
+      "runId": "profit-close-2026-12",
+      "sha256": "3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e",
+      "size": 8735
+    },
+    {
+      "path": "raw/profit_close/blocked-unconfirmed-adjustment.json",
+      "role": "payload",
+      "runId": "profit-close-blocked-2026-12",
+      "sha256": "2d39be67f9be77897a7cda7ad599d9daf361ebb25e22830b9a7579cc1d96ec3d",
+      "size": 2017
+    },
+    {
+      "path": "raw/profit_close/zero-balance.json",
+      "role": "payload",
+      "runId": "profit-close-zero-2026-12",
+      "sha256": "de29aec36b41c1ea1ac95552fafe69ef6b97e0b39be04d100621b6e76b636df7",
+      "size": 2661
+    },
+    {
+      "path": "raw/payroll-zero/result.json",
+      "role": "result",
+      "runId": "payroll-zero-2026-12",
+      "sha256": "55f906a5f1001a005a2b4e705f042c9d3edda748a8703bf687ed44bcbf11b89b",
+      "size": 2032
+    }
+  ],
+  "identity": {
+    "companyId": "demo-joint-01",
+    "currency": "CNY",
+    "ledgerId": "ledger-joint-001",
+    "periodId": "2026-12"
+  },
+  "notApplicable": [
+    {
+      "action": "销售成本",
+      "actionId": "EFS-ACT-08",
+      "reason": "事实由外部成本/存货系统产生，包内无计算引擎；不得本地推算或倒挤。"
+    },
+    {
+      "action": "增值税期末结转",
+      "actionId": "EFS-ACT-09",
+      "reason": "属外部税务系统职责，包内无计算引擎，不启动税务计算。"
+    },
+    {
+      "action": "税金及附加",
+      "actionId": "EFS-ACT-10",
+      "reason": "属外部税务系统职责，包内无计算引擎。"
+    },
+    {
+      "action": "所得税",
+      "actionId": "EFS-ACT-11",
+      "reason": "属外部税务系统职责，包内无计算引擎。"
+    },
+    {
+      "action": "月末账务检查",
+      "actionId": "EFS-ACT-13",
+      "reason": "本阶段仅定义契约，包内无可执行检查引擎。"
+    },
+    {
+      "action": "月末处理任务编排",
+      "actionId": "EFS-ACT-14",
+      "reason": "本阶段仅定义契约，包内无编排器；五个入口不自动串联。"
+    },
+    {
+      "action": "生产领料",
+      "actionId": "EXT-01",
+      "reason": "权威值由生产/仓储系统产生，本 Skill 不查询库存、不改库存台账。"
+    },
+    {
+      "action": "制造费用分配",
+      "actionId": "EXT-02",
+      "reason": "分配标准与分配率属企业成本政策，须外部确认，本 Skill 不擅自分摊。"
+    },
+    {
+      "action": "生产成本",
+      "actionId": "EXT-03",
+      "reason": "成本计算单由外部成本核算系统产生，本 Skill 不反推、不按毛利率倒挤。"
+    },
+    {
+      "action": "往来核销",
+      "actionId": "EXT-04",
+      "reason": "属业务事实匹配，本 Skill 只输出候选与差异供复核，不直接改账。"
+    },
+    {
+      "action": "正式结账",
+      "actionId": "EXT-05",
+      "reason": "期间关闭与总账过账由外部系统完成；本 Skill 不记账、不过账、不关账。"
+    }
+  ],
+  "postingPolicy": {
+    "hostEvidenceTemplate": "posting-evidence-template.md",
+    "hostOrganizedOnly": true,
+    "note": "离线转换/核对永不生成或核准“已确认入账”；该状态只能由宿主在另行取得授权的独立权威来源确认后自行组织展示。",
+    "offlineDisplayClaimsPosted": false
+  },
+  "reviewMaterials": {
+    "appliedToDisplay": false,
+    "authoritativeConfirmationsPresent": false,
+    "note": "清单中的本地确认只作为提交复核的材料，离线展示不据此抬升状态。"
+  },
+  "runs": [
+    {
+      "actionIds": [
+        "EFS-ACT-01"
+      ],
+      "candidates": [
+        {
+          "businessId": "8e4f04352a6d063010892176ea6600e527ee04ac76a59bb15965ea6d1df2c923",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "5101",
+              "amount": "1900.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "1602",
+              "amount": "1900.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000201",
+          "ledgerId": "ledger-joint-001",
+          "module": "fixed-asset-depreciation",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "dep-production",
+          "sourceId": "asset-joint-01",
+          "sourceSystem": "asset-ledger",
+          "status": "candidate",
+          "summary": "虚构固定资产折旧计提 asset-joint-01",
+          "voucherId": "00000000-0000-4000-8000-000000000201/dep-production"
+        }
+      ],
+      "details": [
+        {
+          "amount": "1900.00",
+          "detailId": "d1",
+          "rawAmount": "1900.00",
+          "roundingDelta": "0",
+          "slot": "dep-production"
+        }
+      ],
+      "differences": [],
+      "displayState": "已生成候选",
+      "entryPoint": "scripts/enterprise_month_end.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "ffbde3e01668f797b540cecdc99b4e7f8cfe30444fb3d3a73cd3e31c447268ae"
+        },
+        {
+          "role": "opening",
+          "sha256": "274a988d9fc4ce40f9869a2bb8e6113321cef9bdca968628db42ed5dadc0ecd2"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "95ff191395bb046280085d30ebc92caf0062e422ee1408195f9c253caa35b307"
+        },
+        {
+          "role": "source",
+          "sha256": "d1b7ee6da252f687eb165bc901deaa8cc439169597d04b05981bc8d757b6346e"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000201",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "2cffd81b78931fe550e1db7187bc7a1c01537116d57dd4d6243fc0ee31fb4fa2",
+        "outputSha256": "2791f0273d6e1c93bcdf4c373b5c75a1d6fea02869761d047fa3cb1e78ce0531",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "固定资产折旧",
+      "module": "fixed-asset-depreciation",
+      "moduleVersion": "1.0.0",
+      "objectId": "asset-joint-01",
+      "pending": [
+        {
+          "candidateCount": 1,
+          "executionId": "00000000-0000-4000-8000-000000000201",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": "accrued",
+      "rawFiles": [
+        {
+          "path": "raw/depreciation/month-end-result.json",
+          "role": "result",
+          "sha256": "9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01",
+          "size": 2201
+        },
+        {
+          "path": "raw/depreciation/depreciation-result.json",
+          "role": "professional",
+          "sha256": "ec33f039bc53ead0caebef94b7997937a871ed2402012537373c65f845adb871",
+          "size": 1135
+        },
+        {
+          "path": "raw/depreciation/execution-record.json",
+          "role": "executionRecord",
+          "sha256": "6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97",
+          "size": 1316
+        },
+        {
+          "path": "raw/depreciation/voucher.json",
+          "role": "voucher",
+          "sha256": "085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8",
+          "size": 674
+        },
+        {
+          "path": "raw/depreciation/snapshot-draft.json",
+          "role": "snapshot",
+          "sha256": "63e8bf7307c285a61a7d511630e77de3d2d5e045da2f29eae4460a7c5fdaeba2",
+          "size": 740
+        },
+        {
+          "path": "raw/depreciation/summary.txt",
+          "role": "summary",
+          "sha256": "6e86b88c831291e9caed007640b6001557c9c0bc097d5c19da33eec5e22dabdd",
+          "size": 184
+        }
+      ],
+      "runId": "depreciation-2026-12",
+      "source": {
+        "businessId": "8e4f04352a6d063010892176ea6600e527ee04ac76a59bb15965ea6d1df2c923",
+        "sourceId": "asset-joint-01",
+        "sourceSystem": "asset-ledger"
+      },
+      "stateBasis": [
+        "candidateVouchers=1 且状态为 candidate",
+        "没有 warning、blocking 或非零尾差",
+        "离线展示不据此声称已确认入账"
+      ],
+      "summary": {
+        "cumulativeDepreciation": "20900.00",
+        "isFinalMonth": false,
+        "monthlyDepreciation": "1900.00",
+        "monthsDepreciated": 11,
+        "netBookValue": "99100.00",
+        "periodDepreciation": "1900.00",
+        "remainingMonths": 49,
+        "tailTopUp": "0"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-02"
+      ],
+      "candidates": [
+        {
+          "businessId": "9dd394940ab9fdb80ac4eaa49361058efe6a562aa1dcbbd335652a9a761a0c90",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "6602",
+              "amount": "1000.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "1702",
+              "amount": "1000.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000202",
+          "ledgerId": "ledger-joint-001",
+          "module": "generic-amortization",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "amort-operations",
+          "sourceId": "intangible-joint-01",
+          "sourceSystem": "amortization-ledger",
+          "status": "candidate",
+          "summary": "虚构通用摊销计提 intangible-joint-01",
+          "voucherId": "00000000-0000-4000-8000-000000000202/amort-operations"
+        }
+      ],
+      "details": [
+        {
+          "amount": "1000.00",
+          "detailId": "d1",
+          "rawAmount": "1000.00",
+          "roundingDelta": "0",
+          "slot": "amort-operations"
+        }
+      ],
+      "differences": [],
+      "displayState": "已生成候选",
+      "entryPoint": "scripts/amortization_cli.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "ffbde3e01668f797b540cecdc99b4e7f8cfe30444fb3d3a73cd3e31c447268ae"
+        },
+        {
+          "role": "opening",
+          "sha256": "9f2dcaadc569ab5834138a1ce40ef28e7ce3120c75ff242b828273795306ce45"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "d00aaa4e47e4ed0ab3c73362a1625f90ae3be15c71a7bbc032a47e00b08cad16"
+        },
+        {
+          "role": "source",
+          "sha256": "86f5ab2ff9148dbbc8a81fde8d0469af021e109245e01a25e97ab20feffb5213"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000202",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "5707b65d1e38e28f4635f0de4e74d5303732b09c82da97ee36cae446345ad9c8",
+        "outputSha256": "eb7d2fe7ee99e2d4e42ad2b0c8a6639bcf6a1547011dda6627b1992cdb08be47",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "无形资产摊销",
+      "module": "generic-amortization",
+      "moduleVersion": "1.0.0",
+      "objectId": "intangible-joint-01",
+      "pending": [
+        {
+          "candidateCount": 1,
+          "executionId": "00000000-0000-4000-8000-000000000202",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": "amortized",
+      "rawFiles": [
+        {
+          "path": "raw/amortization/month-end-result.json",
+          "role": "result",
+          "sha256": "6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33",
+          "size": 2222
+        },
+        {
+          "path": "raw/amortization/amortization-result.json",
+          "role": "professional",
+          "sha256": "7132e91bd2b650a64a554341541c1c12c0b9da05abf5a8206e44d3ec5e5f975f",
+          "size": 1197
+        },
+        {
+          "path": "raw/amortization/execution-record.json",
+          "role": "executionRecord",
+          "sha256": "2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c",
+          "size": 1324
+        },
+        {
+          "path": "raw/amortization/voucher.json",
+          "role": "voucher",
+          "sha256": "65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d",
+          "size": 685
+        },
+        {
+          "path": "raw/amortization/snapshot-draft.json",
+          "role": "snapshot",
+          "sha256": "d398fe495119f6116a76ee8246a4a8e0a7f9198c4685b5d2a98449b640a36474",
+          "size": 771
+        },
+        {
+          "path": "raw/amortization/summary.txt",
+          "role": "summary",
+          "sha256": "c1e9ee73844fbfeb8b338e0fdaa66cebd61a8a4e282219367a00135b50f74188",
+          "size": 184
+        }
+      ],
+      "runId": "amortization-2026-12",
+      "source": {
+        "businessId": "9dd394940ab9fdb80ac4eaa49361058efe6a562aa1dcbbd335652a9a761a0c90",
+        "sourceId": "intangible-joint-01",
+        "sourceSystem": "amortization-ledger"
+      },
+      "stateBasis": [
+        "candidateVouchers=1 且状态为 candidate",
+        "没有 warning、blocking 或非零尾差",
+        "离线展示不据此声称已确认入账"
+      ],
+      "summary": {
+        "cumulativeAmortization": "11000.00",
+        "isFinalMonth": false,
+        "monthlyAmortization": "1000.00",
+        "monthsAmortized": 11,
+        "netCarryingAmount": "25000.00",
+        "periodAmortization": "1000.00",
+        "remainingMonths": 25,
+        "tailTopUp": "0"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-04",
+        "EFS-ACT-05"
+      ],
+      "candidates": [
+        {
+          "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "5101",
+              "amount": "120000.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "2201",
+              "amount": "120000.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000203",
+          "ledgerId": "ledger-joint-001",
+          "module": "payroll-accrual",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "wages",
+          "sourceId": "payroll-joint-2026-12-01",
+          "sourceSystem": "payroll-fixture",
+          "status": "candidate",
+          "summary": "工资计提",
+          "voucherId": "00000000-0000-4000-8000-000000000203/wages"
+        },
+        {
+          "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "5101",
+              "amount": "28800.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "2202",
+              "amount": "19200.00",
+              "side": "credit"
+            },
+            {
+              "accountCode": "2203",
+              "amount": "9600.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000203",
+          "ledgerId": "ledger-joint-001",
+          "module": "payroll-accrual",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "employer",
+          "sourceId": "payroll-joint-2026-12-01",
+          "sourceSystem": "payroll-fixture",
+          "status": "candidate",
+          "summary": "单位承担社保公积金计提",
+          "voucherId": "00000000-0000-4000-8000-000000000203/employer"
+        }
+      ],
+      "details": [
+        {
+          "amount": "120000.00",
+          "detailId": "payroll:gross:dept-prod:PRODUCTION",
+          "rawAmount": "120000.00",
+          "roundingDelta": "0",
+          "slot": "wages"
+        },
+        {
+          "amount": "19200.00",
+          "detailId": "payroll:employer-si:dept-prod:PRODUCTION",
+          "rawAmount": "19200.00",
+          "roundingDelta": "0",
+          "slot": "employer"
+        },
+        {
+          "amount": "9600.00",
+          "detailId": "payroll:employer-hf:dept-prod:PRODUCTION",
+          "rawAmount": "9600.00",
+          "roundingDelta": "0",
+          "slot": "employer"
+        },
+        {
+          "amount": "12600.00",
+          "detailId": "payroll:personal-si:dept-prod:PRODUCTION",
+          "rawAmount": "12600.00",
+          "roundingDelta": "0"
+        },
+        {
+          "amount": "9600.00",
+          "detailId": "payroll:personal-hf:dept-prod:PRODUCTION",
+          "rawAmount": "9600.00",
+          "roundingDelta": "0"
+        }
+      ],
+      "differences": [],
+      "displayState": "已生成候选",
+      "entryPoint": "scripts/payroll_accrual.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "7e5130e97eb8b648d503d31cc5bac29af5a9a7e559246b8f8d6423d843c1ced5"
+        },
+        {
+          "role": "source",
+          "sha256": "792115bfa22f46cc550bd06806b643c9d776271305204cf24e7e2f1563272cd5"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000203",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "c45c6459fa2dac926e7dcb1fb50852129716f4b685acc3f43c7339ea160c5d46",
+        "outputSha256": "56797e45c4a664842f4f55ea5a7a810113a94c09d2a47cf51a7ed0d2a178a7dd",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "工资及单位承担计提",
+      "module": "payroll-accrual",
+      "moduleVersion": "1.0.0",
+      "objectId": "payroll-joint-2026-12-01",
+      "pending": [
+        {
+          "candidateCount": 2,
+          "executionId": "00000000-0000-4000-8000-000000000203",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": null,
+      "rawFiles": [
+        {
+          "path": "raw/payroll/result.json",
+          "role": "result",
+          "sha256": "1aaa8f85b442b3f6a7f0c323eb6d8fe397c4deb445157e6b812ce90481f3ed20",
+          "size": 4451
+        }
+      ],
+      "runId": "payroll-2026-12",
+      "source": {
+        "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+        "sourceId": "payroll-joint-2026-12-01",
+        "sourceSystem": "payroll-fixture"
+      },
+      "stateBasis": [
+        "candidateVouchers=2 且状态为 candidate",
+        "没有 warning、blocking 或非零尾差",
+        "离线展示不据此声称已确认入账"
+      ],
+      "summary": {
+        "candidateCount": 2,
+        "detailCount": 5,
+        "note": "本模块没有独立专业汇总证据；金额与状态以原始结果为准。"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-06"
+      ],
+      "candidates": [
+        {
+          "businessId": "56b18735f5be5899e5d6a334ef2619ca98c642dd7119de348c33590df2c5943e",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "6602",
+              "amount": "1200.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "2241",
+              "amount": "1200.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000204",
+          "ledgerId": "ledger-joint-001",
+          "module": "periodic-expense-accrual",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "accrual",
+          "sourceId": "expense-item-joint-01",
+          "sourceSystem": "periodic-accrual-book",
+          "status": "candidate",
+          "summary": "虚构周期性费用计提 expense-item-joint-01",
+          "voucherId": "00000000-0000-4000-8000-000000000204/accrual"
+        }
+      ],
+      "details": [
+        {
+          "amount": "1200.00",
+          "detailId": "d1",
+          "rawAmount": "1200.00",
+          "roundingDelta": "0",
+          "slot": "accrual"
+        }
+      ],
+      "differences": [],
+      "displayState": "已生成候选",
+      "entryPoint": "scripts/periodic_accrual.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "d1b8044624bbe42edc662c4685106468e0d8954b5a65ae4f5166419deffd4734"
+        },
+        {
+          "role": "opening",
+          "sha256": "a89df36e3f51d9d160c7007fcc83dd45e26e085f5f7475e90919ac3d02e18b4a"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "7c286d29c71f9ffb9bf6ad12e943c8fc22dc9948e2edacf3290d077f6895ba26"
+        },
+        {
+          "role": "source",
+          "sha256": "6810a4bc413f7e6d6e18b43f41379cb89bbb8025563e8efbf847d8fb32c6877f"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000204",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "202ea995b5d68b250564e0f58d7b4d6cff3c415cc26b59b025bc0c1ec3618b10",
+        "outputSha256": "70db515a01ffa7feaffd6cf70f03d729a0e95bcad7c30647e01c43e57e4206a6",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "周期性费用计提",
+      "module": "periodic-expense-accrual",
+      "moduleVersion": "1.0.0",
+      "objectId": "expense-item-joint-01",
+      "pending": [
+        {
+          "candidateCount": 1,
+          "executionId": "00000000-0000-4000-8000-000000000204",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": "accrued",
+      "rawFiles": [
+        {
+          "path": "raw/periodic/month-end-result.json",
+          "role": "result",
+          "sha256": "5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046",
+          "size": 2216
+        },
+        {
+          "path": "raw/periodic/periodic-accrual-result.json",
+          "role": "professional",
+          "sha256": "3858d6205b75930813480b1734d1e6b44bb2b56d196a8aeebb5540fdd0d8e08d",
+          "size": 1558
+        },
+        {
+          "path": "raw/periodic/execution-record.json",
+          "role": "executionRecord",
+          "sha256": "4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac",
+          "size": 1332
+        },
+        {
+          "path": "raw/periodic/voucher.json",
+          "role": "voucher",
+          "sha256": "9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f",
+          "size": 680
+        },
+        {
+          "path": "raw/periodic/snapshot-draft.json",
+          "role": "snapshot",
+          "sha256": "6c91ac87e8b5b14055c4537652692076cdde0e4495e300312456f8f4ae7fb581",
+          "size": 1007
+        },
+        {
+          "path": "raw/periodic/summary.txt",
+          "role": "summary",
+          "sha256": "52ae082e26a4edbe9904e63dadce55a5a999274d2bbdf71dad68f154b29a2b53",
+          "size": 252
+        }
+      ],
+      "runId": "periodic-2026-12",
+      "source": {
+        "businessId": "56b18735f5be5899e5d6a334ef2619ca98c642dd7119de348c33590df2c5943e",
+        "sourceId": "expense-item-joint-01",
+        "sourceSystem": "periodic-accrual-book"
+      },
+      "stateBasis": [
+        "candidateVouchers=1 且状态为 candidate",
+        "没有 warning、blocking 或非零尾差",
+        "离线展示不据此声称已确认入账"
+      ],
+      "summary": {
+        "cumulativeAccrued": "14400.00",
+        "currentStatus": "accrued",
+        "occurrencesDone": 12,
+        "perOccurrenceAmount": "1200.00",
+        "periodAccrual": "1200.00",
+        "remainingOccurrences": 0,
+        "reversalApplied": false,
+        "reversalPolicy": "NONE",
+        "scale": 2,
+        "totalOccurrences": 12
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-07"
+      ],
+      "candidates": [
+        {
+          "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "5101",
+              "amount": "150700.00",
+              "side": "credit"
+            },
+            {
+              "accountCode": "4103",
+              "amount": "150700.00",
+              "side": "debit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000205",
+          "ledgerId": "ledger-joint-001",
+          "module": "profit-close",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "5101",
+          "sourceId": "profit-close-2026-12",
+          "sourceSystem": "profit-close",
+          "status": "candidate",
+          "summary": "虚构损益结转 5101",
+          "voucherId": "00000000-0000-4000-8000-000000000205/5101"
+        },
+        {
+          "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "6001",
+              "amount": "500000.00",
+              "side": "debit"
+            },
+            {
+              "accountCode": "4103",
+              "amount": "500000.00",
+              "side": "credit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000205",
+          "ledgerId": "ledger-joint-001",
+          "module": "profit-close",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "6001",
+          "sourceId": "profit-close-2026-12",
+          "sourceSystem": "profit-close",
+          "status": "candidate",
+          "summary": "虚构损益结转 6001",
+          "voucherId": "00000000-0000-4000-8000-000000000205/6001"
+        },
+        {
+          "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "6401",
+              "amount": "300000.00",
+              "side": "credit"
+            },
+            {
+              "accountCode": "4103",
+              "amount": "300000.00",
+              "side": "debit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000205",
+          "ledgerId": "ledger-joint-001",
+          "module": "profit-close",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "6401",
+          "sourceId": "profit-close-2026-12",
+          "sourceSystem": "profit-close",
+          "status": "candidate",
+          "summary": "虚构损益结转 6401",
+          "voucherId": "00000000-0000-4000-8000-000000000205/6401"
+        },
+        {
+          "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+          "companyId": "demo-joint-01",
+          "currency": "CNY",
+          "date": "2026-12-31",
+          "entries": [
+            {
+              "accountCode": "6602",
+              "amount": "2200.00",
+              "side": "credit"
+            },
+            {
+              "accountCode": "4103",
+              "amount": "2200.00",
+              "side": "debit"
+            }
+          ],
+          "executionId": "00000000-0000-4000-8000-000000000205",
+          "ledgerId": "ledger-joint-001",
+          "module": "profit-close",
+          "periodId": "2026-12",
+          "schemaVersion": "efs/voucher/v1",
+          "slot": "6602",
+          "sourceId": "profit-close-2026-12",
+          "sourceSystem": "profit-close",
+          "status": "candidate",
+          "summary": "虚构损益结转 6602",
+          "voucherId": "00000000-0000-4000-8000-000000000205/6602"
+        }
+      ],
+      "details": [
+        {
+          "amount": "150700.00",
+          "detailId": "d-5101",
+          "rawAmount": "150700.00",
+          "roundingDelta": "0",
+          "slot": "5101"
+        },
+        {
+          "amount": "500000.00",
+          "detailId": "d-6001",
+          "rawAmount": "500000.00",
+          "roundingDelta": "0",
+          "slot": "6001"
+        },
+        {
+          "amount": "300000.00",
+          "detailId": "d-6401",
+          "rawAmount": "300000.00",
+          "roundingDelta": "0",
+          "slot": "6401"
+        },
+        {
+          "amount": "2200.00",
+          "detailId": "d-6602",
+          "rawAmount": "2200.00",
+          "roundingDelta": "0",
+          "slot": "6602"
+        }
+      ],
+      "differences": [],
+      "displayState": "已生成候选",
+      "entryPoint": "scripts/profit_close.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "04bab606c6790738c670d22c38d9f5b719756cace5624c5e3b2357be1d829f9b"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000205",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "d540787c691a3b95fe61fb4c80e16582b32db190b892b0aefa89584cb77e1a64",
+        "outputSha256": "941391f3edeaff183882b822998090c3da9e9a3b002183f62da51ac28e2d8e3b",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "损益结转",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "objectId": "profit-close-2026-12",
+      "pending": [
+        {
+          "candidateCount": 4,
+          "executionId": "00000000-0000-4000-8000-000000000205",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": "balanced",
+      "rawFiles": [
+        {
+          "path": "raw/profit_close/happy-run-2026-12.json",
+          "role": "payload",
+          "sha256": "3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e",
+          "size": 8735
+        }
+      ],
+      "runId": "profit-close-2026-12",
+      "source": {
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "sourceId": "profit-close-2026-12",
+        "sourceSystem": "profit-close"
+      },
+      "stateBasis": [
+        "candidateVouchers=4 且状态为 candidate",
+        "没有 warning、blocking 或非零尾差",
+        "离线展示不据此声称已确认入账"
+      ],
+      "summary": {
+        "balanced": true,
+        "profitAccountCode": "4103",
+        "profitNetChange": "47100.00",
+        "totalCredit": "952900.00",
+        "totalDebit": "952900.00",
+        "trialBalanceBalanced": true,
+        "trialBalanceCredit": "652900.00",
+        "trialBalanceDebit": "652900.00"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-07"
+      ],
+      "candidates": [],
+      "details": [],
+      "differences": [
+        {
+          "code": "PROFIT_CLOSE_TRIAL_BALANCE_DIGEST",
+          "kind": "issue",
+          "message": "the trial balance digest does not match the supplied balances",
+          "path": "/source/trialBalanceSha256",
+          "severity": "blocking"
+        }
+      ],
+      "displayState": "阻断",
+      "entryPoint": "scripts/profit_close.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "f28cdcbf1c30ebda0c5a8c144491193aa50dea674d12a59376d63c0a642720e5"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000206",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "657804290eb224d0223fa90bdbc0940f33f5c631429e079dcf64e6a6632ad70b",
+        "outputSha256": "f9b60c7a714fc3ce88137c47f9895dc5c65e112a6ce8e0ee6a181782787bda55",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "blocked"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "损益结转（未确认调整阻断样例）",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "objectId": "profit-close-2026-12",
+      "pending": [
+        {
+          "codes": [
+            "PROFIT_CLOSE_TRIAL_BALANCE_DIGEST"
+          ],
+          "kind": "blocked",
+          "message": "先解决阻断原因；在解决前不得生成或重发候选，也不得入账。"
+        }
+      ],
+      "professionalStatus": null,
+      "rawFiles": [
+        {
+          "path": "raw/profit_close/blocked-unconfirmed-adjustment.json",
+          "role": "payload",
+          "sha256": "2d39be67f9be77897a7cda7ad599d9daf361ebb25e22830b9a7579cc1d96ec3d",
+          "size": 2017
+        }
+      ],
+      "runId": "profit-close-blocked-2026-12",
+      "source": {
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "sourceId": "profit-close-2026-12",
+        "sourceSystem": "profit-close"
+      },
+      "stateBasis": [
+        "executionRecord.status=blocked",
+        "blocking issues: PROFIT_CLOSE_TRIAL_BALANCE_DIGEST"
+      ],
+      "summary": {
+        "candidateCount": 0,
+        "detailCount": 0,
+        "note": "本模块没有独立专业汇总证据；金额与状态以原始结果为准。"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-07"
+      ],
+      "candidates": [],
+      "details": [],
+      "differences": [],
+      "displayState": "已计算",
+      "entryPoint": "scripts/profit_close.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "16a2f27bf5d29a0b32975d08df4b78644380e94de54a186bf3755545f9e8bc8f"
+        },
+        {
+          "role": "source",
+          "sha256": "f07ea30a734b6859a1734521aa0b8c91e40fcda879e97e340113cafdeea0779f"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000208",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "3b5463add119dca6992e9a2ac25048c07f321a6b3654950c69ff780d54dea421",
+        "outputSha256": "5ae1625b488b3935122d8dd627fe575b388a5aa360378fa4407aad08baaed1e2",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "success"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "损益结转（零余额无需结转样例）",
+      "module": "profit-close",
+      "moduleVersion": "1.1.0",
+      "objectId": "profit-close-2026-12",
+      "pending": [
+        {
+          "kind": "none",
+          "message": "本次无候选；如需入账请另行取得权威依据，展示层不推断入账。"
+        }
+      ],
+      "professionalStatus": "balanced",
+      "rawFiles": [
+        {
+          "path": "raw/profit_close/zero-balance.json",
+          "role": "payload",
+          "sha256": "de29aec36b41c1ea1ac95552fafe69ef6b97e0b39be04d100621b6e76b636df7",
+          "size": 2661
+        }
+      ],
+      "runId": "profit-close-zero-2026-12",
+      "source": {
+        "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
+        "sourceId": "profit-close-2026-12",
+        "sourceSystem": "profit-close"
+      },
+      "stateBasis": [
+        "executionRecord.status=success 且没有候选凭证",
+        "本次没有可交付金额（如零金额或无可结转余额）"
+      ],
+      "summary": {
+        "balanced": true,
+        "profitAccountCode": "4103",
+        "profitNetChange": "0.00",
+        "totalCredit": "0.00",
+        "totalDebit": "0.00",
+        "trialBalanceBalanced": true,
+        "trialBalanceCredit": "0.00",
+        "trialBalanceDebit": "0.00"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    },
+    {
+      "actionIds": [
+        "EFS-ACT-04",
+        "EFS-ACT-05"
+      ],
+      "candidates": [],
+      "details": [
+        {
+          "amount": "0.00",
+          "detailId": "payroll:gross:dept-prod:PRODUCTION",
+          "rawAmount": "0.001",
+          "roundingDelta": "-0.001"
+        }
+      ],
+      "differences": [
+        {
+          "amount": "0.00",
+          "detailId": "payroll:gross:dept-prod:PRODUCTION",
+          "kind": "roundingDelta",
+          "note": "尾差只报告，不默认归属末行，也不生成补平科目。",
+          "rawAmount": "0.001",
+          "roundingDelta": "-0.001"
+        },
+        {
+          "code": "PAYROLL_ZERO_ACCRUAL",
+          "kind": "issue",
+          "message": "the confirmed summary produces no accrual amount at the policy scale",
+          "path": "/source/allocations",
+          "severity": "warning"
+        }
+      ],
+      "displayState": "待复核",
+      "entryPoint": "scripts/payroll_accrual.py",
+      "evidence": [
+        {
+          "role": "chart",
+          "sha256": "c423de50e89b9626cc2830848fa502a56338bc683efa4089e289ee8ac27a0dbf"
+        },
+        {
+          "role": "company",
+          "sha256": "3154dffb6b43e92f42085b50f5b783105b9b2575f38a8f5c5cd5edc36d0f0de6"
+        },
+        {
+          "role": "period",
+          "sha256": "882ea3bf2d6441349dbc642eb67e87bd793fa5a508da96720fafaddef9726d9e"
+        },
+        {
+          "role": "policy",
+          "sha256": "8d0c2490e1d40043baa26d953b77e25d98130a27a09feb3dfa1b2d967038f14d"
+        },
+        {
+          "role": "review",
+          "sha256": "7e5130e97eb8b648d503d31cc5bac29af5a9a7e559246b8f8d6423d843c1ced5"
+        },
+        {
+          "role": "source",
+          "sha256": "d39bf434215bb5f3ab5693c1181923b1f680a6cb8d5bf1ed836d7b74933c452d"
+        }
+      ],
+      "execution": {
+        "decision": "new",
+        "executionId": "00000000-0000-4000-8000-000000000209",
+        "finishedAt": "2026-12-31T10:00:00Z",
+        "inputSha256": "3eac10d84f252c93a91ef79712e197344cdc94cc2804e5625573a4e77f30e134",
+        "outputSha256": "77bfa3e41bd2019b09e4362ed1f5507f6f570e5fe7cb03df147e14efef339d16",
+        "startedAt": "2026-12-31T10:00:00Z",
+        "status": "warning"
+      },
+      "identity": {
+        "companyId": "demo-joint-01",
+        "currency": "CNY",
+        "ledgerId": "ledger-joint-001",
+        "periodId": "2026-12"
+      },
+      "label": "工资计提（量化到零待复核样例）",
+      "module": "payroll-accrual",
+      "moduleVersion": "1.0.0",
+      "objectId": "payroll-joint-2026-12-01",
+      "pending": [
+        {
+          "kind": "manual-review",
+          "message": "存在 warning、尾差或未决事项，须人工复核后才能推进。"
+        },
+        {
+          "candidateCount": 0,
+          "executionId": "00000000-0000-4000-8000-000000000209",
+          "hostEvidenceTemplate": "posting-evidence-template.md",
+          "kind": "external-confirmation",
+          "message": "候选凭证 status=candidate，尚未入账；须由外部复核并取得权威过账依据，本展示不构成入账、审核或结账。"
+        }
+      ],
+      "professionalStatus": null,
+      "rawFiles": [
+        {
+          "path": "raw/payroll-zero/result.json",
+          "role": "result",
+          "sha256": "55f906a5f1001a005a2b4e705f042c9d3edda748a8703bf687ed44bcbf11b89b",
+          "size": 2032
+        }
+      ],
+      "runId": "payroll-zero-2026-12",
+      "source": {
+        "businessId": "2bf1ad22476ecfd9805472bc40700641e98b509d4d47e0c34b55e4cef54d68a8",
+        "sourceId": "payroll-joint-2026-12-01",
+        "sourceSystem": "payroll-fixture"
+      },
+      "stateBasis": [
+        "executionRecord.status=warning",
+        "warning issues: PAYROLL_ZERO_ACCRUAL",
+        "存在非零 roundingDelta，需要复核"
+      ],
+      "summary": {
+        "candidateCount": 0,
+        "detailCount": 1,
+        "note": "本模块没有独立专业汇总证据；金额与状态以原始结果为准。"
+      },
+      "synthetic": false,
+      "syntheticNote": null
+    }
+  ],
+  "schemaVersion": "efs/delivery-pack/v1",
+  "scope": {
+    "modules": [
+      "fixed-asset-depreciation",
+      "generic-amortization",
+      "payroll-accrual",
+      "periodic-expense-accrual",
+      "profit-close"
+    ],
+    "note": "同一个虚构企业 / 账套 / 本位币 / 自然月下，五个入口各自独立运行；展示层不跨模块串联、不加总、不结转。",
+    "periodId": "2026-12",
+    "runCount": 8
+  },
+  "statusLegend": [
+    {
+      "definition": "引擎已按显式政策完成确定性计算并产出结果，但本次没有候选凭证需要交付（如金额为零或无可结转余额）；不代表已入账。",
+      "state": "已计算"
+    },
+    {
+      "definition": "执行成功但存在 warning、尾差（roundingDelta 非零）或未决事项；候选与明细不得直接交付，须人工复核。",
+      "state": "待复核"
+    },
+    {
+      "definition": "已生成 status=candidate 的候选凭证，等待外部复核与权威确认；候选不是正式凭证，也不是入账事实。",
+      "state": "已生成候选"
+    },
+    {
+      "definition": "仅由宿主在另行取得授权的独立权威来源确认后自行组织展示；离线转换与核对**永不**生成、核准或渲染该状态。",
+      "state": "已确认入账"
+    },
+    {
+      "definition": "引擎明确判定本期无需计提/无发生（如 not-started / not-scheduled / expired）且没有候选，无需外部确认。",
+      "state": "无需处理"
+    },
+    {
+      "definition": "存在 blocking 问题或 conflict/rejected 判定；候选必须为空，不能继续，须先解决阻断原因。",
+      "state": "阻断"
+    },
+    {
+      "definition": "当前安装包内没有该动作的可执行引擎（外部系统职责或尚未实现）；不得调用，也不得生成候选。",
+      "state": "不适用"
+    }
+  ],
+  "task": {
+    "baseline": "d10e88d023f177f0d5ec6aa19c12588cca7f334d",
+    "disclaimer": "全部企业、账套、科目、金额、来源编号、期间与人员均为虚构样例；本 manifest 与派生报告不是正式账簿事实。",
+    "scope": "五模块结果展示与交付（只读、不重算、不导入、不登账、不审核、不结账）",
+    "taskId": "01M9S3G61TC3R8PTK7WQ12S3HM",
+    "taskNumber": 10,
+    "title": "EFS-A03：标准输出与结果交付"
+  },
+  "tool": {
+    "mode": "display-only",
+    "name": "delivery_convert.py",
+    "postsOrImports": false,
+    "recomputesAmounts": false,
+    "version": "1.3.0"
+  }
+}

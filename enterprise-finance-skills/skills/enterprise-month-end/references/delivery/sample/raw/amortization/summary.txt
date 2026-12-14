@@ -1,0 +1,6 @@
+status=success
+decision=new
+businessId=9dd394940ab9fdb80ac4eaa49361058efe6a562aa1dcbbd335652a9a761a0c90
+executionId=00000000-0000-4000-8000-000000000202
+candidates=1
+snapshotDraft=yes
