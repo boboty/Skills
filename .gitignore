@@ -10,3 +10,4 @@ __pycache__/
 backups/
 库存进销存台账.xlsx
 *_备份.xlsx
+/.dsh-code-index
