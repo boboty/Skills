@@ -1,0 +1,14 @@
+{
+  "basis-bay-1": {
+    "kind": "basis",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "businessId": "276a3d27b2d458ee5bdb47eea10ed0397a768ed5d64a47ce1940573319583f38",
+    "asOf": "2026-12-31T10:00:00Z",
+    "validUntil": "2026-12-31T10:00:01Z",
+    "historyComplete": true,
+    "historyExecutions": [],
+    "financialStatus": "unposted",
+    "inTransit": false
+  }
+}

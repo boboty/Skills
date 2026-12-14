@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "efs/asset-ledger/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "fixed-asset-depreciation",
+  "assetId": "asset-cnc-001",
+  "revision": 1,
+  "assetName": "虚构数控铣床",
+  "usage": "production",
+  "depreciationPolicyId": "bay-straight-line",
+  "depreciationPolicyRevision": 1,
+  "originalCost": "120000.00",
+  "residualValue": "6000.00",
+  "usefulLifeMonths": 96,
+  "inServiceDate": "2026-11-20"
+}

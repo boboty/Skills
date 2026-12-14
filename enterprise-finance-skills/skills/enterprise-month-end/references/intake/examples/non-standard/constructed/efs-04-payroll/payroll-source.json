@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "efs/payroll-accrual-source/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "periodId": "2026-12",
+  "sourceSystem": "payroll-book",
+  "sourceId": "payroll-bay-2026-12",
+  "sourceRevision": 1,
+  "confirmationRef": {
+    "id": "payroll-bay-confirm-01",
+    "sha256": "5aa6841cf98532f11f57832bbc3e5a33f3302fa3b88a04cc16b21d5584290a5b"
+  },
+  "accountMapping": {
+    "revision": 1,
+    "chartId": "main",
+    "chartRevision": 1,
+    "wagePayableCode": "2201",
+    "socialInsurancePayableCode": "2202",
+    "housingFundPayableCode": "2203"
+  },
+  "allocations": [
+    {
+      "departmentId": "dept-admin",
+      "departmentName": "综合管理部",
+      "expenseNature": "ADMIN",
+      "expenseAccountCode": "5201",
+      "grossWages": "268000.00",
+      "employerSocialInsurance": "42880.00",
+      "employerHousingFund": "21440.00",
+      "personalSocialInsurance": "28140.00",
+      "personalHousingFund": "21440.00"
+    }
+  ]
+}

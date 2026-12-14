@@ -1,0 +1,15 @@
+{
+  "payroll-bay-confirm-01": {
+    "kind": "payroll-confirmation",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "businessId": "5ff737025f74b8f650b3579914e050c01e74c6ddb60b0133da9d0dd515815c6a",
+    "periodId": "2026-12",
+    "sourceSystem": "payroll-book",
+    "sourceId": "payroll-bay-2026-12",
+    "sourceRevision": 1,
+    "sourceContentSha256": "9df4235d67bb5ae20b2d065d7aa1874fbb72b90eb927d113674bfaeba97e1c9c",
+    "confirmedAt": "2026-12-31T09:00:00Z",
+    "confirmedBy": "虚构薪酬主管"
+  }
+}

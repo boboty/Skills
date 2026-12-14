@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "efs/accounting-period/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "periodId": "2026-12",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-31",
+  "status": "open"
+}

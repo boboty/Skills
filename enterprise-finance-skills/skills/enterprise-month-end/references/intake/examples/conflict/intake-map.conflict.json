@@ -1,0 +1,41 @@
+{
+  "documentKind": "efs-intake-map/conflict-fragment-v1",
+  "disclaimer": "虚构冲突示例的独立映射片段；不是 Schema、不是输入，引擎不读取。",
+  "caseId": "fictional-bay-conflict-2026-12",
+  "conflicts": [
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/usefulLifeMonths",
+      "class": "conflict",
+      "values": [
+        {"value": 96, "raw": "8 年", "locator": "source-a-财务卡片草稿.md「预计使用年限」"},
+        {"value": 120, "raw": "10 年", "locator": "source-b-设备验收登记单.md「预计使用年限」"}
+      ],
+      "decision": "不择一、不取平均值；阻断固定资产折旧，集中追问。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/residualValue",
+      "class": "conflict",
+      "values": [
+        {"value": "6000.00", "raw": "5%", "locator": "source-a-财务卡片草稿.md「预计净残值率」"},
+        {"value": "4800.00", "raw": "4%", "locator": "source-b-设备验收登记单.md「预计净残值率」"}
+      ],
+      "decision": "不择一、不按经验取值；阻断并追问。"
+    }
+  ],
+  "consistentFacts": [
+    {"field": "originalCost", "value": "120000.00", "locator": "两份资料一致"},
+    {"field": "inServiceDate", "value": "2026-11-20", "locator": "两份资料一致"},
+    {"field": "usage", "value": "production", "locator": "两份资料一致"}
+  ],
+  "openQuestions": [
+    {
+      "expectedField": "usefulLifeMonths / residualValue",
+      "status": "conflict",
+      "sources": ["source-a-财务卡片草稿.md", "source-b-设备验收登记单.md"],
+      "impact": "阻断固定资产折旧；不影响工资、摊销、周期计提、损益结转",
+      "required": true
+    }
+  ]
+}

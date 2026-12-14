@@ -1,0 +1,455 @@
+{
+  "documentKind": "efs-intake-map/example-v1",
+  "disclaimer": "这是一份虚构示例的独立映射，不是核心 Schema、不是输入契约、不是运行时配置；五个引擎都不会读取它。它只记录'某个结构化字段的值从哪来、属于哪类事实'，供复核与追问，不进入计算指纹。",
+  "caseId": "fictional-bay-2026-12",
+  "company": "虚构蓝湾智造有限公司",
+  "ledger": "ledger-bay-001",
+  "period": "2026-12",
+  "locatorFormat": "source/<文件名> §<小节>/<行标签>",
+  "classes": {
+    "user_fact": "用户/资料直接给出的事实，可直接采用",
+    "authorized_query": "向已授权权威来源（账套、科目表、期间、已确认基线/余额表）查询所得",
+    "confirmed_policy": "经确认的会计政策/口径，作为推导与映射依据",
+    "derivation": "在显式规则下由已知事实换算所得，可复算",
+    "inference": "推测，不得作为输入；只用于生成追问",
+    "missing": "资料未提供；不等于零，不默认补齐",
+    "conflict": "两处来源不一致；不得择一，须追问"
+  },
+  "facts": [
+    {
+      "module": "common",
+      "target": "*/workspace-binding.json#/companyId,ledgerId,currency",
+      "value": "demo-bay-01 / ledger-bay-001 / CNY",
+      "class": "authorized_query",
+      "locator": "workspace-binding.json（虚构外部工作区绑定；由虚构 ERP 账套设置导出并经财务确认，不是 source/ 资料）",
+      "note": "原始非标准资料未给出 companyId/ledgerId；该值只取自外部显式账套绑定，不得回指 source/01，也不由名称、路径或目录推导。"
+    },
+    {
+      "module": "common",
+      "target": "*/company.json#/name",
+      "value": "虚构蓝湾智造有限公司",
+      "class": "authorized_query",
+      "locator": "source/01-会计政策与核算口径.md §首部",
+      "note": "显示名与 source/01 §首部原文一致；仅显示，不进入计算指纹。"
+    },
+    {
+      "module": "common",
+      "target": "*/accounting-policy.json#/scale,/rounding",
+      "value": "2 / HALF_UP",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §首部「金额精度」",
+      "note": "精度与舍入由政策显式给出，引擎按此量化。"
+    },
+    {
+      "module": "common",
+      "target": "*/accounting-period.json#/status",
+      "value": "open",
+      "class": "authorized_query",
+      "locator": "source/01-会计政策与核算口径.md §首部「会计期间」",
+      "note": "关账期间不得生成候选；状态以系统为准。"
+    },
+    {
+      "module": "common",
+      "target": "*/chart-of-accounts.json#/accounts",
+      "value": "1001,1602,1702,2201,2202,2203,2241,4103,5101,5201,6001,6051,6401,6601,6602",
+      "class": "authorized_query",
+      "locator": "source/01-会计政策与核算口径.md §一/§三/§四/§五 + source/05 §科目分类",
+      "note": "科目存在、启用、可记账；映射科目不得由编码前缀推断属性。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/assetId",
+      "value": "asset-cnc-001",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「资产编号」",
+      "alias": "资产编号 / 设备编号",
+      "note": "稳定业务对象 ID，跨执行不变。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/assetName",
+      "value": "虚构数控铣床",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「设备名称」",
+      "note": "仅显示，不进入计算指纹。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/usage",
+      "value": "production",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「用途键」",
+      "note": "须在折旧政策 usageAccounts 中存在，否则阻断。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/originalCost",
+      "value": "120000.00",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「不含税原值」",
+      "alias": "原值 / 原价 / 购置原值 / 不含税价",
+      "note": "原值直接采用不含税金额；不采用价税合计 135,600.00，也不猜含税/不含税。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/residualValue",
+      "value": "6000.00",
+      "class": "derivation",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「预计净残值率」+ 备注",
+      "rule": "120,000.00 × 5% = 6,000.00（精确、两位小数，无尾差）",
+      "policyRef": "source/01-会计政策与核算口径.md §一「残值 5%」",
+      "note": "残值率由政策确认；不得把空白残值按零处理。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/usefulLifeMonths",
+      "value": "96",
+      "class": "derivation",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「预计使用年限」+ 备注",
+      "rule": "8 年 × 12 个月/年 = 96 个月",
+      "policyRef": "source/01-会计政策与核算口径.md §一",
+      "note": "年限→月数只做整数换算，不推测年限。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/inServiceDate",
+      "value": "2026-11-20",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「验收/投入使用」",
+      "note": "真实日历日；起算月份由政策决定。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/depreciation-policy.json#/depreciationMethod",
+      "value": "STRAIGHT_LINE",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §一「年限平均法」",
+      "note": "只支持直线法；其他方法明确阻断。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/depreciation-policy.json#/startRule",
+      "value": "MONTH_AFTER_IN_SERVICE",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §一「投入使用次月起」",
+      "note": "不得按自然月或经验默认。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/depreciation-policy.json#/endRule",
+      "value": "DISPOSAL_MONTH",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §一「处置当月仍计提」",
+      "note": "本资料无处置，止月规则仍按政策显式给出。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/depreciation-policy.json#/usageAccounts/0",
+      "value": "production → 5101 / 1602",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §一「折旧费用计入 5101…贷方 1602」",
+      "note": "用途→科目映射显式提供，不由科目编码推断。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/asset-ledger.json#/depreciationPolicyId,depreciationPolicyRevision",
+      "value": "bay-straight-line / 1",
+      "class": "confirmed_policy",
+      "locator": "source/02-固定资产与无形资产卡片.md §固定资产卡片「折旧政策引用」",
+      "note": "台账引用版本须与随附政策逐字一致。"
+    },
+    {
+      "module": "fixed-asset-depreciation",
+      "target": "efs-02-fixed-asset/opening-snapshot.json#/content",
+      "value": "monthsDepreciated=0, cumulative=0.00, startMonth=2026-12, lastMonth=2034-11",
+      "class": "authorized_query",
+      "locator": "外部确认的期初基线（虚构）",
+      "note": "期初由外部确认后显式传入；缺失即阻断，不解释为零。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/objectId",
+      "value": "intangible-bay-001",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §无形资产卡片「对象编号」",
+      "note": "稳定业务对象 ID。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/category",
+      "value": "INTANGIBLE_ASSET",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §二 + source/02 §无形资产卡片「软件著作权」",
+      "note": "两类可摊销对象之一；类别变化即阻断。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/originalAmount",
+      "value": "72000.00",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §无形资产卡片「原值」",
+      "note": "原值直接给出，不换算、不拆分。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/residualValue",
+      "value": "0.00",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §无形资产卡片「残值：无（0.00 元）」",
+      "note": "显式写零才取零；若空白则属 missing，不得按零处理。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/termMonths",
+      "value": "24",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §无形资产卡片「摊销期限」",
+      "note": "期限月数直接给出。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-ledger.json#/inServiceDate",
+      "value": "2026-11-20",
+      "class": "user_fact",
+      "locator": "source/02-固定资产与无形资产卡片.md §无形资产卡片「启用日期」",
+      "note": "启用次月起摊，首期 2026-12。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-policy.json#/startRule,/endRule",
+      "value": "MONTH_AFTER_IN_SERVICE / MATURITY_MONTH",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §二 + source/02 备注「到期月 2028-11」",
+      "note": "起算与到期规则显式确认。"
+    },
+    {
+      "module": "generic-amortization",
+      "target": "efs-03-amortization/amortization-policy.json#/usageAccounts/0",
+      "value": "operations → 6602 / 1702",
+      "class": "confirmed_policy",
+      "locator": "source/01-会计政策与核算口径.md §二",
+      "note": "摊销费用与累计摊销科目显式映射。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/grossWages",
+      "value": "268000.00",
+      "class": "user_fact",
+      "locator": "source/03-2026年12月工资汇总.md §表格「应发工资合计」",
+      "alias": "应发合计 / 工资总额 / 应付工资",
+      "note": "只采用应发；不采用实发 218,420.00，也不做税后反推。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/employerSocialInsurance",
+      "value": "42880.00",
+      "class": "user_fact",
+      "locator": "source/03-2026年12月工资汇总.md §表格「单位承担社保」",
+      "note": "单位承担进入费用与应付款。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/employerHousingFund",
+      "value": "21440.00",
+      "class": "user_fact",
+      "locator": "source/03-2026年12月工资汇总.md §表格「单位承担公积金」",
+      "note": "同上。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/personalSocialInsurance",
+      "value": "28140.00",
+      "class": "user_fact",
+      "locator": "source/03-2026年12月工资汇总.md §表格「个人承担社保」",
+      "note": "个人承担只在明细呈现，不生成候选、不进费用。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/personalHousingFund",
+      "value": "21440.00",
+      "class": "user_fact",
+      "locator": "source/03-2026年12月工资汇总.md §表格「个人承担公积金」",
+      "note": "同上。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/allocations/0/departmentId,expenseNature,expenseAccountCode",
+      "value": "dept-admin / ADMIN / 5201",
+      "class": "confirmed_policy",
+      "locator": "source/03 §部门与科目 + source/01 §三",
+      "note": "单部门费用科目由政策确认；不由部门名猜测。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/accountMapping",
+      "value": "2201 / 2202 / 2203, chart main rev 1",
+      "class": "confirmed_policy",
+      "locator": "source/03 §应付款科目 + source/01 §三",
+      "note": "三个应付款科目互不相同，且不等于费用科目。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-source.json#/sourceSystem,sourceId,sourceRevision",
+      "value": "payroll-book / payroll-bay-2026-12 / 1",
+      "class": "user_fact",
+      "locator": "source/03 §来源系统/来源批次/版本",
+      "note": "稳定业务批次编号由外部提供，不按文件名或时间补造。"
+    },
+    {
+      "module": "payroll-accrual",
+      "target": "efs-04-payroll/payroll-evidence.json#/payroll-bay-confirm-01",
+      "value": "confirmedAt=2026-12-31T09:00:00Z, confirmedBy=虚构薪酬主管",
+      "class": "authorized_query",
+      "locator": "source/03 §外部确认",
+      "note": "外部确认与候选生成是两个独立事实；确认摘要由来源内容摘要派生。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/itemId",
+      "value": "expense-bay-rent",
+      "class": "user_fact",
+      "locator": "source/04-办公场地租赁合同摘要.md「事项编号」",
+      "note": "稳定费用事项 ID。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/startPeriod,endPeriod",
+      "value": "2026-01 / 2026-12",
+      "class": "user_fact",
+      "locator": "source/04 §租赁期间",
+      "note": "闭区间；12 月为最后一个月。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/frequency",
+      "value": "MONTHLY",
+      "class": "derivation",
+      "locator": "source/04 §分摊 + source/01 §四",
+      "rule": "合同按季支付，但政策要求按自然月直线分摊，故发生频率取 MONTHLY",
+      "policyRef": "source/01-会计政策与核算口径.md §四",
+      "note": "若政策不允许按月分摊，应追问而不是自行选择频率。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/amountPerOccurrence",
+      "value": "3000.00",
+      "class": "derivation",
+      "locator": "source/04 §分摊「每月 3,000.00」",
+      "rule": "36,000.00 ÷ 12 = 3,000.00（材料已直接写出月额，复算一致）",
+      "note": "季度 9,000.00 × 4 = 年 36,000.00，可互相还原。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/expenseAccountCode,accrualAccountCode",
+      "value": "6602 / 2241",
+      "class": "confirmed_policy",
+      "locator": "source/04 §费用科目与贷方 + source/01 §四",
+      "note": "费用与计提科目必须不同。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/periodic-accrual-item.json#/reversalPolicy",
+      "value": "NONE",
+      "class": "confirmed_policy",
+      "locator": "source/04「反转政策：不自动反转」",
+      "note": "模块从不自动反转；AUTO_NEXT_PERIOD 明确阻断。"
+    },
+    {
+      "module": "periodic-expense-accrual",
+      "target": "efs-05-periodic/opening-snapshot.json#/content/occurrencesDone,cumulativeAccrued",
+      "value": "11 / 33000.00",
+      "class": "derivation",
+      "locator": "外部确认的期初基线（虚构）",
+      "rule": "截至 2026-11 已发生 11 次 × 3,000.00 = 33,000.00",
+      "note": "期初基线由外部确认；数字须与计划自洽。"
+    },
+    {
+      "module": "profit-close",
+      "target": "efs-06-profit-close/bundle.json#/source/balances",
+      "value": "7 行，借贷各 850,000.00",
+      "class": "user_fact",
+      "locator": "source/05-2026年12月调整后余额表.md §表格",
+      "note": "方向「借/贷」规范化为 debit/credit，千分位去除；余额表须平衡且已确认。"
+    },
+    {
+      "module": "profit-close",
+      "target": "efs-06-profit-close/bundle.json#/source/sourceId",
+      "value": "profit-close-2026-12",
+      "class": "derivation",
+      "locator": "source/05 §备注",
+      "rule": "固定期间稳定编号 profit-close-<periodId>；导出批次号不作来源编号",
+      "note": "导出批次 tb-bay-2026-12 只进入 export 证据。"
+    },
+    {
+      "module": "profit-close",
+      "target": "efs-06-profit-close/bundle.json#/source/trialBalanceSha256",
+      "value": "余额表规范化后的规范摘要",
+      "class": "derivation",
+      "locator": "source/05 §表格",
+      "rule": "对 balances 规范化对象做规范 JSON 的 SHA-256",
+      "note": "摘要用于证明消费的是同一张已确认余额表。"
+    },
+    {
+      "module": "profit-close",
+      "target": "efs-06-profit-close/bundle.json#/classification",
+      "value": "收入两科目、费用三科目、资产负债表两科目；异常方向按政策",
+      "class": "confirmed_policy",
+      "locator": "source/05 §科目分类 + source/01 §五",
+      "note": "科目分类是显式资源，不由科目编码前缀推断。"
+    },
+    {
+      "module": "profit-close",
+      "target": "efs-06-profit-close/bundle.json#/source/confirmation",
+      "value": "confirmed=true, external=true, confirmedAt=2026-12-31T09:00:00Z",
+      "class": "authorized_query",
+      "locator": "source/05 §状态",
+      "note": "只消费外部已确认的调整后余额表；未确认不得结转。"
+    }
+  ],
+  "notAdopted": [
+    {
+      "fact": "实发工资合计 218,420.00",
+      "class": "user_fact",
+      "locator": "source/03 §表格「实发工资合计」",
+      "reason": "实发含个人代扣，不是应发；只作核对，不进入工资计提费用或候选。"
+    },
+    {
+      "fact": "价税合计 135,600.00 与增值税 15,600.00",
+      "class": "user_fact",
+      "locator": "source/02 §固定资产卡片",
+      "reason": "原值字段只取不含税原值；不把价税合计当原值，也不自行拆分税额。"
+    },
+    {
+      "fact": "导出批次 tb-bay-2026-12",
+      "class": "user_fact",
+      "locator": "source/05 §来源系统",
+      "reason": "批次号不是业务来源编号；来源编号按期间稳定规则生成。"
+    },
+    {
+      "fact": "月折旧额 / 月摊销额（空白）",
+      "class": "missing",
+      "locator": "source/02 §卡片「月折旧额：＿＿」",
+      "reason": "资料未提供，不是零；由引擎按政策计算，不属输入字段。"
+    },
+    {
+      "fact": "存放地点（空白）",
+      "class": "missing",
+      "locator": "source/02 §固定资产卡片「存放地点」",
+      "reason": "可选显示信息，不影响金额与身份，不阻断。"
+    },
+    {
+      "fact": "约 26.8 万元",
+      "class": "user_fact",
+      "locator": "source/03 §表格说明",
+      "reason": "近似表述；采用同表精确值 268,000.00，避免二次取整。"
+    }
+  ],
+  "openQuestions": [
+    {
+      "class": "inference",
+      "statement": "推测：12 月可能还有未列入卡片的设备。",
+      "locator": "source/02 §备注（资料未列示）",
+      "decision": "不采用，不据此构造任何输入；仅在用户要求完整资产盘点时另行询问。"
+    }
+  ]
+}

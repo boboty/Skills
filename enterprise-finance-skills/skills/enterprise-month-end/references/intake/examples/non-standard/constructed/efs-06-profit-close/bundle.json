@@ -1,0 +1,280 @@
+{
+  "binding": {
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "currency": "CNY"
+  },
+  "company": {
+    "schemaVersion": "efs/company/v1",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "name": "虚构蓝湾智造有限公司",
+    "currency": "CNY"
+  },
+  "policy": {
+    "schemaVersion": "efs/accounting-policy/v1",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "policyId": "bay-local",
+    "revision": 1,
+    "validFrom": "2020-01-01",
+    "validTo": "2035-12-31",
+    "scale": 2,
+    "rounding": "HALF_UP"
+  },
+  "chart": {
+    "schemaVersion": "efs/chart-of-accounts/v1",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "chartId": "main",
+    "revision": 1,
+    "periodId": "2026-12",
+    "accounts": [
+      {
+        "code": "1001",
+        "name": "库存现金",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "1602",
+        "name": "累计折旧",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "1702",
+        "name": "累计摊销",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "2201",
+        "name": "应付职工薪酬-工资",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "2202",
+        "name": "应付职工薪酬-社会保险费",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "2203",
+        "name": "应付职工薪酬-住房公积金",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "2241",
+        "name": "其他应付款-计提费用",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "4103",
+        "name": "本年利润",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "5101",
+        "name": "制造费用",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "5201",
+        "name": "管理费用",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6001",
+        "name": "主营业务收入",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6051",
+        "name": "其他业务收入",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6401",
+        "name": "主营业务成本",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6601",
+        "name": "销售费用",
+        "enabled": true,
+        "postable": true
+      },
+      {
+        "code": "6602",
+        "name": "管理费用-折旧摊销",
+        "enabled": true,
+        "postable": true
+      }
+    ]
+  },
+  "period": {
+    "schemaVersion": "efs/accounting-period/v1",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "periodId": "2026-12",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "status": "open"
+  },
+  "source": {
+    "schemaVersion": "efs/profit-close-source/v2",
+    "materialKind": "confirmed-adjusted-trial-balance",
+    "origin": "external",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "periodId": "2026-12",
+    "sourceSystem": "profit-close",
+    "sourceId": "profit-close-2026-12",
+    "export": {
+      "sourceSystem": "demo-gl",
+      "sourceId": "tb-bay-2026-12",
+      "exportedAt": "2026-12-31T08:00:00Z"
+    },
+    "chartId": "main",
+    "chartRevision": 1,
+    "trialBalanceSha256": "4514f89f91cc84e39653cf04569afe624ad6ec345e79ec57ef3528e3914e2c8a",
+    "confirmation": {
+      "kind": "external-confirmation",
+      "confirmed": true,
+      "external": true,
+      "confirmedAt": "2026-12-31T09:00:00Z",
+      "basisId": "pc-confirm-bay-2026-12"
+    },
+    "classificationRef": {
+      "id": "profit-close-bay-main-2026-12-r1",
+      "sha256": "6dc7d121fee532b1661cbe1d9123b1e735df9263bdcec74fd7916d0c3aa74160"
+    },
+    "balances": [
+      {
+        "accountCode": "1001",
+        "side": "debit",
+        "amount": "200000.00"
+      },
+      {
+        "accountCode": "4103",
+        "side": "credit",
+        "amount": "30000.00"
+      },
+      {
+        "accountCode": "6001",
+        "side": "credit",
+        "amount": "800000.00"
+      },
+      {
+        "accountCode": "6051",
+        "side": "credit",
+        "amount": "20000.00"
+      },
+      {
+        "accountCode": "6401",
+        "side": "debit",
+        "amount": "500000.00"
+      },
+      {
+        "accountCode": "6601",
+        "side": "debit",
+        "amount": "60000.00"
+      },
+      {
+        "accountCode": "6602",
+        "side": "debit",
+        "amount": "90000.00"
+      }
+    ]
+  },
+  "classification": {
+    "schemaVersion": "efs/profit-close-classification/v1",
+    "classificationId": "profit-close-bay-main-2026-12-r1",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "chartId": "main",
+    "chartRevision": 1,
+    "periodId": "2026-12",
+    "profitAccountCode": "4103",
+    "accounts": [
+      {
+        "code": "1001",
+        "classification": "balanceSheet"
+      },
+      {
+        "code": "4103",
+        "classification": "balanceSheet"
+      },
+      {
+        "code": "6001",
+        "classification": "revenue",
+        "normalDirection": "credit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6051",
+        "classification": "revenue",
+        "normalDirection": "credit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6401",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "block"
+      },
+      {
+        "code": "6601",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "mirror"
+      },
+      {
+        "code": "6602",
+        "classification": "expense",
+        "normalDirection": "debit",
+        "abnormalDirection": "block"
+      }
+    ]
+  },
+  "review": {
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "businessId": "84245a798fe2edbb0f6bebf2cddcf9007cd81a89c5aa9d855d2235334303d082",
+    "asOf": "2026-12-31T10:00:00Z",
+    "validUntil": "2026-12-31T10:00:01Z",
+    "basisRef": {
+      "id": "pc-basis-bay-1",
+      "sha256": "867ce86695506dd17ebcf2c64c1657bf68ac558b95b3a1dcbf78e477b99f3b34"
+    },
+    "historyComplete": true,
+    "historyExecutions": [],
+    "financialStatus": "unposted",
+    "withdrawals": []
+  },
+  "reviewEvidence": {
+    "pc-basis-bay-1": {
+      "kind": "basis",
+      "companyId": "demo-bay-01",
+      "ledgerId": "ledger-bay-001",
+      "businessId": "84245a798fe2edbb0f6bebf2cddcf9007cd81a89c5aa9d855d2235334303d082",
+      "asOf": "2026-12-31T10:00:00Z",
+      "validUntil": "2026-12-31T10:00:01Z",
+      "historyComplete": true,
+      "historyExecutions": [],
+      "financialStatus": "unposted",
+      "inTransit": false
+    }
+  },
+  "history": []
+}

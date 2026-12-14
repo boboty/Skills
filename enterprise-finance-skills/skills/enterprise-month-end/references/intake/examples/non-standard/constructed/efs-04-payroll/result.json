@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "efs/month-end-result/v1",
+  "details": [
+    {
+      "detailId": "payroll:gross:dept-admin:ADMIN",
+      "rawAmount": "268000.00",
+      "amount": "268000.00",
+      "roundingDelta": "0",
+      "slot": "wages"
+    },
+    {
+      "detailId": "payroll:employer-si:dept-admin:ADMIN",
+      "rawAmount": "42880.00",
+      "amount": "42880.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:employer-hf:dept-admin:ADMIN",
+      "rawAmount": "21440.00",
+      "amount": "21440.00",
+      "roundingDelta": "0",
+      "slot": "employer"
+    },
+    {
+      "detailId": "payroll:personal-si:dept-admin:ADMIN",
+      "rawAmount": "28140.00",
+      "amount": "28140.00",
+      "roundingDelta": "0"
+    },
+    {
+      "detailId": "payroll:personal-hf:dept-admin:ADMIN",
+      "rawAmount": "21440.00",
+      "amount": "21440.00",
+      "roundingDelta": "0"
+    }
+  ],
+  "candidateVouchers": [
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-bay-01",
+      "ledgerId": "ledger-bay-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-book",
+      "sourceId": "payroll-bay-2026-12",
+      "businessId": "5ff737025f74b8f650b3579914e050c01e74c6ddb60b0133da9d0dd515815c6a",
+      "executionId": "00000000-0000-4000-8000-000000000204",
+      "slot": "wages",
+      "voucherId": "00000000-0000-4000-8000-000000000204/wages",
+      "summary": "工资计提",
+      "entries": [
+        {
+          "accountCode": "5201",
+          "side": "debit",
+          "amount": "268000.00"
+        },
+        {
+          "accountCode": "2201",
+          "side": "credit",
+          "amount": "268000.00"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "efs/voucher/v1",
+      "status": "candidate",
+      "companyId": "demo-bay-01",
+      "ledgerId": "ledger-bay-001",
+      "periodId": "2026-12",
+      "date": "2026-12-31",
+      "currency": "CNY",
+      "module": "payroll-accrual",
+      "sourceSystem": "payroll-book",
+      "sourceId": "payroll-bay-2026-12",
+      "businessId": "5ff737025f74b8f650b3579914e050c01e74c6ddb60b0133da9d0dd515815c6a",
+      "executionId": "00000000-0000-4000-8000-000000000204",
+      "slot": "employer",
+      "voucherId": "00000000-0000-4000-8000-000000000204/employer",
+      "summary": "单位承担社保公积金计提",
+      "entries": [
+        {
+          "accountCode": "5201",
+          "side": "debit",
+          "amount": "64320.00"
+        },
+        {
+          "accountCode": "2202",
+          "side": "credit",
+          "amount": "42880.00"
+        },
+        {
+          "accountCode": "2203",
+          "side": "credit",
+          "amount": "21440.00"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "executionRecord": {
+    "schemaVersion": "efs/execution-record/v1",
+    "executionId": "00000000-0000-4000-8000-000000000204",
+    "companyId": "demo-bay-01",
+    "ledgerId": "ledger-bay-001",
+    "periodId": "2026-12",
+    "module": "payroll-accrual",
+    "moduleVersion": "1.0.0",
+    "sourceSystem": "payroll-book",
+    "sourceId": "payroll-bay-2026-12",
+    "businessId": "5ff737025f74b8f650b3579914e050c01e74c6ddb60b0133da9d0dd515815c6a",
+    "inputSha256": "99b5677985eb633993ea3e611132731476991979caaada9e5b57c455828ffc9a",
+    "outputSha256": "780740631df9a5e4d9434c0eebbfdd116d94684015c0267c3b6df161290ee777",
+    "startedAt": "2026-12-31T10:00:00Z",
+    "finishedAt": "2026-12-31T10:00:00Z",
+    "status": "success",
+    "decision": "new",
+    "evidence": [
+      {
+        "role": "chart",
+        "sha256": "11c7890b0c47036afa48c3d1ae9b654aa22a49867eeae57582800c90e7ab7aa8"
+      },
+      {
+        "role": "company",
+        "sha256": "97216d4f5efb993a65cb0946fdb06fb9702b0dce53495553039f1c21ae14c44a"
+      },
+      {
+        "role": "period",
+        "sha256": "35a491de8058b11a98b15cf4f613fd8f0832ca0d7e6b702bdc61dfb59f52d197"
+      },
+      {
+        "role": "policy",
+        "sha256": "437df66a203db042ba5239b910bbfa5de22f1286ac88a78051828fab434bdebc"
+      },
+      {
+        "role": "review",
+        "sha256": "458d351f691568146d9872f7e682dc8baa4d07e5275ce215c42e359c16a35f81"
+      },
+      {
+        "role": "source",
+        "sha256": "1fd4cb451194ea4f37a58853f5e862f02660070ef335553ab05a92d7f05f4447"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "efs/month-end-snapshot/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "fixed-asset-depreciation",
+  "objectId": "asset-cnc-001",
+  "periodId": "2026-11",
+  "version": 1,
+  "kind": "opening",
+  "status": "confirmed",
+  "moduleVersion": "1.0.0",
+  "executionId": null,
+  "previousSha256": null,
+  "supersedes": null,
+  "basisRef": {
+    "id": "opening-bay-2026-11",
+    "sha256": "79ff42efaed0ec3390ef91758c3acdbe0938bff28169142eeb535c98be127c9b"
+  },
+  "content": {
+    "assetId": "asset-cnc-001",
+    "originalCost": "120000.00",
+    "residualValue": "6000.00",
+    "depreciableBase": "114000.00",
+    "usefulLifeMonths": 96,
+    "monthsDepreciated": 0,
+    "cumulativeDepreciation": "0.00",
+    "remainingMonths": 96,
+    "netBookValue": "120000.00",
+    "startMonth": "2026-12",
+    "lastDepreciationMonth": "2034-11"
+  }
+}

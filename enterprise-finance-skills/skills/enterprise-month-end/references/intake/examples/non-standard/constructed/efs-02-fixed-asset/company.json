@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "efs/company/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "name": "虚构蓝湾智造有限公司",
+  "currency": "CNY"
+}

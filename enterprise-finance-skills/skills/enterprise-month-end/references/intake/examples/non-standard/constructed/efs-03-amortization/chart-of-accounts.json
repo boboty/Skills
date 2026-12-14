@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "efs/chart-of-accounts/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "chartId": "main",
+  "revision": 1,
+  "periodId": "2026-12",
+  "accounts": [
+    {
+      "code": "1001",
+      "name": "库存现金",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "1602",
+      "name": "累计折旧",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "1702",
+      "name": "累计摊销",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2201",
+      "name": "应付职工薪酬-工资",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2202",
+      "name": "应付职工薪酬-社会保险费",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2203",
+      "name": "应付职工薪酬-住房公积金",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "2241",
+      "name": "其他应付款-计提费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "4103",
+      "name": "本年利润",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5101",
+      "name": "制造费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "5201",
+      "name": "管理费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "6001",
+      "name": "主营业务收入",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "6051",
+      "name": "其他业务收入",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "6401",
+      "name": "主营业务成本",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "6601",
+      "name": "销售费用",
+      "enabled": true,
+      "postable": true
+    },
+    {
+      "code": "6602",
+      "name": "管理费用-折旧摊销",
+      "enabled": true,
+      "postable": true
+    }
+  ]
+}

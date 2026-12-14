@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "efs/amortization-ledger/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "generic-amortization",
+  "objectId": "intangible-bay-001",
+  "revision": 1,
+  "objectName": "虚构排版软件著作权",
+  "category": "INTANGIBLE_ASSET",
+  "usage": "operations",
+  "amortizationPolicyId": "bay-straight-line",
+  "amortizationPolicyRevision": 1,
+  "originalAmount": "72000.00",
+  "residualValue": "0.00",
+  "termMonths": 24,
+  "inServiceDate": "2026-11-20"
+}

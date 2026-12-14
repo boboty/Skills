@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "efs/periodic-accrual-item/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "periodic-expense-accrual",
+  "itemId": "expense-bay-rent",
+  "revision": 1,
+  "expenseScope": "虚构办公场地月度租金",
+  "nature": "ACCRUAL",
+  "startPeriod": "2026-01",
+  "endPeriod": "2026-12",
+  "frequency": "MONTHLY",
+  "amountPerOccurrence": "3000.00",
+  "expenseAccountCode": "6602",
+  "accrualAccountCode": "2241",
+  "reversalPolicy": "NONE",
+  "policyId": "bay-periodic",
+  "policyRevision": 1
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "efs/accounting-policy/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "policyId": "bay-local",
+  "revision": 1,
+  "validFrom": "2020-01-01",
+  "validTo": "2035-12-31",
+  "scale": 2,
+  "rounding": "HALF_UP"
+}

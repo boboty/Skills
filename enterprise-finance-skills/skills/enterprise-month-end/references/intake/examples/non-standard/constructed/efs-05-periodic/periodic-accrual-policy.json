@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "efs/periodic-accrual-policy/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "periodic-expense-accrual",
+  "policyId": "bay-periodic",
+  "revision": 1,
+  "supportedFrequencies": [
+    "MONTHLY",
+    "QUARTERLY",
+    "SEMIANNUAL",
+    "ANNUAL"
+  ],
+  "supportedNatures": [
+    "ACCRUAL"
+  ],
+  "supportedReversalPolicies": [
+    "NONE",
+    "MANUAL_ONLY"
+  ]
+}

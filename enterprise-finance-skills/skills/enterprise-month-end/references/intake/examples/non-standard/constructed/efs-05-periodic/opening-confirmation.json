@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "efs/snapshot-confirmation/v1",
+  "id": "opening-bay-2026-11",
+  "kind": "opening-baseline",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "periodic-expense-accrual",
+  "objectId": "expense-bay-rent",
+  "periodId": "2026-11",
+  "contentSha256": "a4b422a22443ff32e3d588c4a571b26070ce2f00bc83e0d2a20a9fe1edbd8dd6",
+  "confirmedAt": "2026-11-30T23:59:59Z"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "efs/snapshot-confirmation/v1",
+  "id": "opening-bay-2026-11",
+  "kind": "opening-baseline",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "generic-amortization",
+  "objectId": "intangible-bay-001",
+  "periodId": "2026-11",
+  "contentSha256": "81566d5e0c638d6d69b5d23b3f7b1bdab2eb0f4dca1028fe43de58d6c68e0628",
+  "confirmedAt": "2026-11-30T23:59:59Z"
+}

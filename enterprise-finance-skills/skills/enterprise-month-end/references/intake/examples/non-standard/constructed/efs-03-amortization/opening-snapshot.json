@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "efs/month-end-snapshot/v1",
+  "companyId": "demo-bay-01",
+  "ledgerId": "ledger-bay-001",
+  "currency": "CNY",
+  "module": "generic-amortization",
+  "objectId": "intangible-bay-001",
+  "periodId": "2026-11",
+  "version": 1,
+  "kind": "opening",
+  "status": "confirmed",
+  "moduleVersion": "1.0.0",
+  "executionId": null,
+  "previousSha256": null,
+  "supersedes": null,
+  "basisRef": {
+    "id": "opening-bay-2026-11",
+    "sha256": "a66ea937b8f8ed5710102cd48acc9dc39aca59ec09d0060dcf09486505320ed0"
+  },
+  "content": {
+    "objectId": "intangible-bay-001",
+    "category": "INTANGIBLE_ASSET",
+    "originalAmount": "72000.00",
+    "residualValue": "0.00",
+    "amortizableBase": "72000.00",
+    "termMonths": 24,
+    "monthsAmortized": 0,
+    "cumulativeAmortization": "0.00",
+    "remainingMonths": 24,
+    "netCarryingAmount": "72000.00",
+    "startMonth": "2026-12",
+    "lastAmortizationMonth": "2028-11"
+  }
+}
