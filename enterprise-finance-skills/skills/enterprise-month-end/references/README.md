@@ -7,7 +7,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| **`batch-basis-and-depreciation.md`** | **固定资产默认入口**：`basis` / `depreciate` 命令、批量 JSON 字段、七项业务口径、原表“已计提期限”换算、账套记忆与建议凭证 |
+| **`batch-basis-and-depreciation.md`** | **固定资产默认入口**：首次导入 1 次 `depreciate --input --save-basis`；次月 `depreciate --state`；新增/变更 `basis`；批量 JSON 字段、七项业务口径、原表“已计提期限”换算与建议凭证 |
 | `asset-ledger.md` | 单资产台账字段、约束与部门口径（底层单资产链路） |
 | `depreciation-policy.md` | 折旧政策（方法、起止月规则、用途→科目映射） |
 | `input-templates/asset-ledger.json` | 单资产输入模板（底层链路；批量入口用一份批量 JSON） |

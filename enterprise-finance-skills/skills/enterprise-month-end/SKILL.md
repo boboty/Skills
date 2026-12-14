@@ -1,6 +1,6 @@
 ---
 name: enterprise-month-end
-description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-04 工资计提 / EFS-05 周期费用计提 / EFS-06 损益结转，五个独立入口）。固定资产默认走“账套记忆（basis）+ 月度批量折旧与建议凭证（depreciate）”：宿主按原始工作簿提取一份批量 JSON、一次调用即可完成首次导入、新增/变更与每月折旧。程序只生成候选凭证与月末快照，绝不自动标记已入账；真实资料仅限授权环境使用，且不得进入 Git、公开包或公共夹具。
+description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-04 工资计提 / EFS-05 周期费用计提 / EFS-06 损益结转，五个独立入口）。固定资产默认走“首次导入一次 depreciate --input --save-basis（记住依据+算折旧+建议凭证+外部复核）、次月一次 depreciate --state、新增/变更用 basis”的批量路径；宿主按原始工作簿提取一份批量 JSON，不拆单、不先 basis init、不读源码、不手算或核对内部字段/摘要。程序只生成候选凭证与月末快照，绝不自动标记已入账；真实资料仅限授权环境使用，且不得进入 Git、公开包或公共夹具。
 ---
 
 # 企业月末处理 Skill（enterprise-month-end）
@@ -10,8 +10,9 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
 工作流、自动过账、自动关账或自动检查。结果只读交付由 `references/delivery/`（EFS-A03）
 提供：它消费入口真实输出，**不重算金额、不导入、不登账、不结账**。
 
-- **默认产品路径（固定资产）**：首次导入或新增/变更资产 → `basis`；每月批量折旧、
-  汇总与建议凭证 → `depreciate`。详见
+- **默认产品路径（固定资产）**：首次导入 → 1 次 `depreciate --input --save-basis`
+  （记住依据 + 算折旧 + 建议凭证 + 外部复核）；次月 → 1 次 `depreciate --state`；
+  新增/变更 → `basis --action add|update`。详见
   [`references/batch-basis-and-depreciation.md`](references/batch-basis-and-depreciation.md)。
 - **旧版单资产 `run / verify / publish`** 属底层兼容能力，签名与退出码保持不变，
   普通月度批量折旧**不需要**它。
@@ -24,13 +25,27 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
 ```text
 原始工作簿（Excel/系统导出/中文表格/自然语言清单）
   → 宿主识别企业/账套/期间/政策，提取事实
-  → 构造 1 份批量 JSON（1 项资产即长度 1 的数组）
-  → 1 次调用 basis（记住依据）和/或 depreciate（算折旧+建议凭证）
+  → 构造 1 份批量 JSON（1 项资产即长度 1 的数组；原表“本月折旧”填入
+    externalCurrentDepreciation，供当次外部复核）
+  → 1 次调用 depreciate --input batch.json --save-basis
+    （记住依据 + 算当月折旧 + 建议凭证 + 外部复核，一次完成）
   → 按程序实际结果交付：明细、汇总、建议凭证、差异与异常
 ```
 
+- **首次清单只走这一条路径、恰好 1 次业务调用**：
+  `depreciate --period <YYYY-MM> --input batch.json --save-basis --state <state_root> --out <out_dir>`。
+  它同时保存该账套依据、计算当月折旧、输出建议凭证；输入带
+  `externalCurrentDepreciation` 时一并输出外部复核。
+- **不要先 `basis init`，不要拆成“basis + depreciate”两步**：外部复核只随当次
+  `--input` 输入比较，拆两步会丢掉当次 `externalComparison`。
+- **不另复算、不核摘要**：直接使用程序输出；不要另写脚本重算金额，也不要
+  `shasum` / `sha256sum` / `hashlib` 计算或核对任何摘要。
 - **一次一份批量 JSON、一次调用**：不要把 5 项资产拆成 5 次单资产调用，也不要要求
   用户按模板重写原表。
+- **次月及以后**：同一 `--state` + `--company` + `--ledger` 只需
+  `depreciate --period <下月> --state ...`，不重传清单；**已存账套的新增/变更**仍用
+  `basis --action add|update`。
+- **只建档不计算 / 分步排错**才用 `basis --action init`；这是次级用法，不是首次主路径。
 - **只用文档字段**：内部标识、`businessId`、`contentSha256`、`startMonth` 等由程序
   生成；宿主**不读 `scripts/*.py` 源码、不手算任何内部字段或哈希**。
 - **不伪造治理输入**：普通月度批量折旧不进入审计治理流，不需要伪造 `review.json`、
@@ -40,9 +55,9 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
 
 ## 2. 最小可运行示例
 
-`basis` 与 `depreciate --input` 使用同一份 `efs/asset-basis/v1` 批量 JSON；必填
-`schemaVersion`、`companyId`、`ledgerId`、`currency`、`periodId`、`assets`，`init`
-另需 `policy`。
+`depreciate --input` 与 `basis` 使用同一份 `efs/asset-basis/v1` 批量 JSON；首次导入
+（`init` / `--save-basis`）必须含 `schemaVersion`、`companyId`、`ledgerId`、
+`currency`、`periodId`、`policy`、`assets`。
 
 ```json
 {
@@ -72,44 +87,63 @@ description: 企业月末处理技能包（EFS-02 折旧 / EFS-03 摊销 / EFS-0
       "monthsBasis": "CLOSING",
       "monthsPeriod": "2026-11",
       "baselineCumulativeDepreciation": "2216.69",
-      "baselineSource": "book_confirmed"
+      "baselineSource": "book_confirmed",
+      "externalCurrentDepreciation": "316.66"
     }
   ]
 }
 ```
 
 ```sh
-# 首次导入：记住账套依据（init）
-python3 -I -B -S <skill>/scripts/enterprise_month_end.py basis \
-    --action init --state <state_root> --input batch.json
-
-# 当月折旧 + 建议凭证（1 次调用）
+# ① 首次导入（唯一主路径，1 次调用）：记住依据 + 算当月折旧 + 建议凭证 + 外部复核
 python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
-    --period 2026-11 --state <state_root> \
-    --company demo-01 --ledger ledger-001 --out <out_dir>
+    --period 2026-11 --input batch.json --save-basis \
+    --state <state_root> --out <out_dir>
 
-# 新会话算下月：同一 state + company + ledger，不再传清单
+# ② 次月及以后（1 次调用，不重传清单）：同一 state + company + ledger
 python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
     --period 2026-12 --state <state_root> \
     --company demo-01 --ledger ledger-001 --out <out_dir>
 
-# 新增资产（add）或变更（update）
+# ③ 已存账套新增（add）/ 变更（update）资产：仍走 basis
 python3 -I -B -S <skill>/scripts/enterprise_month_end.py basis \
     --action add|update --state <state_root> --input delta.json
 
-# 一次到位：首次清单即算即存（--save-basis 必须与 --state 同用）
+# ④ 可选：只建档不计算（次级用法，不是首次主路径）
+python3 -I -B -S <skill>/scripts/enterprise_month_end.py basis \
+    --action init --state <state_root> --input batch.json
+
+# ⑤ 可选：分步排错——建好档后再按已存依据计算（会丢当次外部复核，首次导入不要这样拆）
 python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
-    --period 2026-11 --input batch.json --save-basis \
-    --state <state_root> --out <out_dir>
+    --period 2026-11 --state <state_root> \
+    --company demo-01 --ledger ledger-001 --out <out_dir>
 ```
 
 - `periodId` 是**资料所属月份**（标准表直接填目标计算月）；`effectivePeriod` 是
   **依据生效期**（init 省略 = `periodId`，add/update 必填）。
 - `depreciate --input` 按首次导入口径解析，必须是含 `policy` 的完整批量文档（不是
   add/update 增量）；`--save-basis` 只用于首次记住。
+- 只做一次性无状态试算可不传 `--state`：`depreciate --period ... --input batch.json
+  --out ...`，不保存依据、不产生跨月记忆。
 - `residualRate` 是**百分数**：5% 写 `5` 或 `"5"`，不是 `0.05`。
 - 资产行用 `monthsDepreciated` + `monthsBasis`/`monthsPeriod`；`baselineMonthsDepreciated`
   只是程序写入 `basis.json` 的内部持久字段，**不是宿主输入**。
+- `externalCurrentDepreciation` 是原表“本月折旧”，**只随当次 `--input` 输入比较**：
+  结果显示在 `depreciation-batch-result.json` 的 `externalComparison`，不写入
+  `basis.json`；`depreciate --state` 不读取外部列，所以日常次月不带外部复核。
+- **历史期初差**在结果 JSON `depreciation-batch-result.json` 的 `details[]`
+  （`priorScheduleDelta` / `theoreticalOpeningCumulative` / `diagnostics`），
+  `summary.md` 的差异表只列**本期**差；答复时同时披露两者，并说明期初差属历史账面
+  口径、未篡改期初、未塞进本期折旧。
+
+**首次清单宿主自检**（逐条确认后再交付）：
+
+- [ ] 1 份批量 JSON，所有资产在同一 `assets[]`，公共信息只写一次。
+- [ ] 首次恰好 1 次 `depreciate --input ... --save-basis --state ...`。
+- [ ] 未先 `basis init`、未读 `scripts/*.py`、未手算或核对摘要。
+- [ ] 输出含明细、汇总、建议凭证（科目齐全时 `candidate`、`posted=false`）；
+  输入带外部值时含 `externalComparison`。
+- [ ] 同时披露历史期初差（结果 JSON）与本期外部差。
 
 ## 3. 主路径字段与七项业务口径
 
@@ -137,7 +171,7 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
 | `baselinePeriod` / `baselineCumulativeDepreciation` / `baselineSource` | 已确认基准期与历史账面期初 |
 | `externalCurrentDepreciation` | 外部本月折旧，仅对账复核，不参与计算 |
 
-七项口径（详见主路径文档第 4 节）：
+七项口径（完整说明见主路径文档 §3～§4）：
 
 1. **期初累计 vs 期末累计折旧**：期初为期间开始前已提累计，期末 = 期初 + 本期；历史
    账面期初原样承接，不修改、不把历史差塞进本期。
@@ -199,11 +233,13 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
   未覆盖资产，且 `candidateVouchers=[]`（不生成任何批次建议凭证）。
 - 科目缺失时 `status=computed`、`voucherStatus=accounts_incomplete`，先完成折旧计算
   并提示待补科目；补齐后重算即出一致凭证。本月无折旧则 `no_depreciation`。
-- 资产带 `externalCurrentDepreciation` 时在 `externalComparison` 给出逐项与汇总差异。
+- 外部复核只对当次 `--input` 输入生效：资产带 `externalCurrentDepreciation` 时在
+  `externalComparison` 给出逐项与汇总差异；外部值不写入 `basis.json`，
+  `depreciate --state` 不读外部列。
 - **历史期初差**：逐资产 `priorScheduleDelta` / `theoreticalOpeningCumulative` /
   `diagnostics` 在 `depreciation-batch-result.json` 的 `details[]` 中；`summary.md` 的
-  差异表只列**本期**差。答复时应同时披露期初差（如 `000020` 的 `0.07`）与本期差
-  （如 `0.01`），说明期初差是历史账面口径差、未篡改期初。
+  差异表只列**本期**差。答复时直接引用程序输出，同时披露期初差与本期差，说明期初差
+  是历史账面口径差、未篡改期初；不自行复算金额、不核对摘要。
 - `basis --out` 可选输出：`init/add/update` 写 `basis-update-result.json`，
   `show` 写 `basis-summary.json`。
 

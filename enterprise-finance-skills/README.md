@@ -276,9 +276,13 @@ python3 -I -B -S -m unittest discover -s tests -t . -v
   （如 `固定资产折旧计提 <资产编号>`）。受 `outputSha256` 影响的固定样例
   （`examples/assets/v1/`、`references/*example*/`、`references/delivery/sample/`）已用
   真实入口重跑刷新；样例企业名与脱敏数据保留，未进入任何真实资料。
-- **宿主主路径**：固定资产默认工作流改为 `basis`（首次导入 / 新增 / 变更账套记忆）+
-  `depreciate`（按月批量折旧、汇总与建议凭证）。宿主按原始工作簿提取**一份**批量
-  JSON、**一次**调用即可完成；不读源码、不手算内部字段/哈希、不伪造治理材料。
+- **宿主主路径**：固定资产首次导入用**一次**
+  `depreciate --input <batch.json> --save-basis --state ... --out ...`
+  完成“记住账套依据 + 算当月折旧 + 输出建议凭证 + 外部复核”；次月及以后只用
+  `depreciate --state ... --period ...`，不重传清单；已存账套的新增/变更仍用
+  `basis --action add|update`。`basis --action init` 仅用于只建档或排错（分步会丢当次
+  外部复核），不是首次主路径。宿主按原始工作簿提取**一份**批量 JSON；不先
+  `basis init`、不拆成多次调用、不读源码、不手算或核对内部字段/哈希、不伪造治理材料。
   批量输入契约：`schemaVersion=efs/asset-basis/v1`，必填 `periodId`；宿主字段为
   `monthsDepreciated` + `monthsBasis`/`monthsPeriod`（`baselineMonthsDepreciated`
   仅为 `basis.json` 持久字段），`residualRate` 为百分数（5% 写 `5`）。字段、七项业务
