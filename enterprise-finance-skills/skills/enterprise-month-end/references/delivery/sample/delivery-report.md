@@ -75,7 +75,7 @@
 | executionId | 00000000-0000-4000-8000-000000000201 |
 | 执行状态 / 决策 | success / new |
 | inputSha256 | 2cffd81b78931fe550e1db7187bc7a1c01537116d57dd4d6243fc0ee31fb4fa2 |
-| outputSha256 | 2791f0273d6e1c93bcdf4c373b5c75a1d6fea02869761d047fa3cb1e78ce0531 |
+| outputSha256 | 1961a98eb0306dad59e186db6e0a8433d24cb8b1fb5ace55669cfd2b3622ec56 |
 
 **计算明细（原样引用）**
 
@@ -98,7 +98,7 @@
 
 **候选凭证（`status=candidate`，不是正式凭证）**
 
-- `虚构固定资产折旧计提 asset-joint-01` slot=`dep-production` voucherId=`00000000-0000-4000-8000-000000000201/dep-production` status=`candidate`
+- `固定资产折旧计提 asset-joint-01` slot=`dep-production` voucherId=`00000000-0000-4000-8000-000000000201/dep-production` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
@@ -129,10 +129,10 @@ _没有尾差或异常问题。_
 
 | role | path | sha256 | size |
 |---|---|---|---|
-| result | raw/depreciation/month-end-result.json | 9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01 | 2201 |
+| result | raw/depreciation/month-end-result.json | 615da7870188ff8b4ee66b9fac319657df216a9b6aada5644e72b53cedcfc5c2 | 2195 |
 | professional | raw/depreciation/depreciation-result.json | ec33f039bc53ead0caebef94b7997937a871ed2402012537373c65f845adb871 | 1135 |
-| executionRecord | raw/depreciation/execution-record.json | 6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97 | 1316 |
-| voucher | raw/depreciation/voucher.json | 085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8 | 674 |
+| executionRecord | raw/depreciation/execution-record.json | 22b012f939c03ac0a9da2b517c7c36fc3800cfd1867f7ac2edb802655928805f | 1316 |
+| voucher | raw/depreciation/voucher.json | bcd77fa4f7073670aefb4defdfbc08fb4295e6e8a18ee6e4b681a2e0b34bbde5 | 668 |
 | snapshot | raw/depreciation/snapshot-draft.json | 63e8bf7307c285a61a7d511630e77de3d2d5e045da2f29eae4460a7c5fdaeba2 | 740 |
 | summary | raw/depreciation/summary.txt | 6e86b88c831291e9caed007640b6001557c9c0bc097d5c19da33eec5e22dabdd | 184 |
 
@@ -158,7 +158,7 @@ _没有尾差或异常问题。_
 | executionId | 00000000-0000-4000-8000-000000000202 |
 | 执行状态 / 决策 | success / new |
 | inputSha256 | 5707b65d1e38e28f4635f0de4e74d5303732b09c82da97ee36cae446345ad9c8 |
-| outputSha256 | eb7d2fe7ee99e2d4e42ad2b0c8a6639bcf6a1547011dda6627b1992cdb08be47 |
+| outputSha256 | d8f0eaa3025ab953ba982a30b8e7d6c639b49bc151503a4d067838dfecd1a57f |
 
 **计算明细（原样引用）**
 
@@ -181,7 +181,7 @@ _没有尾差或异常问题。_
 
 **候选凭证（`status=candidate`，不是正式凭证）**
 
-- `虚构通用摊销计提 intangible-joint-01` slot=`amort-operations` voucherId=`00000000-0000-4000-8000-000000000202/amort-operations` status=`candidate`
+- `通用摊销计提 intangible-joint-01` slot=`amort-operations` voucherId=`00000000-0000-4000-8000-000000000202/amort-operations` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
@@ -212,10 +212,10 @@ _没有尾差或异常问题。_
 
 | role | path | sha256 | size |
 |---|---|---|---|
-| result | raw/amortization/month-end-result.json | 6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33 | 2222 |
+| result | raw/amortization/month-end-result.json | f88b1cb01e7fe04de71a6aaf0238acf2007bae41114ce4ddc55e05aaa782452b | 2216 |
 | professional | raw/amortization/amortization-result.json | 7132e91bd2b650a64a554341541c1c12c0b9da05abf5a8206e44d3ec5e5f975f | 1197 |
-| executionRecord | raw/amortization/execution-record.json | 2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c | 1324 |
-| voucher | raw/amortization/voucher.json | 65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d | 685 |
+| executionRecord | raw/amortization/execution-record.json | 1c5157a2108fc32b0bcc8e33eff66317fee37fcc1fd7b05ee6483eb8df4eda70 | 1324 |
+| voucher | raw/amortization/voucher.json | bfc4c7f5ca6d8b706714e957a37b79980b0dda009aa769ba3a1868bb8c9532f3 | 679 |
 | snapshot | raw/amortization/snapshot-draft.json | d398fe495119f6116a76ee8246a4a8e0a7f9198c4685b5d2a98449b640a36474 | 771 |
 | summary | raw/amortization/summary.txt | c1e9ee73844fbfeb8b338e0fdaa66cebd61a8a4e282219367a00135b50f74188 | 184 |
 
@@ -325,7 +325,7 @@ _没有尾差或异常问题。_
 | executionId | 00000000-0000-4000-8000-000000000204 |
 | 执行状态 / 决策 | success / new |
 | inputSha256 | 202ea995b5d68b250564e0f58d7b4d6cff3c415cc26b59b025bc0c1ec3618b10 |
-| outputSha256 | 70db515a01ffa7feaffd6cf70f03d729a0e95bcad7c30647e01c43e57e4206a6 |
+| outputSha256 | 89fec3db167df7812b78b8069d8eb0b4485d77569ad13e54c67fb776713456df |
 
 **计算明细（原样引用）**
 
@@ -350,7 +350,7 @@ _没有尾差或异常问题。_
 
 **候选凭证（`status=candidate`，不是正式凭证）**
 
-- `虚构周期性费用计提 expense-item-joint-01` slot=`accrual` voucherId=`00000000-0000-4000-8000-000000000204/accrual` status=`candidate`
+- `周期性费用计提 expense-item-joint-01` slot=`accrual` voucherId=`00000000-0000-4000-8000-000000000204/accrual` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
@@ -381,10 +381,10 @@ _没有尾差或异常问题。_
 
 | role | path | sha256 | size |
 |---|---|---|---|
-| result | raw/periodic/month-end-result.json | 5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046 | 2216 |
+| result | raw/periodic/month-end-result.json | faafe4d3cda2d525027421b7ac27796ce0d198bda19641d98c616099d1787e48 | 2210 |
 | professional | raw/periodic/periodic-accrual-result.json | 3858d6205b75930813480b1734d1e6b44bb2b56d196a8aeebb5540fdd0d8e08d | 1558 |
-| executionRecord | raw/periodic/execution-record.json | 4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac | 1332 |
-| voucher | raw/periodic/voucher.json | 9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f | 680 |
+| executionRecord | raw/periodic/execution-record.json | 581ec46468bd45ca217fdb6c5bca129a65e72f81a3a704335d1ee38950910d1a | 1332 |
+| voucher | raw/periodic/voucher.json | 805cdd42c3bc670895ca2bc79571b4436f23031c1b5c2e1f8f5b6d8cd4529fad | 674 |
 | snapshot | raw/periodic/snapshot-draft.json | 6c91ac87e8b5b14055c4537652692076cdde0e4495e300312456f8f4ae7fb581 | 1007 |
 | summary | raw/periodic/summary.txt | 52ae082e26a4edbe9904e63dadce55a5a999274d2bbdf71dad68f154b29a2b53 | 252 |
 
@@ -410,7 +410,7 @@ _没有尾差或异常问题。_
 | executionId | 00000000-0000-4000-8000-000000000205 |
 | 执行状态 / 决策 | success / new |
 | inputSha256 | d540787c691a3b95fe61fb4c80e16582b32db190b892b0aefa89584cb77e1a64 |
-| outputSha256 | 941391f3edeaff183882b822998090c3da9e9a3b002183f62da51ac28e2d8e3b |
+| outputSha256 | 17e1f279177c6ec75f214cdd51b27a699f654aae906447245956632d9786eed1 |
 
 **计算明细（原样引用）**
 
@@ -436,28 +436,28 @@ _没有尾差或异常问题。_
 
 **候选凭证（`status=candidate`，不是正式凭证）**
 
-- `虚构损益结转 5101` slot=`5101` voucherId=`00000000-0000-4000-8000-000000000205/5101` status=`candidate`
+- `损益结转 5101` slot=`5101` voucherId=`00000000-0000-4000-8000-000000000205/5101` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
 | credit | 5101 | 150700.00 |
 | debit | 4103 | 150700.00 |
 
-- `虚构损益结转 6001` slot=`6001` voucherId=`00000000-0000-4000-8000-000000000205/6001` status=`candidate`
+- `损益结转 6001` slot=`6001` voucherId=`00000000-0000-4000-8000-000000000205/6001` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
 | debit | 6001 | 500000.00 |
 | credit | 4103 | 500000.00 |
 
-- `虚构损益结转 6401` slot=`6401` voucherId=`00000000-0000-4000-8000-000000000205/6401` status=`candidate`
+- `损益结转 6401` slot=`6401` voucherId=`00000000-0000-4000-8000-000000000205/6401` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
 | credit | 6401 | 300000.00 |
 | debit | 4103 | 300000.00 |
 
-- `虚构损益结转 6602` slot=`6602` voucherId=`00000000-0000-4000-8000-000000000205/6602` status=`candidate`
+- `损益结转 6602` slot=`6602` voucherId=`00000000-0000-4000-8000-000000000205/6602` status=`candidate`
 
 | side | accountCode | amount |
 |---|---|---|
@@ -487,7 +487,7 @@ _没有尾差或异常问题。_
 
 | role | path | sha256 | size |
 |---|---|---|---|
-| payload | raw/profit_close/happy-run-2026-12.json | 3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e | 8735 |
+| payload | raw/profit_close/happy-run-2026-12.json | 81f579ed9a0b598fc30aa4243145e4d8ea3b001587f1b208ab4c906074354c01 | 8711 |
 
 ### 5.6 损益结转（未确认调整阻断样例）（`profit-close-blocked-2026-12`）
 
@@ -715,26 +715,26 @@ _本次没有候选凭证。_
 
 | runId | role | path | sha256 | size |
 |---|---|---|---|---|
-| depreciation-2026-12 | result | raw/depreciation/month-end-result.json | 9fb96e16d7fdb745bc7fd0967e128af9e8d78acc15a3b12a8b0dae741ff32d01 | 2201 |
+| depreciation-2026-12 | result | raw/depreciation/month-end-result.json | 615da7870188ff8b4ee66b9fac319657df216a9b6aada5644e72b53cedcfc5c2 | 2195 |
 | depreciation-2026-12 | professional | raw/depreciation/depreciation-result.json | ec33f039bc53ead0caebef94b7997937a871ed2402012537373c65f845adb871 | 1135 |
-| depreciation-2026-12 | executionRecord | raw/depreciation/execution-record.json | 6e87515c585684b9ce6530ddb10c0f728c6aadc0e1d3e094c93f6d87b3373f97 | 1316 |
-| depreciation-2026-12 | voucher | raw/depreciation/voucher.json | 085367321b1c76fc71d84a723715e06e74bcb0bb03d4ee33fcdef359b7cec9a8 | 674 |
+| depreciation-2026-12 | executionRecord | raw/depreciation/execution-record.json | 22b012f939c03ac0a9da2b517c7c36fc3800cfd1867f7ac2edb802655928805f | 1316 |
+| depreciation-2026-12 | voucher | raw/depreciation/voucher.json | bcd77fa4f7073670aefb4defdfbc08fb4295e6e8a18ee6e4b681a2e0b34bbde5 | 668 |
 | depreciation-2026-12 | snapshot | raw/depreciation/snapshot-draft.json | 63e8bf7307c285a61a7d511630e77de3d2d5e045da2f29eae4460a7c5fdaeba2 | 740 |
 | depreciation-2026-12 | summary | raw/depreciation/summary.txt | 6e86b88c831291e9caed007640b6001557c9c0bc097d5c19da33eec5e22dabdd | 184 |
-| amortization-2026-12 | result | raw/amortization/month-end-result.json | 6041c34b69f100479673a349622963ad192ac357919a6751e0310e51ab3a9b33 | 2222 |
+| amortization-2026-12 | result | raw/amortization/month-end-result.json | f88b1cb01e7fe04de71a6aaf0238acf2007bae41114ce4ddc55e05aaa782452b | 2216 |
 | amortization-2026-12 | professional | raw/amortization/amortization-result.json | 7132e91bd2b650a64a554341541c1c12c0b9da05abf5a8206e44d3ec5e5f975f | 1197 |
-| amortization-2026-12 | executionRecord | raw/amortization/execution-record.json | 2e986a0a02af61ae764125a6195d8ce6e34a0fb41d4a020bf257e26a27750d7c | 1324 |
-| amortization-2026-12 | voucher | raw/amortization/voucher.json | 65dbaa44e810a585c6b7792984421bc5ff349be82c758d443b48ccbf38f49c2d | 685 |
+| amortization-2026-12 | executionRecord | raw/amortization/execution-record.json | 1c5157a2108fc32b0bcc8e33eff66317fee37fcc1fd7b05ee6483eb8df4eda70 | 1324 |
+| amortization-2026-12 | voucher | raw/amortization/voucher.json | bfc4c7f5ca6d8b706714e957a37b79980b0dda009aa769ba3a1868bb8c9532f3 | 679 |
 | amortization-2026-12 | snapshot | raw/amortization/snapshot-draft.json | d398fe495119f6116a76ee8246a4a8e0a7f9198c4685b5d2a98449b640a36474 | 771 |
 | amortization-2026-12 | summary | raw/amortization/summary.txt | c1e9ee73844fbfeb8b338e0fdaa66cebd61a8a4e282219367a00135b50f74188 | 184 |
 | payroll-2026-12 | result | raw/payroll/result.json | 1aaa8f85b442b3f6a7f0c323eb6d8fe397c4deb445157e6b812ce90481f3ed20 | 4451 |
-| periodic-2026-12 | result | raw/periodic/month-end-result.json | 5130632728789eae7bce68361ded144f649ad6fd33a43b8c8c38ed91f4342046 | 2216 |
+| periodic-2026-12 | result | raw/periodic/month-end-result.json | faafe4d3cda2d525027421b7ac27796ce0d198bda19641d98c616099d1787e48 | 2210 |
 | periodic-2026-12 | professional | raw/periodic/periodic-accrual-result.json | 3858d6205b75930813480b1734d1e6b44bb2b56d196a8aeebb5540fdd0d8e08d | 1558 |
-| periodic-2026-12 | executionRecord | raw/periodic/execution-record.json | 4be099516431fe12795e980e7c7242c950c5ecbf609b94d59fecd8f3a1fe95ac | 1332 |
-| periodic-2026-12 | voucher | raw/periodic/voucher.json | 9a42dd44148636ea5328304858a211e42031bcefaf6ca3d0d24c7b36e105573f | 680 |
+| periodic-2026-12 | executionRecord | raw/periodic/execution-record.json | 581ec46468bd45ca217fdb6c5bca129a65e72f81a3a704335d1ee38950910d1a | 1332 |
+| periodic-2026-12 | voucher | raw/periodic/voucher.json | 805cdd42c3bc670895ca2bc79571b4436f23031c1b5c2e1f8f5b6d8cd4529fad | 674 |
 | periodic-2026-12 | snapshot | raw/periodic/snapshot-draft.json | 6c91ac87e8b5b14055c4537652692076cdde0e4495e300312456f8f4ae7fb581 | 1007 |
 | periodic-2026-12 | summary | raw/periodic/summary.txt | 52ae082e26a4edbe9904e63dadce55a5a999274d2bbdf71dad68f154b29a2b53 | 252 |
-| profit-close-2026-12 | payload | raw/profit_close/happy-run-2026-12.json | 3fff5161ad6b78bd4e69c2346caae8947f43de812ea135175425a4ceedeebf2e | 8735 |
+| profit-close-2026-12 | payload | raw/profit_close/happy-run-2026-12.json | 81f579ed9a0b598fc30aa4243145e4d8ea3b001587f1b208ab4c906074354c01 | 8711 |
 | profit-close-blocked-2026-12 | payload | raw/profit_close/blocked-unconfirmed-adjustment.json | 2d39be67f9be77897a7cda7ad599d9daf361ebb25e22830b9a7579cc1d96ec3d | 2017 |
 | profit-close-zero-2026-12 | payload | raw/profit_close/zero-balance.json | de29aec36b41c1ea1ac95552fafe69ef6b97e0b39be04d100621b6e76b636df7 | 2661 |
 | payroll-zero-2026-12 | result | raw/payroll-zero/result.json | 55f906a5f1001a005a2b4e705f042c9d3edda748a8703bf687ed44bcbf11b89b | 2032 |

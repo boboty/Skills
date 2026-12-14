@@ -47,7 +47,7 @@
         "executionId": "00000000-0000-4000-8000-000000000205",
         "slot": "5101",
         "voucherId": "00000000-0000-4000-8000-000000000205/5101",
-        "summary": "虚构损益结转 5101",
+        "summary": "损益结转 5101",
         "entries": [
           {
             "accountCode": "5101",
@@ -76,7 +76,7 @@
         "executionId": "00000000-0000-4000-8000-000000000205",
         "slot": "6001",
         "voucherId": "00000000-0000-4000-8000-000000000205/6001",
-        "summary": "虚构损益结转 6001",
+        "summary": "损益结转 6001",
         "entries": [
           {
             "accountCode": "6001",
@@ -105,7 +105,7 @@
         "executionId": "00000000-0000-4000-8000-000000000205",
         "slot": "6401",
         "voucherId": "00000000-0000-4000-8000-000000000205/6401",
-        "summary": "虚构损益结转 6401",
+        "summary": "损益结转 6401",
         "entries": [
           {
             "accountCode": "6401",
@@ -134,7 +134,7 @@
         "executionId": "00000000-0000-4000-8000-000000000205",
         "slot": "6602",
         "voucherId": "00000000-0000-4000-8000-000000000205/6602",
-        "summary": "虚构损益结转 6602",
+        "summary": "损益结转 6602",
         "entries": [
           {
             "accountCode": "6602",
@@ -162,7 +162,7 @@
       "sourceId": "profit-close-2026-12",
       "businessId": "051d38c987b758f1b489bcb5b11bbce5e923ec7b8fd87382dd825c12b0e5fe64",
       "inputSha256": "d540787c691a3b95fe61fb4c80e16582b32db190b892b0aefa89584cb77e1a64",
-      "outputSha256": "941391f3edeaff183882b822998090c3da9e9a3b002183f62da51ac28e2d8e3b",
+      "outputSha256": "17e1f279177c6ec75f214cdd51b27a699f654aae906447245956632d9786eed1",
       "startedAt": "2026-12-31T10:00:00Z",
       "finishedAt": "2026-12-31T10:00:00Z",
       "status": "success",

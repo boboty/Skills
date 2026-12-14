@@ -939,7 +939,7 @@ def validate_result(
         business,
         execution_id,
         outcome.slot,
-        "虚构固定资产折旧计提 " + ledger.asset_id,
+        "固定资产折旧计提 " + ledger.asset_id,
         entries,
     )
     validate_voucher_against_context(
