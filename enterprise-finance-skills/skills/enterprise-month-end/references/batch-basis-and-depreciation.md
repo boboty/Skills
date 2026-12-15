@@ -201,12 +201,18 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
 - **update**：`assetId` 必须已存在，`effectivePeriod` 必填。
   - 等于该资产最新版本生效期 → **原地替换**该版本（显式修订）；大于 → **追加新版本**；
     早于 → 报错。
-  - 任意目标期间 `P` 只使用 `effectivePeriod ≤ P` 的最新版本，因此 `P < effectivePeriod`
-    的历史计算依据与结果不变。
+  - 目标月 `P` 的当月条款由 `effectivePeriod ≤ P` 的最新版本确定；但计算 `P` 的期初须按
+    该目标版本所属的连续同基线段回算：从段首版 `baselinePeriod` 次月起逐月进行，每个历史
+    月份使用该月时点生效的版本条款（段首版生效月之前的内部月份仍按段首版条款），不得把
+    `P` 的最新版本条款套用到全部回算月份。独立查询历史月份（目标期就是该月）返回该月当期
+    版本自身的计算结果，原结果不变，不追溯改写。
   - 省略 `monthsDepreciated` 与 `baselineCumulativeDepreciation` → 沿用上一版本基准
     （适合仅补科目、改处置）；给出其一即视为“新确认基线”，两者必须同时给出，并可指定
     新 `baselinePeriod`（须早于 `effectivePeriod`）。
-  - 参数变化与沿用基准不自洽时拒绝，并提示提供新的确认基线，不静默改写历史。
+  - 沿用上一版本基准时，新版本只在生效月起切换条款，并从旧版本上月期末的月数与累计
+    继续计算；不按新月额乘历史月数，也不追溯改写生效前月份的历史结果。
+  - 参数变化与沿用基准不自洽时拒绝，并提示提供新的确认基线，不静默改写历史；承接后若
+    超过新应折旧额或月数不符，沿用现有逐项阻断，不截平、不补造基线。
 
 ## 6. 记住业务事实（独立持久状态与跨会话定位）
 
@@ -226,9 +232,20 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
   workspace 内已授权目录或用户指定目录。
 - 写入采用同目录临时文件 + `fsync` + 原子替换，`fcntl` 排他锁串行化读改写；内容相同的
   重放不重写文件。
-- 计算任意期间 `P` 时，每项资产都从其生效版本的 `baselinePeriod` +
-  `baselineCumulativeDepreciation` 正向推算到 `P-1` 再算 `P`；`runs/` 只读。因此
-  **重算同月幂等、绝不重复累加**。
+- 计算任意期间 `P` 时按生效期分段：`P` 的当月条款取 `effectivePeriod ≤ P` 的最新版本；
+  其期初按该目标版本的基准四元组（`baselinePeriod` + `baselineCumulativeDepreciation` +
+  月数 + 来源）为组，**从该版本向前只取连续相同基线的版本，遇到不同基线即停**；不得跨过
+  中间的不同基线去选更早的同基线版本（同一四元组在中间基线之后重现时，从最后一段连续
+  基线起算）。从连续段首版的 `baselinePeriod` 次月起逐月回算：每个历史月份使用该月时点
+  生效的版本条款（早于段首版生效月的内部月份按段首版条款，且不作为对外交付结果），段内
+  后续版本只在其生效月才切换；把上一月的 `closingMonthsDepreciated`、`closingCumulative`
+  原样作为下一月期初，直至 `P-1`，再按 `P` 的当月条款计算 `P`。独立查询历史月份（目标期
+  就是该月）返回该月当期版本自身的计算结果，原结果不变，不追溯改写。
+- `runs/` 是结果查询归档，**不参与回算**：计算期初从不读取 `runs/` 作为事实；CLI 重算
+  目标月时仍按现有规则写入/覆盖该月归档（见第 7 节）。回算本身同月重算幂等、绝不重复
+  累加。
+- 若新版本给出通过原校验的不同确认基线，则从该基线重新起算（仅紧邻该基线的下一月标
+  `book_confirmed`，其后标 `projected`），不强制跨越该基线连续。
 - 每项资产标注 `openingBasis`：`book_confirmed`（`P` 恰为 `baselinePeriod+1` 且来源为
   `book_confirmed`）或 `projected`（跨月推算或用户提供口径）；`projected` 会在汇总中
   提示“非外部财务系统最新过账余额”。

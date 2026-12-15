@@ -1291,8 +1291,71 @@ def _kernel_call(revision, policy, period, months, cumulative, opening_basis):
     )
 
 
+def _baseline_fact_key(revision):
+    """The four stored fields that describe one carried opening baseline."""
+    return (
+        revision["baselinePeriod"],
+        revision["baselineMonthsDepreciated"],
+        revision["baselineCumulativeDepreciation"],
+        revision["baselineSource"],
+    )
+
+
+def _revision_for_month(revisions, period):
+    """The last revision whose effective period is on or before ``period``.
+
+    ``revisions`` is the contiguous run that shares the target baseline and is
+    ordered by effective period.  A month before the first revision's effective
+    period (the run-up needed to establish the opening) still uses that first
+    revision, mirroring how a single revision projects from its baseline.
+    """
+    chosen = revisions[0]
+    target = snap.month_index(period)
+    for revision in revisions:
+        if snap.month_index(revision["effectivePeriod"]) <= target:
+            chosen = revision
+    return chosen
+
+
+def _with_asset_id(revision, asset_id):
+    if revision.get("assetId") == asset_id:
+        return revision
+    enriched = dict(revision)
+    enriched["assetId"] = asset_id
+    return enriched
+
+
+def _applied_segment(record, revision, period):
+    """The contiguous same-baseline revisions actually walked for ``period``.
+
+    Revisions effective after ``period`` never participate, so a future revision
+    cannot change an earlier month's applied basis.  Starting from the target
+    revision, earlier revisions that still share its baseline fact group are
+    kept; a different baseline ends the run.
+    """
+    target = snap.month_index(period)
+    applicable = [
+        item
+        for item in record["revisions"]
+        if snap.month_index(item["effectivePeriod"]) <= target
+    ]
+    key = _baseline_fact_key(revision)
+    first = len(applicable) - 1
+    while first > 0 and _baseline_fact_key(applicable[first - 1]) == key:
+        first -= 1
+    return applicable[first:]
+
+
 def _compute_one(record, revision, policy, period):
-    """Walk from the revision baseline to ``period`` using the single core."""
+    """Walk from the carried baseline to ``period`` using the single core.
+
+    Only revisions effective on or before ``period`` participate.  Starting from
+    the target revision, earlier revisions that still share its baseline fact
+    group are kept; a different baseline ends the run.  The first revision of
+    that run projects from its baseline, and every later revision switches terms
+    only from its own effective month.  This way a parameter change continues
+    from the previous month's closing instead of rewriting earlier months.
+    """
     if snap.month_index(period) <= snap.month_index(revision["baselinePeriod"]):
         fail(
             E_BATCH_INPUT,
@@ -1302,23 +1365,30 @@ def _compute_one(record, revision, policy, period):
                 % (period, revision["baselinePeriod"], record["assetId"])
             ),
         )
-    months = revision["baselineMonthsDepreciated"]
-    cumulative = parse_amount_text(revision["baselineCumulativeDepreciation"], "/basis")
-    cursor = snap.next_period(revision["baselinePeriod"])
+    run = _applied_segment(record, revision, period)
+    months = run[0]["baselineMonthsDepreciated"]
+    cumulative = parse_amount_text(run[0]["baselineCumulativeDepreciation"], "/basis")
+    cursor = snap.next_period(run[0]["baselinePeriod"])
     while snap.month_index(cursor) < snap.month_index(period):
         step = _kernel_call(
-            revision, policy, cursor, months, cumulative, "projected"
+            _with_asset_id(_revision_for_month(run, cursor), record["assetId"]),
+            policy,
+            cursor,
+            months,
+            cumulative,
+            "projected",
         )
         months = step.closing_months_depreciated
         cumulative = step.closing_cumulative
         cursor = snap.next_period(cursor)
+    current = _with_asset_id(_revision_for_month(run, period), record["assetId"])
     opening_basis = (
         "book_confirmed"
-        if revision["baselineSource"] == "book_confirmed"
-        and snap.month_index(period) == snap.month_index(revision["baselinePeriod"]) + 1
+        if current["baselineSource"] == "book_confirmed"
+        and snap.month_index(period) == snap.month_index(current["baselinePeriod"]) + 1
         else "projected"
     )
-    return _kernel_call(revision, policy, period, months, cumulative, opening_basis)
+    return _kernel_call(current, policy, period, months, cumulative, opening_basis)
 
 
 def _select_revision(record, period):
@@ -1531,6 +1601,13 @@ def _voucher_groups(details, scale):
 def _applied_basis_digest(basis, period):
     """Digest the revisions actually applied to ``period``.
 
+    The walk for a target revision can start from an earlier revision that
+    shares the same carried baseline (see ``_compute_one``), and those earlier
+    terms move the opening even when the target revision is unchanged.  The
+    digest therefore records the whole applied segment, while keeping the
+    single-revision canonical form unchanged.  Revisions effective after
+    ``period`` are excluded.
+
     A future revision recorded today must not change an earlier month's
     provenance digest, otherwise the historical run would look modified even
     though its calculation basis is untouched.
@@ -1540,12 +1617,14 @@ def _applied_basis_digest(basis, period):
         revision = _select_revision(record, period)
         if revision is None:
             continue
-        applied.append(
-            {
-                "assetId": record["assetId"],
-                "revision": revision,
-            }
-        )
+        entry = {
+            "assetId": record["assetId"],
+            "revision": revision,
+        }
+        segment = _applied_segment(record, revision, period)
+        if len(segment) > 1:
+            entry["appliedRevisions"] = segment
+        applied.append(entry)
     return sha256_hex({"policy": basis["policy"], "assets": applied})
 
 

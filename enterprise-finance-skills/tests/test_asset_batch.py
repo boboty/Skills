@@ -1006,5 +1006,369 @@ class RuleAndModeTest(BatchTestCase):
         self.assertEqual(a1["effectivePeriod"], "2026-11")
 
 
+class CrossVersionContinuityTest(BatchTestCase):
+    """A parameter change continues the previously stored monthly chain.
+
+    Every amount below is invented and compared with :class:`decimal.Decimal`.
+    The fixtures mirror the independent acceptance sample but are inline, so the
+    tests never read an external evidence directory.
+    """
+
+    @staticmethod
+    def _period_range(first, last):
+        year, month = (int(part) for part in first.split("-"))
+        end_year, end_month = (int(part) for part in last.split("-"))
+        periods = []
+        while (year, month) <= (end_year, end_month):
+            periods.append("%04d-%02d" % (year, month))
+            month += 1
+            if month == 13:
+                year, month = year + 1, 1
+        return periods
+
+    @staticmethod
+    def _a002(residual="300.00"):
+        return _asset(
+            "A-002",
+            "6000.00",
+            residual=residual,
+            life=60,
+            in_service="2026-09",
+            months=2,
+            monthsBasis="CLOSING",
+            monthsPeriod="2026-11",
+            cumulative="95.00",
+        )
+
+    def _init_a002(self):
+        self._init(_document([self._a002()]))
+
+    def _update_residual(self, residual, effective="2027-01"):
+        self._update(
+            _document(
+                [{"assetId": "A-002", "residualValue": residual}],
+                period=effective,
+                effective=effective,
+                policy=None,
+            )
+        )
+
+    def _only_detail(self, result, asset_id="A-002"):
+        return next(item for item in result["details"] if item["assetId"] == asset_id)
+
+    def _dec(self, value):
+        return decimal.Decimal(value)
+
+    def test_v1_residual_change_continues_from_the_previous_closing(self):
+        self._init_a002()
+        november = self._depreciate("2026-11", out=os.path.join(self.root, "nov"))
+        december = self._depreciate("2026-12", out=os.path.join(self.root, "dec"))
+        self._update_residual("600.00")
+        january = self._depreciate("2027-01", out=os.path.join(self.root, "jan"))
+        february = self._depreciate("2027-02", out=os.path.join(self.root, "feb"))
+
+        baseline = self._only_detail(november)
+        self.assertEqual(baseline["openingMonthsDepreciated"], 1)
+        self.assertEqual(self._dec(baseline["openingCumulative"]), self._dec("95.00"))
+        self.assertEqual(self._dec(baseline["periodDepreciation"]), self._dec("95.00"))
+        self.assertEqual(baseline["openingBasis"], "book_confirmed")
+
+        closing = self._only_detail(december)
+        self.assertEqual(self._dec(closing["periodDepreciation"]), self._dec("95.00"))
+        self.assertEqual(self._dec(closing["closingCumulative"]), self._dec("285.00"))
+
+        opening = self._only_detail(january)
+        self.assertEqual(opening["openingMonthsDepreciated"], 3)
+        self.assertEqual(self._dec(opening["openingCumulative"]), self._dec("285.00"))
+        self.assertEqual(opening["openingBasis"], "projected")
+        self.assertEqual(self._dec(opening["periodDepreciation"]), self._dec("90.00"))
+        self.assertEqual(self._dec(opening["closingCumulative"]), self._dec("375.00"))
+        self.assertEqual(self._dec(opening["netBookValue"]), self._dec("5625.00"))
+
+        next_month = self._only_detail(february)
+        self.assertEqual(next_month["openingMonthsDepreciated"], 4)
+        self.assertEqual(self._dec(next_month["openingCumulative"]), self._dec("375.00"))
+
+    def test_v2_monthly_chain_and_final_closure(self):
+        self._init_a002()
+        self._update_residual("600.00")
+        periods = self._period_range("2026-11", "2031-10")
+        self.assertEqual(len(periods), 60)
+
+        previous = None
+        accrued = self._dec("0.00")
+        for period in periods:
+            result = self._depreciate(period, out=os.path.join(self.root, period))
+            self.assertEqual(len(result["details"]), 1)
+            item = self._only_detail(result)
+            opening = self._dec(item["openingCumulative"])
+            current = self._dec(item["periodDepreciation"])
+            closing = self._dec(item["closingCumulative"])
+            self.assertEqual(closing, opening + current)
+            if previous is not None:
+                self.assertEqual(opening, self._dec(previous["closingCumulative"]))
+                self.assertEqual(
+                    item["openingMonthsDepreciated"],
+                    previous["closingMonthsDepreciated"],
+                )
+            if current != 0:
+                self.assertEqual(result["voucherStatus"], "candidate")
+                self.assertFalse(result["posted"])
+                voucher = result["candidateVouchers"][0]
+                self.assertEqual(voucher["status"], "candidate")
+                debits = sum(
+                    decimal.Decimal(entry["amount"])
+                    for entry in voucher["entries"]
+                    if entry["side"] == "debit"
+                )
+                credits = sum(
+                    decimal.Decimal(entry["amount"])
+                    for entry in voucher["entries"]
+                    if entry["side"] == "credit"
+                )
+                self.assertEqual(debits, current)
+                self.assertEqual(credits, current)
+                accrued += current
+            else:
+                self.assertEqual(result["voucherStatus"], "no_depreciation")
+                self.assertEqual(result["candidateVouchers"], [])
+            if period == "2031-08":
+                self.assertEqual(closing, self._dec("5325.00"))
+            if period == "2031-09":
+                self.assertEqual(current, self._dec("75.00"))
+                self.assertEqual(closing, self._dec("5400.00"))
+                self.assertEqual(self._dec(item["netBookValue"]), self._dec("600.00"))
+            if period == "2031-10":
+                self.assertEqual(current, self._dec("0.00"))
+                self.assertEqual(closing, self._dec("5400.00"))
+            previous = item
+
+        self.assertEqual(accrued, self._dec("5305.00"))
+        self.assertEqual(self._dec("95.00") + accrued, self._dec("5400.00"))
+
+    def test_v3_history_multi_version_direct_jump_and_repeat(self):
+        self._init_a002()
+        before = self._depreciate("2026-12", out=os.path.join(self.root, "dec-before"))
+        self._update_residual("600.00")
+        after = self._depreciate("2026-12", out=os.path.join(self.root, "dec-after"))
+        self.assertEqual(before, after)
+
+        direct = self._depreciate("2027-01", out=os.path.join(self.root, "jan-direct"))
+        repeat = self._depreciate("2027-01", out=os.path.join(self.root, "jan-repeat"))
+        self.assertEqual(direct, repeat)
+        self._depreciate("2026-11", out=os.path.join(self.root, "nov"))
+        sequential = self._depreciate("2027-01", out=os.path.join(self.root, "jan-seq"))
+        self.assertEqual(direct, sequential)
+        self.assertEqual(
+            self._dec(self._only_detail(sequential)["closingCumulative"]),
+            self._dec("375.00"),
+        )
+
+        self._update(
+            _document(
+                [
+                    {
+                        "assetId": "A-002",
+                        "originalCost": "7200.00",
+                        "usefulLifeMonths": 66,
+                    }
+                ],
+                period="2027-02",
+                effective="2027-02",
+                policy=None,
+            )
+        )
+        february = self._only_detail(
+            self._depreciate("2027-02", out=os.path.join(self.root, "feb"))
+        )
+        self.assertEqual(february["originalCost"], "7200.00")
+        self.assertEqual(february["usefulLifeMonths"], 66)
+        self.assertEqual(february["openingMonthsDepreciated"], 4)
+        self.assertEqual(self._dec(february["openingCumulative"]), self._dec("375.00"))
+        self.assertEqual(self._dec(february["periodDepreciation"]), self._dec("100.00"))
+        self.assertEqual(self._dec(february["closingCumulative"]), self._dec("475.00"))
+        # History stays on the terms that were in force in those months.
+        self.assertEqual(
+            before, self._depreciate("2026-12", out=os.path.join(self.root, "dec-final"))
+        )
+
+    def test_v4_carry_over_limit_blocks_without_a_candidate(self):
+        self._init_a002()
+        self._update_residual("5800.00")
+        january = self._depreciate("2027-01", out=os.path.join(self.root, "jan"))
+        self.assertEqual(january["status"], "blocked")
+        self.assertEqual(january["voucherStatus"], "blocked")
+        self.assertEqual(january["candidateVouchers"], [])
+        self.assertEqual(january["details"], [])
+        self.assertEqual(len(january["blockedAssets"]), 1)
+        blocked = january["blockedAssets"][0]
+        self.assertEqual(blocked["assetId"], "A-002")
+        self.assertEqual(blocked["error"]["code"], "EFS_ASSET_STATE_INVALID")
+        self.assertEqual(blocked["error"]["path"], "/openingCumulativeDepreciation")
+        self.assertIn("exceeds the depreciable amount", blocked["error"]["message"])
+
+    def test_v4_confirmed_new_baseline_still_takes_priority(self):
+        self._init(
+            _document(
+                [
+                    _asset(
+                        "A-003",
+                        "3600.00",
+                        rate="0",
+                        life=12,
+                        in_service="2026-06",
+                        months=5,
+                        cumulative="1200.00",
+                    )
+                ]
+            )
+        )
+        self._update(
+            _document(
+                [
+                    {
+                        "assetId": "A-003",
+                        "monthsDepreciated": 7,
+                        "baselineCumulativeDepreciation": "1801.00",
+                        "baselineSource": "book_confirmed",
+                    }
+                ],
+                period="2027-01",
+                effective="2027-01",
+                policy=None,
+            )
+        )
+        january = self._only_detail(
+            self._depreciate("2027-01", out=os.path.join(self.root, "jan")), "A-003"
+        )
+        self.assertEqual(january["openingBasis"], "book_confirmed")
+        self.assertEqual(self._dec(january["openingCumulative"]), self._dec("1801.00"))
+        self.assertEqual(self._dec(january["periodDepreciation"]), self._dec("300.00"))
+        self.assertEqual(self._dec(january["closingCumulative"]), self._dec("2101.00"))
+        february = self._only_detail(
+            self._depreciate("2027-02", out=os.path.join(self.root, "feb")), "A-003"
+        )
+        self.assertEqual(february["openingBasis"], "projected")
+        self.assertEqual(self._dec(february["openingCumulative"]), self._dec("2101.00"))
+
+
+class BasisDigestTest(BatchTestCase):
+    """``basisDigest`` must cover the revisions actually walked for the opening.
+
+    Two states can hold the same target revision yet different earlier terms on
+    the same carried baseline.  Those earlier terms change the month's opening
+    and closing, so they must also change the provenance digest.  The fixtures
+    are inline and invented, and amounts are compared as Decimal.
+    """
+
+    # Captured from the single-revision behaviour before the segment fix; the
+    # single-revision canonical form must stay byte-for-byte compatible.
+    SINGLE_VERSION_DIGEST = (
+        "b7461a77bcfe322bbf8653cdf410d329ec087ab99c600a6aa6056b8d76d44155"
+    )
+
+    @staticmethod
+    def _a002(residual):
+        return _asset(
+            "A-002",
+            "6000.00",
+            residual=residual,
+            life=60,
+            in_service="2026-09",
+            months=2,
+            monthsBasis="CLOSING",
+            monthsPeriod="2026-11",
+            cumulative="95.00",
+        )
+
+    def _state(self, tag, residual):
+        state = os.path.join(self.root, tag, "state")
+        path = os.path.join(self.root, tag, "init.json")
+        _write_json(path, _document([self._a002(residual)]))
+        batch.run_basis(_args(action="init", state=state, input=path))
+        return state
+
+    def _change_residual(self, state, tag, residual, effective="2027-01"):
+        path = os.path.join(self.root, tag, "update-" + effective + ".json")
+        _write_json(
+            path,
+            _document(
+                [{"assetId": "A-002", "residualValue": residual}],
+                period=effective,
+                effective=effective,
+                policy=None,
+            ),
+        )
+        batch.run_basis(_args(action="update", state=state, input=path))
+
+    def test_digest_distinguishes_history_that_changes_the_opening(self):
+        state_a = self._state("a", "300.00")
+        self._change_residual(state_a, "a", "600.00")
+        january_a = self._depreciate(
+            "2027-01", out=os.path.join(self.root, "a", "jan"), state=state_a
+        )
+
+        state_b = self._state("b", "480.00")
+        self._change_residual(state_b, "b", "600.00")
+        january_b = self._depreciate(
+            "2027-01", out=os.path.join(self.root, "b", "jan"), state=state_b
+        )
+
+        first = january_a["details"][0]
+        other = january_b["details"][0]
+        # The target-month revision is identical in both states ...
+        for key in (
+            "effectivePeriod",
+            "originalCost",
+            "residualValue",
+            "usefulLifeMonths",
+            "baselinePeriod",
+            "baselineSource",
+        ):
+            self.assertEqual(first[key], other[key])
+        self.assertEqual(first["residualValue"], "600.00")
+        # ... but the earlier applied history differs and moves the opening.
+        self.assertEqual(
+            decimal.Decimal(first["openingCumulative"]), decimal.Decimal("285.00")
+        )
+        self.assertEqual(
+            decimal.Decimal(first["closingCumulative"]), decimal.Decimal("375.00")
+        )
+        self.assertEqual(
+            decimal.Decimal(other["openingCumulative"]), decimal.Decimal("279.00")
+        )
+        self.assertEqual(
+            decimal.Decimal(other["closingCumulative"]), decimal.Decimal("369.00")
+        )
+        self.assertNotEqual(january_a["basisDigest"], january_b["basisDigest"])
+
+    def test_digest_is_stable_and_ignores_future_revisions(self):
+        state = self._state("stable", "300.00")
+        self._change_residual(state, "stable", "600.00")
+        january = self._depreciate(
+            "2027-01", out=os.path.join(self.root, "stable", "jan"), state=state
+        )
+        repeated = self._depreciate(
+            "2027-01", out=os.path.join(self.root, "stable", "jan-repeat"), state=state
+        )
+        self.assertEqual(january["basisDigest"], repeated["basisDigest"])
+        self.assertEqual(january, repeated)
+
+        # A later revision must not rewrite an earlier month's provenance.
+        self._change_residual(state, "stable", "900.00", effective="2028-01")
+        after_future = self._depreciate(
+            "2027-01", out=os.path.join(self.root, "stable", "jan-future"), state=state
+        )
+        self.assertEqual(january["basisDigest"], after_future["basisDigest"])
+        self.assertEqual(january["details"], after_future["details"])
+
+    def test_single_version_digest_keeps_its_established_value(self):
+        state = self._state("single", "300.00")
+        november = self._depreciate(
+            "2026-11", out=os.path.join(self.root, "single", "nov"), state=state
+        )
+        self.assertEqual(november["basisDigest"], self.SINGLE_VERSION_DIGEST)
+
+
 if __name__ == "__main__":
     unittest.main()
