@@ -870,6 +870,287 @@ class AccountsAndBlockingTest(BatchTestCase):
         self.assertEqual(caught.exception.code, batch.E_BATCH_DUPLICATE)
 
 
+class AccountSideConflictTest(BatchTestCase):
+    """P1-1: a non-zero line whose debit and credit resolve to the same account
+    withholds the whole batch voucher, covering both the usage mapping and the
+    object-level override, while every computed fact stays delivered."""
+
+    CONFLICT_CODE = "EFS_AMORTIZATION_ACCOUNT_CONFLICT"
+
+    def _normal_item(self, object_id="I-001"):
+        """I-001 from the existing ``_two_items()`` normal coverage."""
+        item = dict(_two_items()[0])
+        item["objectId"] = object_id
+        return item
+
+    def _conflict_item(self, object_id="I-902"):
+        item = self._normal_item(object_id)
+        item["expenseAccountCode"] = "1702"
+        item["accumulatedAmortizationCode"] = "1702"
+        return item
+
+    def _zero_item(self):
+        item = _item(
+            "Z-001",
+            original="12000.00",
+            term=12,
+            in_service="2025-11",
+            cumulative="12000.00",
+        )
+        item["expenseAccountCode"] = "1702"
+        item["accumulatedAmortizationCode"] = "1702"
+        return item
+
+    def _missing_item(self):
+        return _item("M-001", usage="grant")
+
+    def _mapping_conflict_policy(self):
+        policy = json.loads(json.dumps(POLICY))
+        for entry in policy["usageAccounts"]:
+            if entry["usage"] == "operations":
+                entry["expenseAccountCode"] = "1702"
+                entry["accumulatedAmortizationCode"] = "1702"
+        return policy
+
+    def _run(self, document, out):
+        path = self._document_file(
+            document, "stateless-%s.json" % os.path.basename(out)
+        )
+        batch.run_amortize(_args(period="2026-11", out=out, input=path))
+        return _read_json(os.path.join(out, "amortization-batch-result.json"))
+
+    def _conflict_warnings(self, result):
+        return [
+            warning
+            for warning in result["warnings"]
+            if warning["code"] == self.CONFLICT_CODE
+        ]
+
+    def test_v1_single_line_conflict_withholds_only_the_voucher(self):
+        # I-001 is the existing normal-control fixture: the normal 1,000.00
+        # period and 10,000.00 closing of the a.json facts are already covered by
+        # the shared ``_two_items()`` assertions in
+        # ``FirstImportTest.test_first_import_one_call_saves_basis_calculates_and_vouches``,
+        # so this case only changes the resolved account codes to the conflict.
+        conflict_out = os.path.join(self.root, "v1-conflict")
+        conflict = self._run(
+            _document([self._normal_item()], policy=self._mapping_conflict_policy()),
+            conflict_out,
+        )
+
+        detail = conflict["details"][0]
+        self.assertEqual(detail["openingCumulative"], "9000.00")
+        self.assertEqual(detail["periodAmortization"], "1000.00")
+        self.assertEqual(detail["closingCumulative"], "10000.00")
+        self.assertEqual(detail["expenseAccountCode"], "1702")
+        self.assertEqual(detail["accumulatedAmortizationCode"], "1702")
+        # The aggregate equals the normal control of the same facts.
+        self.assertEqual(conflict["totals"]["totalPeriodAmortization"], "1000.00")
+        self.assertEqual(conflict["totals"]["totalClosingCumulative"], "10000.00")
+        self.assertEqual(conflict["totals"]["coveredAmortization"], "1000.00")
+        self.assertEqual(conflict["totals"]["totalNetCarryingAmount"], "26000.00")
+        self.assertEqual(conflict["status"], "computed")
+        self.assertEqual(conflict["voucherStatus"], "accounts_incomplete")
+        self.assertFalse(conflict["posted"])
+        self.assertEqual(len(conflict["details"]), 1)
+        self.assertEqual(conflict["missingAccounts"], [])
+        self.assertEqual(conflict["blockedItems"], [])
+        self.assertEqual(conflict["candidateVouchers"], [])
+        self.assertEqual(conflict["voucherTrace"], [])
+        self.assertEqual(conflict["voucherGroups"], [])
+        self.assertFalse(
+            os.path.isfile(os.path.join(conflict_out, "voucher.json"))
+        )
+        self.assertTrue(
+            os.path.isfile(os.path.join(conflict_out, "details.csv"))
+        )
+
+        warnings = self._conflict_warnings(conflict)
+        self.assertEqual(len(warnings), 1)
+        message = warnings[0]["message"]
+        self.assertIn("I-001", message)
+        self.assertIn("1702", message)
+        self.assertIn("借", message)
+        self.assertIn("贷", message)
+        self.assertIn("重算", message)
+        self.assertNotIn("计算错误", message)
+        self.assertNotIn("金额错误", message)
+        with open(
+            os.path.join(conflict_out, "summary.md"), encoding="utf-8"
+        ) as handle:
+            summary = handle.read()
+        self.assertIn(message, summary)
+        self.assertIn("借贷冲突", summary)
+        self.assertNotIn("科目不完整", summary)
+
+    def test_v2_normal_and_conflict_rows_both_count_in_the_totals(self):
+        out = os.path.join(self.root, "v2")
+        result = self._run(
+            _document(
+                [
+                    self._normal_item("I-001"),
+                    self._conflict_item("I-902"),
+                ]
+            ),
+            out,
+        )
+        self.assertEqual(
+            [detail["objectId"] for detail in result["details"]],
+            ["I-001", "I-902"],
+        )
+        # The object-level override wins over the distinct usage mapping.
+        overridden = [
+            detail for detail in result["details"] if detail["objectId"] == "I-902"
+        ][0]
+        self.assertEqual(overridden["expenseAccountCode"], "1702")
+        self.assertEqual(overridden["accumulatedAmortizationCode"], "1702")
+        self.assertEqual(result["totals"]["totalPeriodAmortization"], "2000.00")
+        self.assertEqual(result["voucherStatus"], "accounts_incomplete")
+        self.assertEqual(result["candidateVouchers"], [])
+        self.assertFalse(os.path.isfile(os.path.join(out, "voucher.json")))
+        self.assertEqual(result["missingAccounts"], [])
+        self.assertEqual(result["blockedItems"], [])
+        warnings = self._conflict_warnings(result)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("I-902", warnings[0]["message"])
+        self.assertNotIn("I-001", warnings[0]["message"])
+
+    def test_v3_missing_and_conflict_are_disclosed_together(self):
+        out = os.path.join(self.root, "v3-mixed")
+        result = self._run(
+            _document([self._missing_item(), self._conflict_item()]), out
+        )
+        self.assertEqual(result["status"], "computed")
+        self.assertEqual(result["voucherStatus"], "accounts_incomplete")
+        self.assertEqual(
+            result["missingAccounts"],
+            [
+                {
+                    "objectId": "M-001",
+                    "missing": [
+                        "expenseAccountCode",
+                        "accumulatedAmortizationCode",
+                    ],
+                }
+            ],
+        )
+        self.assertEqual(len(self._conflict_warnings(result)), 1)
+        self.assertFalse(os.path.isfile(os.path.join(out, "voucher.json")))
+
+    def test_v3_zero_amount_conflict_row_does_not_block_a_normal_voucher(self):
+        out = os.path.join(self.root, "v3-zero")
+        result = self._run(
+            _document([self._normal_item("I-001"), self._zero_item()]), out
+        )
+        self.assertEqual(result["status"], "computed")
+        self.assertEqual(result["voucherStatus"], "candidate")
+        self.assertEqual(result["totals"]["totalPeriodAmortization"], "1000.00")
+        self.assertEqual(len(result["candidateVouchers"]), 1)
+        self.assertEqual(self._conflict_warnings(result), [])
+        self.assertEqual(
+            [group["objectIds"] for group in result["voucherGroups"]],
+            [["I-001"]],
+        )
+        self.assertTrue(os.path.isfile(os.path.join(out, "voucher.json")))
+
+    def test_v3_all_zero_pure_missing_and_partial_block_keep_the_old_behaviour(
+        self,
+    ):
+        zero_result = self._run(
+            _document([self._zero_item()]),
+            os.path.join(self.root, "v3-all-zero"),
+        )
+        self.assertEqual(zero_result["status"], "computed")
+        self.assertEqual(zero_result["voucherStatus"], "no_amortization")
+        self.assertEqual(zero_result["candidateVouchers"], [])
+        self.assertEqual(self._conflict_warnings(zero_result), [])
+
+        missing_result = self._run(
+            _document([self._missing_item()]),
+            os.path.join(self.root, "v3-pure-missing"),
+        )
+        self.assertEqual(missing_result["status"], "computed")
+        self.assertEqual(missing_result["voucherStatus"], "accounts_incomplete")
+        self.assertEqual(
+            missing_result["missingAccounts"],
+            [
+                {
+                    "objectId": "M-001",
+                    "missing": [
+                        "expenseAccountCode",
+                        "accumulatedAmortizationCode",
+                    ],
+                }
+            ],
+        )
+        self.assertEqual(self._conflict_warnings(missing_result), [])
+
+        blocked_result = self._run(
+            _document([self._conflict_item(), _item("R-001", residual="36000.00")]),
+            os.path.join(self.root, "v3-blocked"),
+        )
+        self.assertEqual(blocked_result["status"], "partial_blocked")
+        self.assertEqual(blocked_result["voucherStatus"], "blocked")
+        self.assertEqual(blocked_result["candidateVouchers"], [])
+        blocked_codes = [
+            warning["code"] for warning in blocked_result["warnings"]
+        ]
+        self.assertIn("EFS_AMORTIZATION_BATCH_BLOCKED", blocked_codes)
+        self.assertIn(self.CONFLICT_CODE, blocked_codes)
+
+    def test_conflict_warning_is_one_per_conflicting_object(self):
+        result = self._run(
+            _document(
+                [
+                    self._conflict_item("I-902"),
+                    self._conflict_item("I-903"),
+                ]
+            ),
+            os.path.join(self.root, "per-object"),
+        )
+        warnings = self._conflict_warnings(result)
+        self.assertEqual(len(warnings), 2)
+        messages = sorted(warning["message"] for warning in warnings)
+        self.assertIn("I-902", messages[0])
+        self.assertIn("I-903", messages[1])
+
+    def test_v4_the_same_output_directory_recovers_after_the_fix(self):
+        out = os.path.join(self.root, "v4")
+        voucher_path = os.path.join(out, "voucher.json")
+
+        first = self._run(_document([self._normal_item()]), out)
+        self.assertEqual(first["voucherStatus"], "candidate")
+        self.assertTrue(os.path.isfile(voucher_path))
+
+        conflict = self._run(_document([self._conflict_item()]), out)
+        self.assertEqual(conflict["voucherStatus"], "accounts_incomplete")
+        self.assertEqual(conflict["candidateVouchers"], [])
+        self.assertFalse(os.path.isfile(voucher_path))
+
+        corrected_item = self._conflict_item()
+        corrected_item["expenseAccountCode"] = EXPENSE
+        corrected_item["accumulatedAmortizationCode"] = ACCUMULATED
+        corrected = self._run(_document([corrected_item]), out)
+        self.assertEqual(corrected["voucherStatus"], "candidate")
+        self.assertFalse(corrected["posted"])
+        self.assertTrue(os.path.isfile(voucher_path))
+        with open(voucher_path, encoding="utf-8") as handle:
+            voucher = json.load(handle)
+        self.assertEqual(voucher["status"], "candidate")
+        debits = [entry for entry in voucher["entries"] if entry["side"] == "debit"]
+        credits = [
+            entry for entry in voucher["entries"] if entry["side"] == "credit"
+        ]
+        self.assertNotEqual(
+            [entry["accountCode"] for entry in debits],
+            [entry["accountCode"] for entry in credits],
+        )
+        self.assertEqual(
+            sum(decimal.Decimal(entry["amount"]) for entry in debits),
+            sum(decimal.Decimal(entry["amount"]) for entry in credits),
+        )
+
+
 class IsolationTest(BatchTestCase):
     def test_company_and_ledger_are_isolated_even_with_the_same_object_id(self):
         first = _document([_item("SAME-001")])

@@ -1661,6 +1661,29 @@ def _money(value, scale):
     return format_amount(quantize_amount(value, scale, "HALF_UP"), scale)
 
 
+def _account_conflicts(details):
+    """Non-zero lines whose expense and accumulated accounts are identical.
+
+    Booking the same account on both sides nets to zero, so such a batch cannot
+    form a meaningful voucher.  Only a non-zero amount with both codes present
+    and literally equal is a conflict: different assets sharing one side stay
+    legal, an empty code follows the existing missing-account path, and a zero
+    line never blocks.
+    """
+    conflicts = []
+    for item in details:
+        if parse_amount_text(item["periodDepreciation"], "/detail") == 0:
+            continue
+        expense = item["expenseAccountCode"]
+        accumulated = item["accumulatedDepreciationCode"]
+        if not expense or not accumulated:
+            continue
+        if expense != accumulated:
+            continue
+        conflicts.append({"assetId": item["assetId"], "accountCode": expense})
+    return conflicts
+
+
 def _status(details, blocked, totals, scale):
     if blocked and not details:
         return "blocked", "blocked", []
@@ -1681,6 +1704,8 @@ def _status(details, blocked, totals, scale):
             missing.append({"assetId": item["assetId"], "missing": absent})
     if missing:
         return "computed", "accounts_incomplete", missing
+    if _account_conflicts(details):
+        return "computed", "accounts_incomplete", []
     return "computed", "candidate", []
 
 
@@ -1755,6 +1780,17 @@ def _warnings(details, blocked, not_effective):
                 "code": "EFS_ASSET_NOT_EFFECTIVE",
                 "message": "以下资产在该期间尚无已生效依据，未纳入计算：%s"
                 % "、".join(not_effective),
+            }
+        )
+    for conflict in _account_conflicts(details):
+        warnings.append(
+            {
+                "code": "EFS_ASSET_ACCOUNT_CONFLICT",
+                "message": (
+                    "资产 %s 的费用科目与累计折旧科目均为 %s，借方与贷方使用同一"
+                    "科目形成借贷冲突，未生成建议凭证；请修正该资产的科目映射后重算。"
+                    % (conflict["assetId"], conflict["accountCode"])
+                ),
             }
         )
     return warnings
@@ -1871,7 +1907,15 @@ def _summary_markdown(result):
             )
         lines.append("")
     elif result["voucherStatus"] == "accounts_incomplete":
-        lines.append("科目不完整，未生成建议凭证；补齐费用科目与累计折旧科目后重算即可输出。")
+        if _account_conflicts(result["details"]):
+            lines.append(
+                "费用科目与累计折旧科目相同，形成借贷冲突，未生成建议凭证；"
+                "修正科目映射后重算即可输出。"
+            )
+        else:
+            lines.append(
+                "科目不完整，未生成建议凭证；补齐费用科目与累计折旧科目后重算即可输出。"
+            )
         lines.append("")
     elif result["voucherStatus"] == "no_depreciation":
         lines.append("本月无应计提折旧，未生成建议凭证。")

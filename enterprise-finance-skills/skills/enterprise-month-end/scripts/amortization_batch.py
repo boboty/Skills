@@ -3149,6 +3149,30 @@ def _totals(details, blocked, not_effective, scale):
     }
 
 
+def _account_conflicts(details):
+    """Non-zero items whose expense and accumulated accounts are identical.
+
+    Booking the same account on both sides nets to zero, so such a batch cannot
+    form a meaningful voucher.  Both the policy usage mapping and the
+    object-level override are already resolved into the detail.  Only a
+    non-zero amount with both codes present and literally equal is a conflict:
+    different items sharing one side stay legal, an empty code follows the
+    existing missing-account path, and a zero line never blocks.
+    """
+    conflicts = []
+    for item in details:
+        if parse_amount_text(item["periodAmortization"], "/detail") == 0:
+            continue
+        expense = item["expenseAccountCode"]
+        accumulated = item["accumulatedAmortizationCode"]
+        if not expense or not accumulated:
+            continue
+        if expense != accumulated:
+            continue
+        conflicts.append({"objectId": item["objectId"], "accountCode": expense})
+    return conflicts
+
+
 def _status(details, blocked, totals):
     if blocked and not details:
         return "blocked", "blocked", []
@@ -3169,6 +3193,8 @@ def _status(details, blocked, totals):
             missing.append({"objectId": item["objectId"], "missing": absent})
     if missing:
         return "computed", "accounts_incomplete", missing
+    if _account_conflicts(details):
+        return "computed", "accounts_incomplete", []
     return "computed", "candidate", []
 
 
@@ -3243,6 +3269,17 @@ def _warnings(details, blocked, not_effective, accounts=None):
                 "code": "EFS_AMORTIZATION_NOT_EFFECTIVE",
                 "message": "以下对象在该期间尚无已生效依据，未纳入计算：%s"
                 % "、".join(not_effective),
+            }
+        )
+    for conflict in _account_conflicts(details):
+        warnings.append(
+            {
+                "code": "EFS_AMORTIZATION_ACCOUNT_CONFLICT",
+                "message": (
+                    "对象 %s 的费用科目与累计摊销科目均为 %s，借方与贷方使用同一"
+                    "科目形成借贷冲突，未生成建议凭证；请修正该对象的科目映射后重算。"
+                    % (conflict["objectId"], conflict["accountCode"])
+                ),
             }
         )
     if accounts:
@@ -3376,7 +3413,15 @@ def _summary_markdown(result):
             )
         lines.append("")
     elif result["voucherStatus"] == "accounts_incomplete":
-        lines.append("科目不完整，未生成建议凭证；补齐费用科目与累计摊销科目后重算即可输出。")
+        if _account_conflicts(result["details"]):
+            lines.append(
+                "费用科目与累计摊销科目相同，形成借贷冲突，未生成建议凭证；"
+                "修正科目映射后重算即可输出。"
+            )
+        else:
+            lines.append(
+                "科目不完整，未生成建议凭证；补齐费用科目与累计摊销科目后重算即可输出。"
+            )
         lines.append("")
     elif result["voucherStatus"] == "no_amortization":
         lines.append("本期无应摊销金额，未生成建议凭证。")

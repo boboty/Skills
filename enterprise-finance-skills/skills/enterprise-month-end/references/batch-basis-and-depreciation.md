@@ -262,7 +262,7 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
 | `depreciation-batch-result.json` | 明细、汇总、建议凭证、外部复核、阻断项；`schemaVersion=efs/depreciation-batch-result/v1`，`moduleVersion=1.1.0`，`posted=false` |
 | `summary.md` | 财务可直接阅读核对的月度摘要 |
 | `details.csv` | 逐资产明细（便于表格核对） |
-| `voucher.json` | **仅当**科目齐全且无阻断时输出 1 张按 `(费用科目, 累计折旧科目)` 聚合的 `efs/voucher/v1` 借贷平衡候选凭证；无候选时该文件不生成/被移除 |
+| `voucher.json` | **仅当**科目齐全、无阻断，且任一非零明细的费用科目与累计折旧科目不相同（无借贷同科目冲突）时输出 1 张按 `(费用科目, 累计折旧科目)` 聚合的 `efs/voucher/v1` 借贷平衡候选凭证；无候选时该文件不生成/被移除 |
 
 结果对象主要字段：
 
@@ -287,6 +287,12 @@ python3 -I -B -S <skill>/scripts/enterprise_month_end.py depreciate \
   列出未覆盖资产，且 `candidateVouchers=[]`（无局部凭证开关）。
 - 科目缺失时 `status=computed`、`voucherStatus=accounts_incomplete`，先完成折旧计算
   并提示待补科目；补齐后重算即出一致凭证。
+- 存在非零明细且其费用科目与累计折旧科目逐字相同时，视为借贷科目冲突：
+  `status=computed`、`voucherStatus=accounts_incomplete`，`candidateVouchers`、
+  `voucherTrace`、`voucherGroups` 为空并移除 `voucher.json`；`warnings` 以
+  `EFS_ASSET_ACCOUNT_CONFLICT` 逐资产提示相同科目并建议修正映射后重算。明细、期初
+  期末、汇总与覆盖数照常保留，冲突资产不计入 `blockedAssets`。不同资产共用同一侧
+  科目合法，科目为空走待补科目逻辑，零额行不触发冲突。
 - 本月无应计提折旧时 `voucherStatus=no_depreciation`。
 
 ### 7.1 历史期初差（`priorScheduleDelta`）与答复披露

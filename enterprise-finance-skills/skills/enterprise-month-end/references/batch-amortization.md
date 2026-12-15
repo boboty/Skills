@@ -259,7 +259,7 @@ python3 -I -B -S <skill>/scripts/amortization_cli.py amortize \
 | `amortization-batch-result.json` | 明细、汇总、建议凭证、阻断/未生效/待补科目；`schemaVersion=efs/amortization-batch-result/v1`，`moduleVersion=1.1.0`，`posted=false` |
 | `summary.md` | 财务可直接阅读核对的月度摘要 |
 | `details.csv` | 逐事项明细（便于表格核对） |
-| `voucher.json` | **仅当**科目齐全且无阻断时输出 1 张 `efs/voucher/v1` 借贷平衡候选凭证：按 `(费用科目, 累计摊销/待摊科目)` **科目对逐对生成一借一贷**，同一科目对的多事项金额合并，不同科目对即使同侧科目相同也不合并；无候选时该文件不生成/被移除 |
+| `voucher.json` | **仅当**科目齐全、无阻断，且任一非零事项的费用科目与累计摊销/待摊科目不相同（无借贷同科目冲突）时输出 1 张 `efs/voucher/v1` 借贷平衡候选凭证：按 `(费用科目, 累计摊销/待摊科目)` **科目对逐对生成一借一贷**，同一科目对的多事项金额合并，不同科目对即使同侧科目相同也不合并；无候选时该文件不生成/被移除 |
 
 结果对象主要字段：
 
@@ -284,6 +284,12 @@ python3 -I -B -S <skill>/scripts/amortization_cli.py amortize \
   列出未覆盖事项，且 `candidateVouchers=[]`（无局部凭证开关）。
 - 科目缺失（含用途映射只缺费用或只缺累计摊销一侧、或两侧都缺）时 `status=computed`、
   `voucherStatus=accounts_incomplete`，先完成摊销计算并提示待补科目；补齐后重算即出一致凭证。
+- 存在非零事项且其费用科目与累计摊销/待摊科目逐字相同时（无论来自用途映射还是对象
+  级科目覆盖），视为借贷科目冲突：`status=computed`、`voucherStatus=accounts_incomplete`，
+  `candidateVouchers`、`voucherTrace`、`voucherGroups` 为空并移除 `voucher.json`；
+  `warnings` 以 `EFS_AMORTIZATION_ACCOUNT_CONFLICT` 逐对象提示相同科目并建议修正映射
+  后重算。明细、期初期末、汇总与覆盖数照常保留，冲突对象不计入 `blockedItems`。
+  不同对象共用同一侧科目合法，科目为空走待补科目逻辑，零额行不触发冲突。
 - 本期无应摊销金额时 `voucherStatus=no_amortization`；到期后各月金额为 `0.00`，
   不生成零额分录。历史账面累计提前等于可摊销基数时，当期按正常月额可补到基数即正常
   计算，之后月份为 `0.00`；首次计算一个已到期月份时，程序会从基准期正向推完剩余月份
